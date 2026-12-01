@@ -31,7 +31,10 @@ export function DaysCounter({ serverDays }: { serverDays: number }) {
         </Reveal>
         <Reveal order={1} className="mt-6 lg:col-span-4 lg:mt-0 lg:pb-6">
           <p className="max-w-sm break-keep text-lg text-cocoa">
-            2014년 7월 24일부터 하루도 빠짐없이 행복 적립 중이에요.
+            {/* 휴대폰에서도 어색하게 끊기지 않게 세 줄로 나눈다. */}
+            2014년 7월 24일,{" "}
+            <span className="block">작은 솜뭉치가 우리 집에 왔어요.</span>
+            <span className="block">그날부터 매일이 행복이에요.</span>
           </p>
         </Reveal>
       </div>
