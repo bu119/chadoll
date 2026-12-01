@@ -8,6 +8,7 @@ import { getNavItems, site } from "@/lib/site";
 
 /**
  * 모든 페이지의 마무리 장면: 사진 → 인사 → 정보.
+ * 아래 메뉴는 휴대폰에서만 보인다(휴대폰 헤더는 고정되지 않아 긴 페이지 끝에서 메뉴가 안 보이므로). 데스크톱은 헤더가 늘 위에 있다.
  * 큰 사진(조는 차돌이)과 "또 놀러 오세요" 인사를 먼저 두고, 얇은 선 아래에 이름·메뉴·저작권을 차분하게 모은다.
  * 사진은 얼굴이 화면을 채워서 글자를 위에 얹지 않는다.
  * 푸터는 본문보다 조용해야 하므로 사진은 크지 않게 둔다.
@@ -37,13 +38,13 @@ export async function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-line pt-8 md:mt-16 md:pt-10 lg:flex lg:items-start lg:justify-between lg:gap-10">
+        <div className="mt-10 border-t border-line pt-8 md:mt-16 md:flex md:items-start md:justify-between md:gap-10 md:pt-10">
           <div>
             <Wordmark className="text-3xl text-cocoa" />
             <p className="mt-2 font-serif text-lg italic text-brown">{site.subtitle}</p>
           </div>
           {items.length > 1 ? (
-            <nav aria-label="아래 메뉴" className="mt-4 lg:mt-0">
+            <nav aria-label="아래 메뉴" className="mt-4 md:hidden">
               <ul className="flex flex-wrap gap-x-6">
                 {items.map((item) => (
                   <li key={item.href}>
@@ -52,14 +53,14 @@ export async function Footer() {
                       className="inline-flex min-h-12 items-center gap-2 font-serif text-base font-semibold tracking-[0.1em] text-cocoa hover:underline hover:underline-offset-[6px]"
                     >
                       {item.label}
-                      <span className="font-sans text-sm font-normal tracking-normal text-brown md:hidden">{item.hint}</span>
+                      <span className="font-sans text-sm font-normal tracking-normal text-brown">{item.hint}</span>
                     </Link>
                   </li>
                 ))}
               </ul>
             </nav>
           ) : null}
-          <div className="mt-4 break-keep text-base text-brown lg:mt-3 lg:text-right">
+          <div className="mt-4 break-keep text-base text-brown md:mt-1 md:text-right">
             <p>차돌이 사진은 허락 없이 가져가지 말아 주세요.</p>
             <p className="mt-1 font-serif lining-nums">
               © {year} {site.name}
