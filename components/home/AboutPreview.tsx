@@ -14,7 +14,7 @@ type Card = { id: string; title: string; text: string; photo: PhotoData };
  */
 export function AboutPreview() {
   const cards: Card[] = [
-    { id: "gentleman", title: "동네의 신사", text: chadol.personality, photo: aboutPreviewPhoto },
+    { id: "gentleman", title: "동네 신사", text: chadol.personality, photo: aboutPreviewPhoto },
     ...getTraits().map((trait) => ({ ...trait, photo: traitPhotos[trait.id] })),
   ];
 
