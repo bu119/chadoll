@@ -74,10 +74,10 @@ export const PHOTOS = {
   "gallery-54": { n: 32, crop: { left: 0.29, top: 0.26, size: 0.42 } },
   // 프로필과 "차돌이는요" 소개 네 칸
   "gallery-50": { n: 16, crop: { left: 0.1, top: 0.17, size: 0.75 } }, // ABOUT 첫머리. 공원 배경을 조금 줄이고 차돌이 위주로
-  "gallery-51": 21,
+  "gallery-51": { n: 21, crop: { left: 0.14, top: 0.16, size: 0.75 } }, // 소개 "씩씩한 모험가". 차돌이가 작아 보이지 않게 조금 당긴다
   "gallery-52": 26,
   "gallery-53": { n: 30, crop: { left: 0.25, top: 0.26, size: 0.5 } },
-  "gallery-56": { n: 55, crop: { left: 0.08, top: 0.17, size: 0.8 } }, // 위쪽 커튼을 줄이고 엎드린 차돌이 위주로
+  "gallery-56": { n: 55, crop: { left: 0.08, top: 0.17, size: 0.785 } }, // 위쪽 커튼을 줄이고 엎드린 차돌이 위주로, 오른쪽 끝 검은 띠는 잘라낸다
   // 2026-11 새로 고른 사진
   "gallery-57": 43, // 카페 (원본이 지워진 gallery-24 대신)
   // 친구들과 (보호자 동의를 받은 사진만)
@@ -196,4 +196,5 @@ export const PHOTOS = {
   "gallery-144": 170,
   "gallery-145": 171,
   "gallery-146": { n: 192, crop: { left: 0.42, top: 0, width: 0.5625, height: 1 } }, // 가로 사진에서 자는 얼굴 쪽
+  "gallery-147": { n: 159, crop: { left: 0.17, top: 0.3, size: 0.7 } }, // 소개 "카페 단골 손님" 카드. gallery-103(사진첩)과 같은 원본을 차돌이 위주로
 };
