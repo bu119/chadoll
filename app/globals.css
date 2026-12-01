@@ -26,18 +26,6 @@
   --spacing-section: 5rem;
   --spacing-section-lg: 8.75rem;
 
-  /* 표지 리드줄이 페이지를 열 때 한 번, 왼쪽에서 오른쪽으로 그려진다. 스크롤에는 반응하지 않는다. */
-  --animate-leash-draw: leash-draw 0.9s cubic-bezier(0.33, 1, 0.68, 1) 0.3s both;
-
-  @keyframes leash-draw {
-    from {
-      clip-path: inset(0 100% 0 0);
-    }
-    to {
-      clip-path: inset(0 0 0 0);
-    }
-  }
-
   /* 겨울 표지(WinterSnow). 속도·시작 시각은 눈송이·눈 더미마다 따로 준다.
      내리는 눈: 위에서 아래로 한 번 내리고 바닥 가까이에서 스르르 사라진다. */
   --animate-snow-fall: snow-fall 5s linear both;
@@ -91,6 +79,18 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+/* 헤더 높이. 홈 표지가 헤더 아래 첫 화면을 꽉 채우는 데 쓴다.
+   휴대폰은 로고 줄 + 메뉴 줄, 데스크톱(md)은 한 줄(h-16). */
+:root {
+  --header-h: 6.5625rem;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --header-h: 4rem;
+  }
 }
 
 /* 사진을 크게 보는 동안에는 뒤 화면이 스크롤되지 않게 한다. */

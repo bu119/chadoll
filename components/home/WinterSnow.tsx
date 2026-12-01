@@ -59,7 +59,7 @@ const piles = [
 /**
  * 겨울에만 표지 사진 칸 안에 눈이 한 번 내리고, 차돌이 머리 위에 눈이 쌓인 채 남는다.
  * 정적 페이지라 서버에서는 아무것도 그리지 않고, 브라우저에서 오늘 날짜로 겨울인지 판단한다.
- * 부모(사진 래퍼)는 relative 여야 한다. 사진 칸과 같은 비율·모서리로 얹는다.
+ * 사진 칸(object-cover 로 채운 사진)과 같은 크기의 relative 부모 안에 넣는다. 칸 비율이 무엇이든 위치가 맞는다.
  */
 export function WinterSnow() {
   const winter = useSyncExternalStore(subscribe, () => isWinterSeason(), () => false);
@@ -68,7 +68,7 @@ export function WinterSnow() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 top-0 aspect-[4/5] overflow-hidden rounded-[3px] md:aspect-[3/4]"
+      className="pointer-events-none absolute inset-0 overflow-hidden"
     >
       {/* 내리는 눈: 바깥은 아래로 떨어지고, 안쪽은 좌우로 살랑인다. 움직임 줄이기 설정이면 내리지 않는다. */}
       {flakes.map((flake, i) => (
@@ -100,9 +100,8 @@ export function WinterSnow() {
         </div>
       ))}
 
-      {/* 원본 사진(1200×1600, 3:4)과 같은 좌표의 레이어.
-          휴대폰 4:5 칸은 사진 위아래가 똑같이 잘리므로, 3:4 레이어를 세로 가운데에 두면 위치가 맞는다. */}
-      <svg viewBox="0 0 1200 1600" className="absolute inset-x-0 top-1/2 aspect-[3/4] w-full -translate-y-1/2">
+      {/* 원본 사진(1200×1600)과 같은 좌표의 레이어. slice 는 사진의 object-cover 와 같은 방식으로 잘려서 칸 비율이 달라도 위치가 맞는다. */}
+      <svg viewBox="0 0 1200 1600" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full">
         <defs>
           {/* 쌓인 눈의 테두리를 잘게 흐트러뜨려 눈 알갱이처럼 보이게 한다. 가로로 더 촘촘해서 털 결과 어울린다. */}
           <filter id="snow-rough" x="-10%" y="-30%" width="120%" height="160%">
