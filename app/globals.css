@@ -33,6 +33,49 @@
       clip-path: inset(0 0 0 0);
     }
   }
+
+  /* 겨울 표지(WinterSnow). 속도·시작 시각은 눈송이·눈 더미마다 따로 준다.
+     내리는 눈: 위에서 아래로 한 번 내리고 바닥 가까이에서 스르르 사라진다. */
+  --animate-snow-fall: snow-fall 5s linear both;
+  /* 내리는 동안 좌우로 살랑인다. */
+  --animate-snow-sway: snow-sway 2s ease-in-out 6 alternate both;
+  /* 머리 위 눈이 아래에서부터 소복이 쌓인다. */
+  --animate-snow-pile: snow-pile 2.2s cubic-bezier(0.33, 1, 0.68, 1) both;
+
+  @keyframes snow-fall {
+    0% {
+      transform: translate(0, 0);
+      opacity: 1;
+    }
+    85% {
+      opacity: 1;
+    }
+    100% {
+      transform: translate(var(--snow-drift, 0px), calc(100% + 12px));
+      opacity: 0;
+    }
+  }
+
+  @keyframes snow-sway {
+    from {
+      transform: translateX(calc(var(--snow-sway, 6px) * -1));
+    }
+    to {
+      transform: translateX(var(--snow-sway, 6px));
+    }
+  }
+
+  @keyframes snow-pile {
+    0% {
+      transform: scaleY(0);
+    }
+    70% {
+      transform: scaleY(1.04);
+    }
+    100% {
+      transform: scaleY(1);
+    }
+  }
 }
 
 @theme inline {

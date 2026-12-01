@@ -1,3 +1,4 @@
+import { WinterSnow } from "@/components/home/WinterSnow";
 import { SocialLinks } from "@/components/layout/SocialLinks";
 import { LeashLine } from "@/components/ui/LeashLine";
 import { Photo } from "@/components/ui/Photo";
@@ -19,13 +20,17 @@ export function Hero() {
           <p className="font-serif text-2xl italic text-brown md:mt-3">{site.subtitle}</p>
         </div>
 
-        <Photo
-          photo={heroPhoto}
-          preload
-          ratio="4/5"
-          sizes="(min-width: 768px) 42vw, 100vw"
-          className="mt-6 md:col-span-5 md:col-start-1 md:row-span-2 md:row-start-1 md:mt-0 md:[&>div]:aspect-[3/4]"
-        />
+        {/* 겨울에는 사진 칸 위에 눈을 얹는다(WinterSnow). */}
+        <div className="relative mt-6 md:col-span-5 md:col-start-1 md:row-span-2 md:row-start-1 md:mt-0">
+          <Photo
+            photo={heroPhoto}
+            preload
+            ratio="4/5"
+            sizes="(min-width: 768px) 42vw, 100vw"
+            className="md:[&>div]:aspect-[3/4]"
+          />
+          <WinterSnow />
+        </div>
 
         <div className="mt-8 md:col-span-6 md:col-start-7 md:row-start-2 md:mt-10">
           <h1 className="break-keep text-cocoa">
