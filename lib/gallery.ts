@@ -72,7 +72,7 @@ export const aboutPreviewPhoto: Photo = photo("gallery-71", "혀를 내밀고 �
 export const traitPhotos: Record<TraitId, Photo> = {
   snack: photo("gallery-104", "'차돌' 이름표 하네스를 하고 뼈 간식을 꼭 문 차돌이"),
   adventure: photo("gallery-51", "낙엽 진 보도를 걷다가 뒤돌아보는 차돌이"),
-  cafe: photo("gallery-103", "카페 의자 등받이에 턱을 괴고 꾸벅꾸벅 조는 차돌이"),
+  cafe: photo("gallery-147", "카페 의자 등받이에 턱을 괴고 꾸벅꾸벅 조는 차돌이"),
   cat: photo("gallery-56", "카페 의자 방석에 고양이처럼 엎드린 차돌이"),
   smart: photo("gallery-101", "식탁 의자에 앉아 고개를 갸우뚱하며 올려다보는 차돌이"),
 };
