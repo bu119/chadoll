@@ -53,6 +53,12 @@ export function getTakenDate(taken: string): TakenDate {
   return { year, month, age: ageIn(year, month), months };
 }
 
+/** 겨울(한국 날짜로 12월 1일 ~ 2월 말일)인지. 표지에 눈을 내릴 때 쓴다. */
+export function isWinterSeason(now: Date = new Date()): boolean {
+  const { month } = getSeoulDate(now);
+  return month === 12 || month === 1 || month === 2;
+}
+
 /** 함께한 일수. 우리 집에 온 날을 1일째로 센다. */
 export function getDaysTogether(now: Date = new Date()): number {
   const today = toDayNumber(getSeoulDate(now));
