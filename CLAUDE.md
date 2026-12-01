@@ -170,6 +170,7 @@ public/images/        home/ diary/ friends/
   - 예: `feat/friends-page`, `fix/mobile-header`, `content/diary-2026-11-16`
 - 보관 브랜치: `archive/v버전-영문-설명` — 지난 디자인 보관용. 수정·병합·삭제하지 않는다.
   - `archive/v1-handwritten-album`: CHADOLL 리뉴얼 전 "차돌이네" 손글씨 앨범 버전 (`f1c702d`)
+  - `archive/v2-warm-editorial`: CHADOLL "Warm Editorial" 매거진 버전, 겨울 표지 눈 효과까지 (`a8e72bd`)
 - 흐름: `main`에서 브랜치 생성 → 작업 · 커밋 → push (Vercel Preview로 확인) → PR → Squash merge → 브랜치 삭제
 - PR 제목은 커밋 메시지 형식을 따른다. 본문에는 변경 내용과 확인한 화면을 적는다.
 - 예외: 일기 · 사진 추가 같은 `content` 작업은 보호자가 원하면 `main`에 바로 커밋해도 된다.
