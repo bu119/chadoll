@@ -144,8 +144,7 @@ export function Carousel({ label, slides, slideClassName, className = "" }: Caro
       role="region"
       aria-roledescription="carousel"
       aria-label={label}
-      // 휴대폰: 멈춤 단추는 카드 위 오른쪽, 점은 카드 아래. 태블릿·데스크톱: 카드 아래 한 줄(앞뒤 단추 … 멈춤 단추).
-      className={`grid grid-cols-[1fr_auto] items-center ${className}`}
+      className={className}
       onKeyDown={onKeyDown}
       onPointerEnter={(event) => event.pointerType === "mouse" && setHovered(true)}
       onPointerLeave={() => setHovered(false)}
@@ -155,7 +154,7 @@ export function Carousel({ label, slides, slideClassName, className = "" }: Caro
         if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
       }}
     >
-      <div ref={viewportRef} className="col-span-2 row-start-2 overflow-hidden">
+      <div ref={viewportRef} className="overflow-hidden">
         {/* 저절로 넘어가는 동안에는 바뀔 때마다 읽지 않는다. */}
         <div className="-ml-4 flex touch-pan-y sm:-ml-6" aria-live={running ? "off" : "polite"}>
           {slides.map((slide, index) => (
@@ -172,8 +171,10 @@ export function Carousel({ label, slides, slideClassName, className = "" }: Caro
         </div>
       </div>
 
-        {/* 휴대폰: 점. 누르는 칸은 폭 44px·높이 48px, 첫 점은 글줄 왼쪽에 맞춘다. */}
-        <div className="col-start-1 row-start-3 mt-6 -ml-2.5 flex md:hidden">
+      {/* 카드 아래 한 줄. 휴대폰: 점 … 멈춤 아이콘(오른쪽 끝). 태블릿·데스크톱: 앞뒤 단추, 01 / 06, 멈춤 아이콘. */}
+      <div className="mt-6 flex items-center">
+        {/* 휴대폰: 점. 누르는 칸은 폭 44px·높이 48px(360px 화면에서도 멈춤 아이콘과 한 줄), 첫 점은 글줄 왼쪽에 맞춘다. */}
+        <div className="-ml-2.5 flex md:hidden">
           {Array.from({ length: count }, (_, index) => (
             <button
               key={index}
@@ -191,8 +192,7 @@ export function Carousel({ label, slides, slideClassName, className = "" }: Caro
           ))}
         </div>
 
-        {/* 태블릿·데스크톱: 앞뒤 단추와 몇 번째인지 */}
-        <div className="col-start-1 row-start-3 mt-6 hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 md:flex">
           <button type="button" aria-label="이전" onClick={() => go((a) => a.scrollPrev())} className={controlButton}>
             <span aria-hidden="true">←</span>
           </button>
@@ -206,35 +206,28 @@ export function Carousel({ label, slides, slideClassName, className = "" }: Caro
           ) : null}
         </div>
 
-        {/* 움직임 줄이기 설정이면 저절로 넘기지 않으니 단추도 두지 않는다. 무엇을 하는 단추인지 글자로도 알린다. */}
+        {/* 저절로 넘기기 멈춤/다시 넘기기. 점과 어울리게 작은 아이콘만 두고(누르는 칸은 48px), 이름은 화면 읽기 프로그램에 알린다.
+            움직임 줄이기 설정이면 저절로 넘기지 않으니 두지 않는다. */}
         {hydrated && !reducedMotion ? (
           <button
             type="button"
+            aria-label={autoplayOn ? "저절로 넘기기 멈춤" : "저절로 넘기기"}
             onClick={() => setStopped((value) => !value)}
-            className="col-start-2 row-start-1 mb-4 flex min-h-12 items-center gap-2 justify-self-end whitespace-nowrap rounded-full border border-line px-4 text-base text-cocoa transition-colors hover:border-cocoa focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cocoa md:row-start-3 md:mb-0 md:mt-6"
+            className="-mr-3.5 ml-auto flex size-12 shrink-0 items-center justify-center rounded-full text-brown transition-colors hover:text-cocoa focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-cocoa md:mr-0 md:ml-2"
           >
             {autoplayOn ? (
-              <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4 fill-current">
+              <svg aria-hidden="true" viewBox="0 0 16 16" className="size-3.5 fill-current">
                 <rect x="3.5" y="2.5" width="3" height="11" rx="0.5" />
                 <rect x="9.5" y="2.5" width="3" height="11" rx="0.5" />
               </svg>
             ) : (
-              <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4 fill-current">
+              <svg aria-hidden="true" viewBox="0 0 16 16" className="size-3.5 fill-current">
                 <path d="M4.5 2.8v10.4a.6.6 0 0 0 .9.5l8.2-5.2a.6.6 0 0 0 0-1L5.4 2.3a.6.6 0 0 0-.9.5Z" />
               </svg>
             )}
-            {/* 보이는 글자는 짧게, 화면 읽기 프로그램에는 무엇을 멈추는지까지 읽어 준다. */}
-            {autoplayOn ? (
-              <span>
-                <span className="sr-only">저절로 넘기기 </span>멈춤
-              </span>
-            ) : (
-              <span>
-                <span className="sr-only">저절로 </span>넘기기
-              </span>
-            )}
           </button>
         ) : null}
+      </div>
     </div>
   );
 }
