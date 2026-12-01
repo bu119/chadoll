@@ -6,20 +6,44 @@ import { farewellPhoto } from "@/lib/gallery";
 import { getTodaySnapshot } from "@/lib/today";
 import { getNavItems, site } from "@/lib/site";
 
+/**
+ * 모든 페이지의 마무리 장면: 사진 → 인사 → 정보.
+ * 큰 사진(조는 차돌이)과 "또 놀러 오세요" 인사를 먼저 두고, 얇은 선 아래에 이름·메뉴·저작권을 차분하게 모은다.
+ * 사진은 얼굴이 화면을 채워서 글자를 위에 얹지 않는다.
+ * 푸터는 본문보다 조용해야 하므로 사진은 크지 않게 둔다.
+ * 휴대폰: 사진(여백 안) 아래 인사. 데스크톱: 사진(5칸) 옆에 인사(7칸)를 세로 가운데에 맞춘다.
+ */
 export async function Footer() {
   const { year } = await getTodaySnapshot();
   const items = getNavItems();
 
   return (
-    <footer className="bg-cream px-5 py-14 sm:px-8 sm:py-20">
-      <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-12 md:gap-8">
-        <div className="md:col-span-6">
-          <Wordmark className="text-4xl text-cocoa sm:text-5xl" />
-          <p className="mt-3 font-serif text-xl italic text-brown">{site.subtitle}</p>
-          <p className="mt-8 break-keep text-xl font-semibold text-cocoa">차돌이 보러 또 놀러 오세요</p>
-          <SocialLinks className="mt-3" />
+    <footer className="bg-cream px-5 pt-12 pb-10 sm:px-8 sm:pt-20 sm:pb-12">
+      <div className="mx-auto max-w-6xl">
+        <div className="md:grid md:grid-cols-12 md:items-center md:gap-8">
+          <Photo
+            photo={farewellPhoto}
+            ratio="wide"
+            sizes="(min-width: 1152px) 470px, (min-width: 768px) 42vw, 100vw"
+            className="md:col-span-5"
+          />
+          <div className="mt-6 md:col-span-6 md:col-start-7 md:mt-0">
+            <p className="break-keep text-3xl font-bold leading-snug tracking-[-0.02em] text-cocoa sm:text-4xl">
+              차돌이 보러
+              <br />
+              또 놀러 오세요
+            </p>
+            <SocialLinks className="mt-5" />
+          </div>
+        </div>
+
+        <div className="mt-10 border-t border-line pt-8 md:mt-16 md:pt-10 lg:flex lg:items-start lg:justify-between lg:gap-10">
+          <div>
+            <Wordmark className="text-3xl text-cocoa" />
+            <p className="mt-2 font-serif text-lg italic text-brown">{site.subtitle}</p>
+          </div>
           {items.length > 1 ? (
-            <nav aria-label="아래 메뉴" className="mt-6">
+            <nav aria-label="아래 메뉴" className="mt-4 lg:mt-0">
               <ul className="flex flex-wrap gap-x-6">
                 {items.map((item) => (
                   <li key={item.href}>
@@ -35,17 +59,13 @@ export async function Footer() {
               </ul>
             </nav>
           ) : null}
-          <p className="mt-6 break-keep text-base text-brown">
-            © {year} {site.name}. 차돌이 사진은 허락 없이 가져가지 말아 주세요.
-          </p>
+          <div className="mt-4 break-keep text-base text-brown lg:mt-3 lg:text-right">
+            <p>차돌이 사진은 허락 없이 가져가지 말아 주세요.</p>
+            <p className="mt-1 font-serif lining-nums">
+              © {year} {site.name}
+            </p>
+          </div>
         </div>
-        {/* 휴대폰은 푸터 맨 위, 데스크톱은 글 오른쪽에 글과 같은 높이로 */}
-        <Photo
-          photo={farewellPhoto}
-          ratio="wide"
-          sizes="(min-width: 768px) 50vw, 100vw"
-          className="order-first md:order-none md:col-span-6 md:col-start-7"
-        />
       </div>
     </footer>
   );
