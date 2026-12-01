@@ -1,6 +1,7 @@
 import { PhotoButton, PhotoViewer } from "@/components/moments/PhotoViewer";
 import { MoreLink } from "@/components/ui/MoreLink";
-import { Section } from "@/components/ui/Section";
+import { Reveal } from "@/components/ui/Reveal";
+import { SectionLabel } from "@/components/ui/SectionLabel";
 import { getFeaturedPhotos } from "@/lib/gallery";
 
 /**
@@ -28,22 +29,35 @@ export function FeaturedMoments() {
   const photos = getFeaturedPhotos();
 
   return (
-    <Section id="moments" kicker="MOMENTS" title="차돌이 사진첩" description="사진을 누르면 크게 볼 수 있어요.">
-      <PhotoViewer photos={photos}>
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-12 md:gap-6">
-          {photos.map((photo, i) => (
-            <PhotoButton
-              key={photo.src}
-              photo={photo}
-              sizes={sizes[i] ?? "(min-width: 768px) 25vw, 50vw"}
-              className={places[i] ?? "aspect-square md:col-span-3"}
-            />
-          ))}
-        </div>
-      </PhotoViewer>
-      <MoreLink href="/moments" className="mt-10 md:mt-16">
-        사진 전체 보기
-      </MoreLink>
-    </Section>
+    <section id="moments" aria-labelledby="moments-title" className="scroll-mt-20 px-5 py-section sm:px-8 md:py-section-lg">
+      <div className="mx-auto max-w-6xl">
+        <Reveal>
+          <SectionLabel no={3} className="mb-5">
+            MOMENTS
+          </SectionLabel>
+          <h2 id="moments-title" className="break-keep text-3xl font-bold leading-tight tracking-[-0.02em] text-cocoa sm:text-4xl">
+            차돌이 사진첩
+          </h2>
+          <p className="mt-3 max-w-2xl break-keep text-brown">사진을 누르면 크게 볼 수 있어요.</p>
+        </Reveal>
+        <Reveal order={1} className="mt-10 sm:mt-14">
+          <PhotoViewer photos={photos}>
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-12 md:gap-6">
+              {photos.map((photo, i) => (
+                <PhotoButton
+                  key={photo.src}
+                  photo={photo}
+                  sizes={sizes[i] ?? "(min-width: 768px) 25vw, 50vw"}
+                  className={places[i] ?? "aspect-square md:col-span-3"}
+                />
+              ))}
+            </div>
+          </PhotoViewer>
+        </Reveal>
+        <MoreLink href="/moments" className="mt-10 md:mt-16">
+          사진 전체 보기
+        </MoreLink>
+      </div>
+    </section>
   );
 }
