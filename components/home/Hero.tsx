@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 /**
  * 표지. 헤더 아래 첫 화면을 꽉 채운다(--header-h 는 globals.css).
  * 휴대폰·태블릿: 사진으로 꽉 채우고, 아래쪽에 CHADOLL·서브타이틀을 얹는다(글자를 읽기 쉽게 아래쪽만 그라데이션).
- * 데스크톱(lg): 왼쪽에 화면 높이만 한 3:4 사진(차돌이 전신), 오른쪽에 큰 CHADOLL·서브타이틀.
+ * 데스크톱(lg): 왼쪽에 화면 높이만 한 3:4 사진(차돌이 전신), 오른쪽에 큰 CHADOLL·서브타이틀. 둘을 한 묶음으로 가운데에 놓는다.
  *   가로로 긴 표지 사진이 생기면 데스크톱도 꽉 채우는 방식으로 바꾼다.
  * 맨 아래 "SCROLL"은 다음 섹션(인트로)으로 내려가는 링크다.
  */
@@ -14,10 +14,10 @@ export function Hero() {
   return (
     <section
       aria-label="표지"
-      className="relative h-[calc(100svh_-_var(--header-h))] min-h-[32rem] lg:grid lg:min-h-[36rem] lg:grid-cols-2 lg:gap-x-16 lg:px-8 lg:pb-10 lg:pt-6"
+      className="relative h-[calc(100svh_-_var(--header-h))] min-h-[32rem] lg:grid lg:min-h-[36rem] lg:grid-cols-[auto_auto] lg:content-center lg:justify-center lg:gap-x-16 lg:px-8 lg:py-8"
     >
-      {/* 사진 칸: 휴대폰은 화면 전체, 데스크톱은 3:4 로 높이를 채운다. 겨울에는 눈을 얹는다(WinterSnow). */}
-      <div className="absolute inset-0 overflow-hidden bg-cream lg:relative lg:inset-auto lg:aspect-[3/4] lg:h-full lg:max-w-full lg:justify-self-end lg:rounded-[3px]">
+      {/* 사진 칸: 휴대폰은 화면 전체, 데스크톱은 표지 높이(위아래 여백 4rem 뺀 만큼)의 3:4. 겨울에는 눈을 얹는다(WinterSnow). */}
+      <div className="absolute inset-0 overflow-hidden bg-cream lg:relative lg:inset-auto lg:aspect-[3/4] lg:h-[calc(max(100svh_-_var(--header-h),36rem)_-_4rem)] lg:rounded-[3px]">
         <Image
           src={heroPhoto.src}
           alt={heroPhoto.alt}
@@ -36,7 +36,7 @@ export function Hero() {
 
       <div className="absolute inset-x-0 bottom-0 px-5 pb-4 text-ivory sm:px-8 lg:static lg:flex lg:flex-col lg:px-0 lg:pb-0 lg:text-cocoa">
         <div className="lg:my-auto">
-          <p className="font-serif text-[clamp(3rem,14vw,5rem)] font-light uppercase leading-none tracking-[0.16em] lg:text-[clamp(5rem,7.5vw,7.5rem)] lg:tracking-[0.14em]">
+          <p className="font-serif text-[clamp(3rem,14vw,5rem)] font-normal uppercase leading-none tracking-[0.16em] lg:text-[clamp(5rem,7.5vw,7.5rem)] lg:tracking-[0.14em]">
             {site.name}
           </p>
           <p className="mt-3 font-serif text-2xl italic lg:mt-5 lg:text-3xl lg:text-brown">{site.subtitle}</p>
