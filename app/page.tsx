@@ -2,6 +2,7 @@ import { AboutPreview } from "@/components/home/AboutPreview";
 import { DaysCounter } from "@/components/home/DaysCounter";
 import { FeaturedMoments } from "@/components/home/FeaturedMoments";
 import { Hero } from "@/components/home/Hero";
+import { Intro } from "@/components/home/Intro";
 import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 import { getTodaySnapshot } from "@/lib/today";
@@ -14,6 +15,7 @@ export default async function HomePage() {
   return (
     <>
       <Hero />
+      <Intro />
       <AboutPreview />
       <DaysCounter serverDays={daysTogether} />
       <FeaturedMoments />

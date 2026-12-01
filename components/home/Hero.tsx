@@ -1,52 +1,55 @@
+import Image from "next/image";
 import { WinterSnow } from "@/components/home/WinterSnow";
-import { SocialLinks } from "@/components/layout/SocialLinks";
-import { LeashLine } from "@/components/ui/LeashLine";
-import { Photo } from "@/components/ui/Photo";
-import { Wordmark } from "@/components/ui/Wordmark";
 import { heroPhoto } from "@/lib/gallery";
-import { chadol, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
 /**
- * 휴대폰: 브랜드 → 사진 → 이름·소개 순서로 쌓는다.
- * 데스크톱: 사진을 왼쪽에 크게, 브랜드와 소개를 오른쪽 아래에 둔다.
+ * 표지. 헤더 아래 첫 화면을 꽉 채운다(--header-h 는 globals.css).
+ * 휴대폰·태블릿: 사진으로 꽉 채우고, 아래쪽에 CHADOLL·서브타이틀을 얹는다(글자를 읽기 쉽게 아래쪽만 그라데이션).
+ * 데스크톱(lg): 왼쪽에 화면 높이만 한 3:4 사진(차돌이 전신), 오른쪽에 큰 CHADOLL·서브타이틀.
+ *   가로로 긴 표지 사진이 생기면 데스크톱도 꽉 채우는 방식으로 바꾼다.
+ * 맨 아래 "SCROLL"은 다음 섹션(인트로)으로 내려가는 링크다.
  */
 export function Hero() {
   return (
-    <section className="px-5 pb-16 pt-8 sm:px-8 md:pb-24 md:pt-12">
-      <div className="mx-auto grid max-w-6xl gap-x-12 md:grid-cols-12 md:grid-rows-[1fr_auto] lg:gap-x-16">
-        <div className="md:col-span-6 md:col-start-7 md:row-start-1 md:self-end">
-          {/* 휴대폰은 바로 위 헤더에 로고가 있으니 서브타이틀만 둔다. 이름까지 첫 화면에 보이게 하려는 것. */}
-          <Wordmark className="hidden text-[clamp(3.5rem,6.4vw,5.75rem)] text-cocoa md:block" />
-          <p className="font-serif text-2xl italic text-brown md:mt-3">{site.subtitle}</p>
-        </div>
+    <section
+      aria-label="표지"
+      className="relative h-[calc(100svh_-_var(--header-h))] min-h-[32rem] lg:grid lg:min-h-[36rem] lg:grid-cols-2 lg:gap-x-16 lg:px-8 lg:pb-10 lg:pt-6"
+    >
+      {/* 사진 칸: 휴대폰은 화면 전체, 데스크톱은 3:4 로 높이를 채운다. 겨울에는 눈을 얹는다(WinterSnow). */}
+      <div className="absolute inset-0 overflow-hidden bg-cream lg:relative lg:inset-auto lg:aspect-[3/4] lg:h-full lg:max-w-full lg:justify-self-end lg:rounded-[3px]">
+        <Image
+          src={heroPhoto.src}
+          alt={heroPhoto.alt}
+          fill
+          preload
+          sizes="(min-width: 1024px) 45vw, 100vw"
+          className="object-cover"
+        />
+        <WinterSnow />
+        {/* 휴대폰·태블릿: 아래쪽 글자가 사진 위에서도 읽히게 아래만 어둡게 */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-cocoa/85 via-cocoa/35 to-transparent lg:hidden"
+        />
+      </div>
 
-        {/* 겨울에는 사진 칸 위에 눈을 얹는다(WinterSnow). */}
-        <div className="relative mt-6 md:col-span-5 md:col-start-1 md:row-span-2 md:row-start-1 md:mt-0">
-          <Photo
-            photo={heroPhoto}
-            preload
-            ratio="4/5"
-            sizes="(min-width: 768px) 42vw, 100vw"
-            className="md:[&>div]:aspect-[3/4]"
-          />
-          <WinterSnow />
-        </div>
-
-        <div className="mt-8 md:col-span-6 md:col-start-7 md:row-start-2 md:mt-10">
-          <h1 className="break-keep text-cocoa">
-            <span className="block text-xl font-medium text-brown sm:text-2xl">{site.tagline},</span>
-            {/* 리드줄 선은 이름 너비에 딱 맞춘다. */}
-            <span className="mt-1 inline-block">
-              <span className="block text-5xl font-bold tracking-[-0.03em] sm:text-6xl">{chadol.fullName}</span>
-              {/* w-0 min-w-full: 선 자체 너비(213px)가 이름보다 넓어지지 않게. 열 때 한 번 그려진다. */}
-              <LeashLine className="mt-1 w-0 min-w-full text-leash motion-safe:animate-leash-draw" />
-            </span>
-          </h1>
-          <p className="mt-5 max-w-md break-keep text-xl text-cocoa">
-            간식과 산책을 사랑하는 {chadol.breedName}이에요. 차돌이의 하루를 천천히 구경하고 가세요.
+      <div className="absolute inset-x-0 bottom-0 px-5 pb-4 text-ivory sm:px-8 lg:static lg:flex lg:flex-col lg:px-0 lg:pb-0 lg:text-cocoa">
+        <div className="lg:my-auto">
+          <p className="font-serif text-[clamp(3rem,14vw,5rem)] font-light uppercase leading-none tracking-[0.16em] lg:text-[clamp(5rem,7.5vw,7.5rem)] lg:tracking-[0.14em]">
+            {site.name}
           </p>
-          <SocialLinks className="mt-5" />
+          <p className="mt-3 font-serif text-2xl italic lg:mt-5 lg:text-3xl lg:text-brown">{site.subtitle}</p>
         </div>
+
+        <a
+          href="#hello"
+          aria-label="아래로 내려가 차돌이 소개 보기"
+          className="mt-6 inline-flex min-h-12 items-center gap-4 font-serif text-sm uppercase tracking-[0.3em] lg:mt-0 lg:text-brown"
+        >
+          <span aria-hidden="true" className="h-px w-12 bg-current" />
+          Scroll
+        </a>
       </div>
     </section>
   );
