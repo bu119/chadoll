@@ -73,10 +73,13 @@ export function Carousel({ label, slides, slideClassName, className = "" }: Caro
   const [stopped, setStopped] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
+  const [pressed, setPressed] = useState(false);
+  /** 손가락·마우스로 누르고 있는지. 누른 채 칸이 바뀌었을 때만 "직접 넘겼다"고 본다. */
+  const pointerDownRef = useRef(false);
   const [inView, setInView] = useState(false);
 
   const autoplayOn = hydrated && !reducedMotion && !stopped;
-  const running = autoplayOn && !hovered && !focused && inView && pageVisible;
+  const running = autoplayOn && !hovered && !focused && !pressed && inView && pageVisible;
 
   // 화면 안에 있을 때만 넘긴다.
   useEffect(() => {
@@ -87,13 +90,25 @@ export function Carousel({ label, slides, slideClassName, className = "" }: Caro
     return () => observer.disconnect();
   }, []);
 
-  // 끌어서 넘기면 이번 방문 동안 저절로 넘기지 않는다.
+  // 누르고 있는 동안은 잠깐 멈춘다. 끌어서 다른 칸으로 넘겼을 때만 이번 방문 동안 저절로 넘기지 않는다.
+  // 누르기만 했거나 화면을 위아래로 내리다 스친 것은 칸이 바뀌지 않으니 무시한다.
+  // (Embla 는 손을 뗄 때 칸이 바뀌면 select 를 먼저 보내고 pointerUp 을 보낸다.)
   useEffect(() => {
     if (!api) return;
-    const stop = () => setStopped(true);
-    api.on("pointerDown", stop);
+    const onDown = () => {
+      pointerDownRef.current = true;
+      setPressed(true);
+    };
+    const onSelect = () => {
+      if (pointerDownRef.current) setStopped(true);
+    };
+    const onUp = () => {
+      pointerDownRef.current = false;
+      setPressed(false);
+    };
+    api.on("pointerDown", onDown).on("select", onSelect).on("pointerUp", onUp);
     return () => {
-      api.off("pointerDown", stop);
+      api.off("pointerDown", onDown).off("select", onSelect).off("pointerUp", onUp);
     };
   }, [api]);
 
@@ -129,7 +144,8 @@ export function Carousel({ label, slides, slideClassName, className = "" }: Caro
       role="region"
       aria-roledescription="carousel"
       aria-label={label}
-      className={className}
+      // 휴대폰: 멈춤 단추는 카드 위 오른쪽, 점은 카드 아래. 태블릿·데스크톱: 카드 아래 한 줄(앞뒤 단추 … 멈춤 단추).
+      className={`grid grid-cols-[1fr_auto] items-center ${className}`}
       onKeyDown={onKeyDown}
       onPointerEnter={(event) => event.pointerType === "mouse" && setHovered(true)}
       onPointerLeave={() => setHovered(false)}
@@ -139,7 +155,7 @@ export function Carousel({ label, slides, slideClassName, className = "" }: Caro
         if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
       }}
     >
-      <div ref={viewportRef} className="overflow-hidden">
+      <div ref={viewportRef} className="col-span-2 row-start-2 overflow-hidden">
         {/* 저절로 넘어가는 동안에는 바뀔 때마다 읽지 않는다. */}
         <div className="-ml-4 flex touch-pan-y sm:-ml-6" aria-live={running ? "off" : "polite"}>
           {slides.map((slide, index) => (
@@ -156,9 +172,8 @@ export function Carousel({ label, slides, slideClassName, className = "" }: Caro
         </div>
       </div>
 
-      <div className="mt-6 flex items-center justify-between gap-2">
-        {/* 휴대폰: 점. 360px 화면에서도 한 줄에 들어가게 누르는 칸은 폭 44px·높이 48px, 첫 점은 글줄 왼쪽에 맞춘다. */}
-        <div className="-ml-2.5 flex md:hidden">
+        {/* 휴대폰: 점. 누르는 칸은 폭 44px·높이 48px, 첫 점은 글줄 왼쪽에 맞춘다. */}
+        <div className="col-start-1 row-start-3 mt-6 -ml-2.5 flex md:hidden">
           {Array.from({ length: count }, (_, index) => (
             <button
               key={index}
@@ -177,7 +192,7 @@ export function Carousel({ label, slides, slideClassName, className = "" }: Caro
         </div>
 
         {/* 태블릿·데스크톱: 앞뒤 단추와 몇 번째인지 */}
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="col-start-1 row-start-3 mt-6 hidden items-center gap-3 md:flex">
           <button type="button" aria-label="이전" onClick={() => go((a) => a.scrollPrev())} className={controlButton}>
             <span aria-hidden="true">←</span>
           </button>
@@ -191,13 +206,12 @@ export function Carousel({ label, slides, slideClassName, className = "" }: Caro
           ) : null}
         </div>
 
-        {/* 움직임 줄이기 설정이면 저절로 넘기지 않으니 단추도 두지 않는다. */}
+        {/* 움직임 줄이기 설정이면 저절로 넘기지 않으니 단추도 두지 않는다. 무엇을 하는 단추인지 글자로도 알린다. */}
         {hydrated && !reducedMotion ? (
           <button
             type="button"
-            aria-label={autoplayOn ? "저절로 넘기기 멈추기" : "저절로 넘기기 다시 시작"}
             onClick={() => setStopped((value) => !value)}
-            className={controlButton}
+            className="col-start-2 row-start-1 mb-4 flex min-h-12 items-center gap-2 justify-self-end whitespace-nowrap rounded-full border border-line px-4 text-base text-cocoa transition-colors hover:border-cocoa focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cocoa md:row-start-3 md:mb-0 md:mt-6"
           >
             {autoplayOn ? (
               <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4 fill-current">
@@ -209,9 +223,18 @@ export function Carousel({ label, slides, slideClassName, className = "" }: Caro
                 <path d="M4.5 2.8v10.4a.6.6 0 0 0 .9.5l8.2-5.2a.6.6 0 0 0 0-1L5.4 2.3a.6.6 0 0 0-.9.5Z" />
               </svg>
             )}
+            {/* 보이는 글자는 짧게, 화면 읽기 프로그램에는 무엇을 멈추는지까지 읽어 준다. */}
+            {autoplayOn ? (
+              <span>
+                <span className="sr-only">저절로 넘기기 </span>멈춤
+              </span>
+            ) : (
+              <span>
+                <span className="sr-only">저절로 </span>넘기기
+              </span>
+            )}
           </button>
         ) : null}
-      </div>
     </div>
   );
 }
