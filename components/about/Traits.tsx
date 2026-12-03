@@ -8,7 +8,7 @@ import { getTraits, type Trait } from "@/lib/site";
  * 차돌이의 다섯 가지 모습. 같은 모양 카드를 반복하지 않도록 자리마다 놓는 방식을 바꾼다.
  * 1: 큰 사진 + 글을 오른쪽 아래 / 2: 글을 왼쪽, 정사각형 사진 오른쪽 / 3·4: 두 장을 엇갈려서
  * 5: 1을 좌우로 뒤집어 글을 왼쪽 아래, 큰 사진을 오른쪽에
- * 프로필 · 차돌이의 모습 · 솜뭉치에서 신사로 세 장으로 읽히게 "차돌이의 모습" 제목(h2)을 보인다. 모습 이름은 h3.
+ * 프로필 · 어디서든 매력쟁이 · 솜뭉치에서 신사로 세 장으로 읽히게 제목(h2)과 설명을 보인다. 모습 이름은 h3.
  * 사진과 글은 화면에 들어오면 홈과 같은 Reveal 로 나타난다(글이 100ms 늦게).
  */
 type Place = { wrap: string; photo: string; text: string; ratio: PhotoRatio; sizes: string };
@@ -67,7 +67,17 @@ function TraitItem({ trait, place }: { trait: Trait; place: Place }) {
 
 export function Traits() {
   return (
-    <Section id="traits" title="차돌이의 모습">
+    <Section
+      id="traits"
+      title="어디서든 매력쟁이"
+      description={
+        // 솜뭉치에서 신사로와 같이, 태블릿부터는 한 문장씩 한 줄에 둔다.
+        <>
+          <span className="sm:block">간식 앞에선 사냥꾼, 낯선 길에선 모험가, 카페에선 단골 손님.</span>{" "}
+          <span className="sm:block">차돌이의 다섯 가지 모습을 모았어요.</span>
+        </>
+      }
+    >
       <ul className="space-y-14 md:grid md:grid-cols-12 md:gap-x-8 md:gap-y-24 md:space-y-0">
         {getTraits().map((trait, i) => (
           <TraitItem key={trait.id} trait={trait} place={places[i] ?? places[2]} />
