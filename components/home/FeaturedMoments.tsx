@@ -1,13 +1,15 @@
 import { PhotoButton, PhotoViewer } from "@/components/moments/PhotoViewer";
+import { Chip } from "@/components/ui/Chip";
 import { MoreLink } from "@/components/ui/MoreLink";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { getFeaturedPhotos } from "@/lib/gallery";
+import { getFeaturedPhotos, getSceneGroups, toMomentPhotos } from "@/lib/gallery";
 
 /**
  * 첫 화면의 사진 펼침면: 큰 사진 하나와 그 옆 두 장, 아래로 넉 장.
  * 옆의 두 장은 큰 사진(4:5)의 높이를 반씩 나눠 갖는다.
  * 휴대폰은 큰 사진 하나 뒤에 두 장씩.
+ * 펼침면 아래에 사진첩 주제 칩(사진 수 함께)을 두고, 누르면 그 주제 페이지 맨 위로 간다. 고정되지 않으니 여러 줄로 감싼다.
  */
 const places = [
   "col-span-2 aspect-[4/5] md:col-span-7 md:row-span-2",
@@ -27,6 +29,7 @@ const sizes = [
 
 export function FeaturedMoments() {
   const photos = getFeaturedPhotos();
+  const groups = getSceneGroups();
 
   return (
     <section id="moments" aria-labelledby="moments-title" className="scroll-mt-20 px-5 py-section sm:px-8 md:py-section-lg">
@@ -54,7 +57,16 @@ export function FeaturedMoments() {
             </div>
           </PhotoViewer>
         </Reveal>
-        <MoreLink href="/moments" className="mt-10 md:mt-16">
+        <nav aria-label="사진 주제" className="mt-10 md:mt-16">
+          <ul className="flex flex-wrap gap-2">
+            {groups.map((group) => (
+              <li key={group.id}>
+                <Chip href={`/moments/${group.id}`} label={group.title} count={toMomentPhotos(group.scenes).length} scroll />
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <MoreLink href="/moments" className="mt-8 md:mt-10">
           사진 전체 보기
         </MoreLink>
       </div>
