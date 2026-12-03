@@ -178,7 +178,7 @@ export const PHOTOS = {
   "gallery-129": 172,
   "gallery-130": 177,
   "gallery-131": 178,
-  "gallery-132": { n: 167, crop: { left: 0.17, top: 0.22, size: 0.75 } }, // 왼쪽 사람을 줄이고 차돌이 위주로
+  "gallery-132": { n: 167, crop: { left: 0.133, top: 0.147, size: 0.733 } }, // 차돌이를 가로·세로 가운데로(정사각형 칸에서도 귀·발이 다 보이게)
   "gallery-133": { n: 168, crop: { left: 0.41, top: 0, width: 0.5625, height: 1 } }, // 가로 사진에서 차돌이 쪽만
   // 산책길
   "gallery-134": { n: 174, crop: { left: 0.15, top: 0.3, size: 0.65 } }, // 아파트를 줄이고 달려오는 차돌이 위주로

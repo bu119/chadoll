@@ -368,6 +368,22 @@ export function getMoments(group?: GroupId): GalleryScene[] {
   return getSceneGroups().find((item) => item.id === group)?.scenes ?? [];
 }
 
+/** 주제 순서에서 다음 주제. 마지막 주제 다음은 첫 주제로 돌아간다. */
+export function getNextGroup(group: GroupId): SceneGroup {
+  const groups = getSceneGroups();
+  const index = groups.findIndex((item) => item.id === group);
+  return groups[(index + 1) % groups.length];
+}
+
+/** 장면 사진을 찍은 해의 범위("2015–2016", 한 해뿐이면 "2026"). 찍은 날이 없는 사진은 빼고, 하나도 없으면 null. */
+export function getSceneYears(scene: GalleryScene): string | null {
+  const years = scene.photos.flatMap((item) => (item.taken ? [Number(item.taken.slice(0, 4))] : []));
+  if (years.length === 0) return null;
+  const from = Math.min(...years);
+  const to = Math.max(...years);
+  return from === to ? `${from}` : `${from}–${to}`;
+}
+
 /** 첫 화면에 먼저 보여주는 사진. 장면마다 하나씩, 이 순서대로 놓는다. */
 const featuredFiles = [
   "gallery-44", // 가을 (2021 숲길)
