@@ -12,7 +12,7 @@ export function Intro() {
     <section id="hello" aria-labelledby="hello-title" className="scroll-mt-20 bg-honey px-5 py-section sm:px-8 md:py-section-lg">
       <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-12 md:items-end md:gap-8">
         <Reveal className="md:col-span-7">
-          <SectionLabel no={0} className="mb-6">
+          <SectionLabel no={1} className="mb-6">
             HELLO
           </SectionLabel>
           <h1 id="hello-title" className="break-keep text-ink">

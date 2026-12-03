@@ -32,7 +32,7 @@ export function FeaturedMoments() {
     <section id="moments" aria-labelledby="moments-title" className="scroll-mt-20 px-5 py-section sm:px-8 md:py-section-lg">
       <div className="mx-auto max-w-6xl">
         <Reveal>
-          <SectionLabel no={3} className="mb-5">
+          <SectionLabel no={4} className="mb-5">
             MOMENTS
           </SectionLabel>
           <h2 id="moments-title" className="break-keep text-3xl font-bold leading-tight tracking-[-0.02em] text-ink sm:text-4xl">

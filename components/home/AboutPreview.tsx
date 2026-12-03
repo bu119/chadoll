@@ -22,7 +22,7 @@ export function AboutPreview() {
     <section id="about" aria-labelledby="about-title" className="scroll-mt-20 px-5 py-section sm:px-8 md:py-section-lg">
       <div className="mx-auto max-w-6xl">
         <Reveal>
-          <SectionLabel no={1} className="mb-5">
+          <SectionLabel no={2} className="mb-5">
             ABOUT
           </SectionLabel>
           <h2 id="about-title" className="text-3xl font-bold tracking-[-0.02em] text-ink sm:text-4xl">
