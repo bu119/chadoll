@@ -1,14 +1,22 @@
 "use client";
 
+import { useState } from "react";
 import { useTodayValue } from "@/components/home/useTodayValue";
 import { CountUp } from "@/components/ui/CountUp";
 import { LeashLine } from "@/components/ui/LeashLine";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { getDaysTogether } from "@/lib/date";
+import { getAge, getDaysTogether } from "@/lib/date";
 
-export function DaysCounter({ serverDays }: { serverDays: number }) {
+/**
+ * 함께한 날. 숫자가 0 부터 세어 올라간 뒤 리드줄(moss)이 왼쪽부터 그려진다.
+ * 세지 않는 경우(움직임 줄이기, 처음부터 화면 안, 자바스크립트 전)에는 선이 처음부터 보인다.
+ * 숫자 밑에는 오늘 날짜로 계산한 나이 한 줄.
+ */
+export function DaysCounter({ serverDays, serverAge }: { serverDays: number; serverAge: number }) {
   const days = useTodayValue(getDaysTogether, serverDays);
+  const age = useTodayValue(getAge, serverAge);
+  const [line, setLine] = useState<"shown" | "hidden" | "draw">("shown");
 
   return (
     <section aria-label="차돌이와 함께한 날" className="bg-honey px-5 py-section sm:px-8 md:py-section-lg">
@@ -23,11 +31,14 @@ export function DaysCounter({ serverDays }: { serverDays: number }) {
             {/* 화면 폭의 절반 가까이. 화면에 들어오면 0 부터 세어 올라간다(CountUp). */}
             <CountUp
               value={days}
+              onStart={() => setLine("hidden")}
+              onDone={() => setLine("draw")}
               className="font-serif text-[clamp(6rem,26vw,14rem)] font-light lining-nums tabular-nums leading-[0.95] tracking-[-0.02em]"
             />
             <span className="ml-2 text-3xl font-semibold sm:text-4xl">일</span>
           </p>
-          <LeashLine className="mt-2 w-full text-moss" />
+          <LeashLine draw={line} className="mt-2 w-full text-moss" />
+          <p className="mt-4 text-lg text-shade sm:text-xl">차돌이는 올해 {age}살이에요.</p>
         </Reveal>
         <Reveal order={1} className="mt-6 lg:col-span-4 lg:mt-0 lg:pb-6">
           <p className="max-w-sm break-keep text-lg text-ink">

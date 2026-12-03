@@ -10,14 +10,14 @@ import { getTodaySnapshot } from "@/lib/today";
 export const metadata = pageMetadata({ description: site.description, path: "/" });
 
 export default async function HomePage() {
-  const { daysTogether } = await getTodaySnapshot();
+  const { age, daysTogether } = await getTodaySnapshot();
 
   return (
     <>
       <Hero />
       <Intro />
       <AboutPreview />
-      <DaysCounter serverDays={daysTogether} />
+      <DaysCounter serverDays={daysTogether} serverAge={age} />
       <FeaturedMoments />
     </>
   );
