@@ -48,7 +48,7 @@ app/
   guestbook/          방명록
   sitemap.ts robots.ts
 components/
-  ui/                 공통 조각 (Photo, Section, Kicker, Wordmark, MoreLink, LeashLine, BackToTop ...)
+  ui/                 공통 조각 (Photo, Section, Kicker, Wordmark, MoreLink, LeashLine, BackToTop, Chip ...)
   layout/             Header, NavLinks, Footer, SocialLinks
   home/ about/ moments/ stories/ friends/   페이지 전용 컴포넌트
 content/
@@ -76,6 +76,9 @@ public/images/        home/ diary/ friends/
 - 장면 안 사진 순서: 첫 사진은 장면을 대표하는 사진(가장 큰 자리)이고, 그 뒤는 찍은 날(`content/photo-dates.json`) 오래된 순이다. 두 번째 큰 자리에는 자연히 가장 오래된 사진이 온다.
 - 장면이 하나뿐인 주제는 장면 이름을 주제 이름과 같게 한다. 주제 이름에 "차돌이"처럼 모든 사진에 해당하는 말이나 "나들이"처럼 범위가 애매한 말은 쓰지 않는다.
 - 주제 버튼(전체 + 주제, 사진 수 함께)을 누르면 그 주제의 장면만 보인다. 주제별 페이지는 `/moments/[group]`로 미리 만든다(정적 생성). 옛 주제 주소는 `next.config.ts`에서 새 주소로 잇는다.
+- 주제 버튼은 공용 칩(`components/ui/Chip.tsx`, `ChipRow.tsx`)으로 만든다. 칩 줄은 늘 한 줄로 두고 넘치면 옆으로 넘긴다(휴대폰은 스크롤바 숨김, 고른 칩이 보이게 옮김).
+  칩 줄은 내려도 위에 붙어 있다(휴대폰은 화면 맨 위, 데스크톱은 헤더 아래, paper 바탕 + apricot 아래선). 장면으로 내려갈 때 제목이 가리지 않게 `scroll-mt`를 둔다.
+- 주제별 페이지는 제목 "차돌이 사진첩" 아래 설명에 주제 이름을 넣는다: "사계절 사진만 모아 봤어요. 사진을 누르면 크게 볼 수 있어요."
 - 주제 버튼 아래에는 보이는 장면의 이름이 있고, 누르면 그 장면으로 내려간다(`#장면id`). 장면이 하나뿐이면 두지 않는다.
 - 첫 화면의 대표 사진은 `lib/gallery.ts`의 `featuredFiles` 순서를 따른다.
 - ABOUT의 "솜뭉치에서 신사로"는 `lib/gallery.ts`의 `growthFiles`(해마다 한 장, 오래된 순)를 따른다. 같은 해라도 나이가 다르면 한 장씩 더 둘 수 있다(예: 2016 · 1살, 2016 · 2살). 찍은 날이 있는 사진만 쓰고, 나이는 찍은 달로 계산한다.
