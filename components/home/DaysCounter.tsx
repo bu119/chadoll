@@ -38,7 +38,7 @@ export function DaysCounter({ serverDays, serverAge }: { serverDays: number; ser
             <span className="ml-2 text-3xl font-semibold sm:text-4xl">일</span>
           </p>
           <LeashLine draw={line} className="mt-2 w-full text-moss" />
-          <p className="mt-4 text-lg text-shade sm:text-xl">차돌이는 올해 {age}살이에요.</p>
+          <p className="mt-4 text-xl font-medium text-shade sm:text-2xl">차돌이는 올해 {age}살이에요.</p>
         </Reveal>
         <Reveal order={1} className="mt-6 lg:col-span-4 lg:mt-0 lg:pb-6">
           <p className="max-w-sm break-keep text-lg text-ink">
