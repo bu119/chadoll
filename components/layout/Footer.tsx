@@ -19,7 +19,7 @@ export async function Footer() {
   const items = getNavItems();
 
   return (
-    <footer className="bg-honey px-5 pt-12 pb-10 sm:px-8 sm:pt-20 sm:pb-12">
+    <footer className="bg-honey px-5 pt-12 pb-10 sm:px-8 sm:pt-20 sm:pb-12 [--photo-bg:var(--color-apricot)]">
       <div className="mx-auto max-w-6xl">
         <div className="md:grid md:grid-cols-12 md:items-end md:gap-8">
           <Photo

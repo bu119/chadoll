@@ -17,8 +17,8 @@ export default async function HomePage() {
       <Hero />
       <Intro />
       <AboutPreview />
-      <DaysCounter serverDays={daysTogether} />
       <FeaturedMoments />
+      <DaysCounter serverDays={daysTogether} />
     </>
   );
 }
