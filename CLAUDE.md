@@ -140,7 +140,7 @@ public/images/        home/ diary/ friends/
   | `ink` | #2A2421 | 까만 코 | 제목·본문, 사진 크게 보기 바탕 | paper 15.1, honey 12.5 |
   | `moss` | #5E6B3A | 모스 올리브 | 하나뿐인 포인트 | paper 5.7, honey 4.7, moss 위 paper 5.7 |
 
-  - 포인트 `moss`는 **네 곳에만** 쓴다: 홈 번호 라벨(`SectionLabel`), 링크 밑줄(`MoreLink`·SNS·현재 메뉴·장면 바로가기), 선택된 주제 칩(moss 바탕 + paper 글자), DAYS 리드줄 선(`LeashLine`). 넓은 면적·배경에는 쓰지 않는다.
+  - 포인트 `moss`는 **다섯 곳에만** 쓴다: 홈 번호 라벨(`SectionLabel`), 링크 밑줄(`MoreLink`·SNS·현재 메뉴·장면 바로가기), 선택된 주제 칩(moss 바탕 + paper 글자), DAYS 리드줄 선(`LeashLine`), 캐러셀 자동 넘김 진행 막대. 넓은 면적·배경에는 쓰지 않는다.
   - 사진 색은 건드리지 않는다.
 - 홈 표지(`components/home/Hero.tsx`): 헤더 아래 첫 화면을 꽉 채운다(`--header-h`).
   휴대폰·태블릿은 사진을 꽉 채우고 아래쪽에 CHADOLL·서브타이틀을 얹는다(아래쪽만 그라데이션). 데스크톱(lg)은 왼쪽 3:4 사진 + 오른쪽 큰 CHADOLL.
@@ -164,6 +164,8 @@ public/images/        home/ diary/ friends/
 - 움직임은 포인트로만 쓴다. 마우스를 올렸을 때는 짧게만 반응한다: 더 보기 화살표(`MoreLink`), 누를 수 있는 사진 2% 확대(`PhotoButton`).
   - 홈의 등장 모션은 한 종류뿐이다: 화면에 들어오면 천천히 올라오며 나타나기(`components/ui/Reveal.tsx`, 700ms, 20px, 같은 묶음은 100ms 간격).
     처음 화면에 이미 보이는 것은 움직이지 않는다. 함께한 날 숫자 카운트업, 캐러셀 자동재생(5~6초)도 홈에만 쓴다.
+  - 예외로 표지는 처음 열 때 한 번 CHADOLL → 서브타이틀 → SCROLL이 130ms 간격으로 올라오며 나타나고, SCROLL 옆 선이 왼쪽부터 그려진다(CSS만, `globals.css`의 `hero-in`). 자간은 움직이지 않는다.
+  - 캐러셀은 화면에 다 들어온 카드만 진하고 가장자리에 걸친 카드는 opacity 0.6이다. 자동재생 중에는 멈춤 단추 옆 얇은 moss 막대가 다음 카드까지 채워지고, 멈추면 사라진다.
   - transform·opacity만 움직이고, 움직임 줄이기 설정이면 모션·카운트업·자동재생을 모두 끈다(`motion-safe:`, `prefers-reduced-motion`).
 - 예외로 겨울(한국 날짜 12~2월, `lib/date.ts`의 `isWinterSeason`)에만 표지 사진에 눈이 한 번 내리고
   귀 끝 두 곳과 정수리에 눈이 쌓인 채 남는다(`components/home/WinterSnow.tsx`). 쌓인 눈은 이어진 한 덩어리로,
