@@ -27,8 +27,10 @@ export async function Profile() {
           <h1 id="profile-title" className="text-4xl font-bold tracking-[-0.02em] text-ink sm:text-5xl">
             차돌이는요
           </h1>
-          <p className="mt-8 break-keep text-2xl font-medium leading-relaxed text-ink">{chadol.personality}</p>
-          <p className="mt-4 max-w-xl break-keep text-xl text-ink">{chadol.temper}</p>
+          {/* 성격 두 문장을 한 단락으로. 본문 크기(20px)는 홈 HELLO 소개 글과 같고, 태블릿부터 한 문장씩 한 줄에 둔다. */}
+          <p className="mt-8 break-keep text-xl leading-[1.75] text-ink">
+            <span className="sm:block">{chadol.personality}</span> <span className="sm:block">{chadol.temper}</span>
+          </p>
 
           <dl className="mt-12 border-b border-apricot">
             <Row label="이름">{chadol.fullName}</Row>
