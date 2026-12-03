@@ -165,7 +165,49 @@ body {
   animation: hero-line linear both;
 }
 
+/* DAYS 리드줄(LeashLine). 숫자를 다 센 뒤 왼쪽부터 그려진다.
+   바깥은 왼쪽 밖에서 들어오고 안쪽 선은 반대로 움직여 제자리에 머문다. */
+[data-leash="hidden"] {
+  transform: translateX(-100%);
+}
+
+[data-leash="hidden"] > .leash-inner {
+  transform: translateX(100%);
+}
+
+[data-leash="draw"] {
+  animation: leash-outer 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+[data-leash="draw"] > .leash-inner {
+  animation: leash-inner 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes leash-outer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes leash-inner {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  [data-leash],
+  [data-leash] > .leash-inner {
+    transform: none !important;
+    animation: none !important;
+  }
+
   html {
     scroll-behavior: auto;
   }
