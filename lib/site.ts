@@ -36,7 +36,9 @@ export const chadol = {
   /** 성격 밑에 붙는 한 줄 */
   temper: "조용히, 천천히 다가오는 친구를 좋아해요.",
   likes: ["간식", "산책", "새로운 곳 탐험", "카페에서 쉬기", "조용한 친구"],
-  dislikes: ["소란스러운 것"],
+  dislikes: ["눈앞에서 뛰어다니는 강아지"],
+  /** 싫어하는 것 옆에 작게 붙는 말. 강아지 대신 견주에게 따지는 신사다. */
+  dislikesNote: "시끄럽게 굴면 견주에게 한마디 해요",
 } as const;
 
 export type TraitId = "snack" | "adventure" | "cafe" | "cat" | "smart";

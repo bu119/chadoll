@@ -43,7 +43,11 @@ export async function Profile() {
             </Row>
             <Row label="별명">{chadol.nicknames.join(", ")}</Row>
             <Row label="좋아하는 것">{chadol.likes.join(", ")}</Row>
-            <Row label="싫어하는 것">{chadol.dislikes.join(", ")}</Row>
+            <Row label="싫어하는 것">
+              {chadol.dislikes.join(", ")}
+              {/* 덧붙임은 줄 중간에서 끊기지 않게 아래 줄에 따로 둔다. */}
+              <span className="mt-1 block text-base text-shade">{chadol.dislikesNote}</span>
+            </Row>
           </dl>
         </div>
 
