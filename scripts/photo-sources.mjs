@@ -197,4 +197,8 @@ export const PHOTOS = {
   "gallery-145": 171,
   "gallery-146": { n: 192, crop: { left: 0.42, top: 0, width: 0.5625, height: 1 } }, // 가로 사진에서 자는 얼굴 쪽
   "gallery-147": { n: 159, crop: { left: 0.17, top: 0.3, size: 0.7 } }, // 소개 "카페 단골 손님" 카드. gallery-103(사진첩)과 같은 원본을 차돌이 위주로
+  // 가을 (2026-11 낙엽길 산책)
+  "gallery-148": { n: 193, crop: { left: 0.26, top: 0.15, size: 0.64 } }, // 올려다보는 얼굴 위주로, 왼쪽 흙길을 줄여서. 홈 소개 "동네 신사" 카드
+  "gallery-149": { n: 194, crop: { left: 0.19, top: 0.17, size: 0.8 } }, // 위쪽 상자를 빼고 차돌이 위주로
+  "gallery-150": { n: 195, crop: { left: 0.285, top: 0.265, size: 0.45 } }, // 차·도로·기둥을 빼고 낙엽 위 차돌이만
 };

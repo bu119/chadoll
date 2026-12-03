@@ -65,8 +65,12 @@ export const heroPhoto: Photo = photo("main", "복슬복슬한 털을 뽐내며 
 /** 프로필 옆에 두는 사진 */
 export const profilePhoto: Photo = photo("gallery-50", "단풍 든 공원 잔디밭에서 정면을 보며 활짝 웃는 차돌이");
 
-/** 첫 화면 짧은 소개 옆 사진. 소개 페이지 첫머리(profilePhoto)와 겹치지 않게 다른 사진을 쓴다. */
-export const aboutPreviewPhoto: Photo = photo("gallery-71", "혀를 내밀고 활짝 웃는 차돌이 얼굴");
+/** 첫 화면 인사(HELLO) 이름 옆 작은 사진. 방문자에게 활짝 웃으며 인사하는 얼굴. */
+export const helloPhoto: Photo = photo("gallery-71", "혀를 내밀고 활짝 웃는 차돌이 얼굴");
+
+/** 첫 화면 소개 첫 카드 "동네 신사" 사진. 차분히 올려다보는 얼굴. 사진첩 "가을"에도 있다.
+ * 소개 페이지 첫머리(profilePhoto)와 겹치지 않게 다른 사진을 쓴다. */
+export const aboutPreviewPhoto: Photo = photo("gallery-148", "솔잎 깔린 흙길에서 고개를 들어 이쪽을 올려다보는 차돌이");
 
 /** "차돌이는요" 소개 다섯 칸의 사진 */
 export const traitPhotos: Record<TraitId, Photo> = {
@@ -190,6 +194,9 @@ const scenes: GalleryScene[] = [
       photo("gallery-02", "단풍나무 아래 잔디밭에서 고개를 갸웃하는 차돌이"),
       photo("gallery-78", "빨갛게 물든 단풍나무 아래 낙엽 길에 선 차돌이"),
       photo("gallery-05", "노란 낙엽이 떨어진 길에서 뒤돌아보는 차돌이"),
+      photo("gallery-148", "솔잎 깔린 흙길에서 고개를 들어 이쪽을 올려다보는 차돌이"),
+      photo("gallery-150", "알록달록한 낙엽 위에 서서 옆을 바라보는 차돌이"),
+      photo("gallery-149", "알록달록한 낙엽 위에 서서 이쪽을 바라보는 차돌이"),
     ],
   },
   {

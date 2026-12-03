@@ -4,18 +4,22 @@ import { Photo } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { aboutPreviewPhoto, traitPhotos, type Photo as PhotoData } from "@/lib/gallery";
-import { chadol, getTraits } from "@/lib/site";
+import { chadol, getTraits, type TraitId } from "@/lib/site";
 
 type Card = { id: string; title: string; text: string; photo: PhotoData };
 
+/** 홈 카드에서만 쓰는 순서: 성격(신사·간식·도도함)을 먼저, 좋아하는 것(모험·카페)을 그 뒤, 똑똑함으로 마무리. /about 순서는 그대로다. */
+const homeOrder: TraitId[] = ["snack", "cat", "adventure", "cafe", "smart"];
+
 /**
  * 첫 화면의 짧은 소개. 사진 카드 여섯 장을 옆으로 넘긴다(Carousel).
- * 첫 카드는 동네의 "신사"(성격 소개), 이어서 소개 페이지와 같은 다섯 가지. 자세한 내용은 /about 에 있다.
+ * 첫 카드는 동네의 "신사"(성격 소개), 이어서 소개 페이지와 같은 다섯 가지를 homeOrder 순서로. 자세한 내용은 /about 에 있다.
  */
 export function AboutPreview() {
+  const traits = getTraits();
   const cards: Card[] = [
     { id: "gentleman", title: "동네 신사", text: chadol.personality, photo: aboutPreviewPhoto },
-    ...getTraits().map((trait) => ({ ...trait, photo: traitPhotos[trait.id] })),
+    ...homeOrder.flatMap((id) => traits.filter((trait) => trait.id === id)).map((trait) => ({ ...trait, photo: traitPhotos[trait.id] })),
   ];
 
   return (

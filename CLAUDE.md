@@ -125,7 +125,7 @@ public/images/        home/ diary/ friends/
   섹션 위아래 여백은 휴대폰 80px / 데스크톱 140px(`py-section md:py-section-lg`). /about, /moments는 지금 모습을 지킨다.
 - 홈 구조: 표지(Hero) → 01 HELLO(Intro) → 02 ABOUT → 03 DAYS → 04 MOMENTS → 푸터. 함께한 날은 소개의 결론으로 두고, 사진으로 마무리한다.
   바탕은 번갈아 놓는다: HELLO honey / ABOUT paper / DAYS honey / MOMENTS paper / 푸터 honey.
-  `honey` 띠는 홈 HELLO·DAYS와 푸터에만 쓴다. 푸터 사진 칸은 불러오기 전 바탕을 apricot으로 준다(`[--photo-bg:var(--color-apricot)]`, `Photo.tsx`의 `photoShape`). honey 구간에 사진을 두면 같은 방법을 쓴다.
+  `honey` 띠는 홈 HELLO·DAYS와 푸터에만 쓴다. honey 구간(HELLO·푸터)의 사진 칸은 불러오기 전 바탕을 apricot으로 준다(`[--photo-bg:var(--color-apricot)]`, `Photo.tsx`의 `photoShape`).
 - 색은 차돌이 사진에서 뽑은 여섯 가지만 쓴다. `app/globals.css`의 Tailwind 테마 변수 한 곳에서 관리하고, 새 색은 만들지 않는다.
 
   | 토큰 | 값 | 차돌이에서 | 용도 | 글자 대비 |
@@ -142,6 +142,8 @@ public/images/        home/ diary/ friends/
 - 홈 표지(`components/home/Hero.tsx`): 헤더 아래 첫 화면을 꽉 채운다(`--header-h`).
   휴대폰·태블릿은 사진을 꽉 채우고 아래쪽에 CHADOLL·서브타이틀을 얹는다(아래쪽만 그라데이션). 데스크톱(lg)은 왼쪽 3:4 사진 + 오른쪽 큰 CHADOLL.
   가로로 긴 표지 사진이 생기면 데스크톱도 꽉 채우는 방식으로 바꾼다. 이름(h1)과 소개·SNS는 그 아래 인사(`Intro`, `01 — HELLO`)에 둔다.
+  인사의 이름은 표지 CHADOLL보다 한 단계 작게 두고(`clamp(2.75rem,7vw,4.5rem)`), 활짝 웃는 작은 사진 하나(`lib/gallery.ts`의 `helloPhoto`)를 곁들인다.
+  데스크톱은 왼쪽에 이름 → 소개 → SNS, 오른쪽에 4:5 사진 하나를 두고 위·아래 끝을 글 묶음과 맞춘다. 휴대폰은 이름 → 사진 → 소개.
   헤더 바탕은 늘 paper라 뒤 내용이 비치지 않는다. 홈 맨 위에서만 구분선 없이 시작해 내리면 구분선이 생긴다(`HeaderShell`).
 - 글꼴은 두 가지만 쓴다.
   - 한글 본문·제목: SUIT Variable (`app/fonts/SUIT-Variable.woff2`, next/font/local, `font-sans`). 본문 400, 소제목 600, 제목 700.
@@ -154,7 +156,7 @@ public/images/        home/ diary/ friends/
   - 다른 페이지: `Kicker`(메뉴 이름과 같은 단어만).
 - 사진은 원본(3:4)을 기준으로 배치에 맞춰 3:4 · 4:5 · 1:1로 자른다(`components/ui/Photo.tsx`의 `ratio`). 푸터 사진만 가로 3:2(`ratio="wide"`)로 쓰고, 파일은 `resize-photos.mjs`의 `FAREWELL`로 따로 만든다. 테두리·그림자 없이 모서리만 아주 살짝(3px).
 - 자를 때 차돌이(귀 끝·턱·발)가 잘리면 안 된다. 귀가 사진 맨 위에 닿은 사진은 `lib/gallery.ts`에서 `photo(..., { focus: "top" })`으로 정사각형 칸에서도 위쪽부터 보이게 한다.
-- 큰 사진과 작은 사진의 크기를 분명히 다르게 하고, 같은 모양 카드를 반복하지 않는다. 예외: 홈 ABOUT 카드 캐러셀은 같은 모양 카드를 옆으로 넘긴다. 홈 MOMENTS는 캐러셀로 바꾸지 않고 한눈에 보이는 펼침면으로 둔다.
+- 큰 사진과 작은 사진의 크기를 분명히 다르게 하고, 같은 모양 카드를 반복하지 않는다. 예외: 홈 ABOUT 카드 캐러셀은 같은 모양 카드를 옆으로 넘긴다(순서는 `AboutPreview`의 `homeOrder`, /about 순서와 따로). 홈 MOMENTS는 캐러셀로 바꾸지 않고 한눈에 보이는 펼침면으로 둔다.
 - 그림자·블러·과한 아이콘은 쓰지 않는다. 그라데이션은 사진 위에 얹은 글자를 읽기 쉽게 할 때만 쓴다.
 - 움직임은 포인트로만 쓴다. 마우스를 올렸을 때는 짧게만 반응한다: 더 보기 화살표(`MoreLink`), 누를 수 있는 사진 2% 확대(`PhotoButton`).
   - 홈의 등장 모션은 한 종류뿐이다: 화면에 들어오면 천천히 올라오며 나타나기(`components/ui/Reveal.tsx`, 700ms, 20px, 같은 묶음은 100ms 간격).
