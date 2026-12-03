@@ -35,13 +35,13 @@ export function DaysCounter({ serverDays, serverAge }: { serverDays: number; ser
               onDone={() => setLine("draw")}
               className="font-serif text-[clamp(6rem,26vw,14rem)] font-light lining-nums tabular-nums leading-[0.95] tracking-[-0.02em]"
             />
-            <span className="ml-2 text-3xl font-semibold sm:text-4xl">일</span>
+            <span className="ml-2 text-3xl font-semibold sm:text-4xl lg:text-5xl">일</span>
           </p>
           <LeashLine draw={line} className="mt-2 w-full text-moss" />
           <p className="mt-4 text-xl font-medium text-shade sm:text-2xl">차돌이는 올해 {age}살이에요.</p>
         </Reveal>
-        <Reveal order={1} className="mt-6 lg:col-span-4 lg:mt-0 lg:pb-6">
-          <p className="max-w-sm break-keep text-lg text-ink">
+        <Reveal order={1} className="mt-6 lg:col-span-4 lg:mt-0">
+          <p className="max-w-sm break-keep text-xl leading-relaxed text-ink lg:max-w-md xl:text-2xl">
             {/* 휴대폰에서도 어색하게 끊기지 않게 세 줄로 나눈다. */}
             2014년 7월 24일,{" "}
             <span className="block">작은 솜뭉치가 우리 집에 왔어요.</span>
