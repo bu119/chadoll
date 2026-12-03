@@ -12,7 +12,7 @@ export function DaysCounter({ serverDays }: { serverDays: number }) {
 
   return (
     <section aria-label="차돌이와 함께한 날" className="bg-honey px-5 py-section sm:px-8 md:py-section-lg">
-      <SectionLabel no={2} className="mx-auto mb-8 max-w-6xl md:mb-10">
+      <SectionLabel no={3} className="mx-auto mb-8 max-w-6xl md:mb-10">
         DAYS
       </SectionLabel>
       <div className="mx-auto max-w-6xl lg:grid lg:grid-cols-12 lg:items-end lg:gap-8">
