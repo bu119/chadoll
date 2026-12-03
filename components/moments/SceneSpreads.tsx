@@ -120,7 +120,7 @@ export function SceneSpreads({ scenes }: { scenes: GalleryScene[] }) {
             key={scene.id}
             id={scene.id}
             aria-labelledby={`scene-${scene.id}`}
-            className="grid scroll-mt-24 grid-cols-2 gap-3 sm:gap-4 md:grid-cols-12 md:gap-6"
+            className="grid scroll-mt-24 md:scroll-mt-40 grid-cols-2 gap-3 sm:gap-4 md:grid-cols-12 md:gap-6"
           >
             <div className={`col-span-2 mb-2 md:mb-0 ${heading[spread]}`}>
               <h2 id={`scene-${scene.id}`} className="text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
