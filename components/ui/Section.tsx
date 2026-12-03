@@ -7,11 +7,13 @@ type SectionProps = {
   kicker?: string;
   title: string;
   description?: string;
+  /** 설명 아래 한 줄 더(숫자가 섞인 문장 등) */
+  note?: ReactNode;
   children: ReactNode;
   className?: string;
 };
 
-export function Section({ id, kicker, title, description, children, className = "" }: SectionProps) {
+export function Section({ id, kicker, title, description, note, children, className = "" }: SectionProps) {
   return (
     <section
       id={id}
@@ -27,6 +29,7 @@ export function Section({ id, kicker, title, description, children, className = 
           {title}
         </h2>
         {description ? <p className="mt-3 max-w-2xl break-keep text-shade">{description}</p> : null}
+        {note ? <p className="mt-1 max-w-2xl break-keep text-shade">{note}</p> : null}
         <div className="mt-10 sm:mt-14">{children}</div>
       </div>
     </section>

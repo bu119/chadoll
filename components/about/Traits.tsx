@@ -1,4 +1,6 @@
 import { Photo, type PhotoRatio } from "@/components/ui/Photo";
+import { Reveal } from "@/components/ui/Reveal";
+import { Section } from "@/components/ui/Section";
 import { traitPhotos } from "@/lib/gallery";
 import { getTraits, type Trait } from "@/lib/site";
 
@@ -6,6 +8,8 @@ import { getTraits, type Trait } from "@/lib/site";
  * 차돌이의 다섯 가지 모습. 같은 모양 카드를 반복하지 않도록 자리마다 놓는 방식을 바꾼다.
  * 1: 큰 사진 + 글을 오른쪽 아래 / 2: 글을 왼쪽, 정사각형 사진 오른쪽 / 3·4: 두 장을 엇갈려서
  * 5: 1을 좌우로 뒤집어 글을 왼쪽 아래, 큰 사진을 오른쪽에
+ * 프로필 · 차돌이의 모습 · 솜뭉치에서 신사로 세 장으로 읽히게 "차돌이의 모습" 제목(h2)을 보인다. 모습 이름은 h3.
+ * 사진과 글은 화면에 들어오면 홈과 같은 Reveal 로 나타난다(글이 100ms 늦게).
  */
 type Place = { wrap: string; photo: string; text: string; ratio: PhotoRatio; sizes: string };
 
@@ -50,23 +54,25 @@ const places: Place[] = [
 function TraitItem({ trait, place }: { trait: Trait; place: Place }) {
   return (
     <li className={place.wrap}>
-      <Photo photo={traitPhotos[trait.id]} ratio={place.ratio} sizes={place.sizes} className={place.photo} />
-      <div className={place.text}>
-        <h2 className="break-keep text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">{trait.title}</h2>
+      <Reveal className={place.photo}>
+        <Photo photo={traitPhotos[trait.id]} ratio={place.ratio} sizes={place.sizes} />
+      </Reveal>
+      <Reveal order={1} className={place.text}>
+        <h3 className="break-keep text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">{trait.title}</h3>
         <p className="mt-2 break-keep text-lg text-ink sm:text-xl">{trait.text}</p>
-      </div>
+      </Reveal>
     </li>
   );
 }
 
 export function Traits() {
   return (
-    <section aria-label="차돌이의 모습" className="px-5 pb-16 sm:px-8 sm:pb-24">
-      <ul className="mx-auto max-w-6xl space-y-14 md:grid md:grid-cols-12 md:gap-x-8 md:gap-y-24 md:space-y-0">
+    <Section id="traits" title="차돌이의 모습">
+      <ul className="space-y-14 md:grid md:grid-cols-12 md:gap-x-8 md:gap-y-24 md:space-y-0">
         {getTraits().map((trait, i) => (
           <TraitItem key={trait.id} trait={trait} place={places[i] ?? places[2]} />
         ))}
       </ul>
-    </section>
+    </Section>
   );
 }

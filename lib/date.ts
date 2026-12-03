@@ -53,6 +53,12 @@ export function getTakenDate(taken: string): TakenDate {
   return { year, month, age: ageIn(year, month), months };
 }
 
+/** 우리 집에 온 날과 그때 나이(생후 N개월). chadol.adoptedOn 에서 계산한다. */
+export function getAdoption(): { year: number; month: number; day: number; months: number } {
+  const { year, month, day } = parseDate(chadol.adoptedOn);
+  return { year, month, day, months: getTakenDate(chadol.adoptedOn).months };
+}
+
 /** 겨울(한국 날짜로 12월 1일 ~ 2월 말일)인지. 표지에 눈을 내릴 때 쓴다. */
 export function isWinterSeason(now: Date = new Date()): boolean {
   const { month } = getSeoulDate(now);
