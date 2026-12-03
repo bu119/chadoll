@@ -13,7 +13,7 @@ export function Header() {
     // 홈 맨 위에서는 투명하게 시작한다(HeaderShell).
     <HeaderShell>
       <div className="mx-auto flex max-w-6xl flex-col px-4 sm:px-8 md:h-16 md:flex-row md:items-center md:justify-between md:gap-3">
-        <Link href="/" aria-label="CHADOLL 처음 화면" className="flex min-h-14 shrink-0 items-center text-cocoa">
+        <Link href="/" aria-label="CHADOLL 처음 화면" className="flex min-h-14 shrink-0 items-center text-ink">
           <Wordmark className="text-2xl sm:text-[1.7rem]" />
         </Link>
         {/* 갈 곳이 홈 하나뿐일 때는 메뉴를 보여주지 않는다. */}

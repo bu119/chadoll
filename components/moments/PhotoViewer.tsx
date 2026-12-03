@@ -25,7 +25,7 @@ const SWIPE_DISTANCE = 50;
 const PARAM = "photo";
 
 const barButton =
-  "flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-3xl leading-none text-ivory transition-colors hover:bg-ivory hover:text-cocoa";
+  "flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-3xl leading-none text-paper transition-colors hover:bg-paper hover:text-ink";
 
 /** 지금 주소의 ?photo= 값 */
 function photoInUrl(): string | null {
@@ -175,7 +175,7 @@ export function PhotoViewer({ photos, children }: { photos: MomentPhoto[]; child
         aria-label="사진 크게 보기"
         onClose={onClose}
         onKeyDown={onKeyDown}
-        className="m-0 h-dvh max-h-none w-screen max-w-none bg-cocoa p-0 text-ivory backdrop:bg-cocoa"
+        className="m-0 h-dvh max-h-none w-screen max-w-none bg-ink p-0 text-paper backdrop:bg-ink"
       >
         {current ? (
           <div className="flex h-full w-full flex-col">
@@ -194,7 +194,7 @@ export function PhotoViewer({ photos, children }: { photos: MomentPhoto[]; child
               {...zoomHandlers}
             >
               {loadedSrc !== current.src ? (
-                <p className="absolute inset-0 flex items-center justify-center text-base text-cream">
+                <p className="absolute inset-0 flex items-center justify-center text-base text-honey">
                   사진을 불러오는 중이에요
                 </p>
               ) : null}
@@ -220,7 +220,7 @@ export function PhotoViewer({ photos, children }: { photos: MomentPhoto[]; child
                 ‹
               </button>
               <p className="min-w-0 flex-1 break-keep text-center text-base leading-snug sm:text-lg">
-                <span className="block text-sm text-cream">
+                <span className="block text-sm text-honey">
                   {current.scene}
                   {current.taken ? <TakenText taken={current.taken} /> : null}
                 </span>

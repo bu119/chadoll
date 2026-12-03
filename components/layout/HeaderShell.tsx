@@ -23,7 +23,7 @@ export function HeaderShell({ children }: { children: ReactNode }) {
   return (
     <header
       className={`z-40 border-b transition-colors duration-300 md:sticky md:top-0 ${
-        solid ? "border-line bg-ivory" : "border-transparent bg-transparent"
+        solid ? "border-apricot bg-paper" : "border-transparent bg-transparent"
       }`}
     >
       {children}

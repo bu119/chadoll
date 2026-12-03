@@ -18,7 +18,7 @@ export default function AboutPage() {
       <Traits />
       <Timeline />
       <div className="px-5 pb-20 sm:px-8 sm:pb-28">
-        <div className="mx-auto max-w-6xl border-t border-line pt-8">
+        <div className="mx-auto max-w-6xl border-t border-apricot pt-8">
           <MoreLink href="/moments">차돌이 사진 보러 가기</MoreLink>
         </div>
       </div>

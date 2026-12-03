@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { Photo as PhotoData } from "@/lib/gallery";
 
 /** 사진 모양: 테두리·그림자 없이 모서리만 아주 살짝 둥글게. 사진첩의 버튼도 같이 쓴다. */
-export const photoShape = "overflow-hidden rounded-[3px] bg-cream";
+export const photoShape = "overflow-hidden rounded-[3px] bg-honey";
 
 /** 원본(3:4)을 기준으로 배치에 맞춰 자르는 비율. wide(3:2) 는 푸터 사진에만 쓴다. */
 export type PhotoRatio = "3/4" | "4/5" | "1/1" | "wide";
@@ -39,7 +39,7 @@ export function Photo({ photo, sizes, ratio = "3/4", caption, preload = false, c
           className={photo.focus === "top" ? "object-cover object-top" : "object-cover"}
         />
       </div>
-      {caption ? <figcaption className="mt-3 break-keep text-base text-brown">{caption}</figcaption> : null}
+      {caption ? <figcaption className="mt-3 break-keep text-base text-shade">{caption}</figcaption> : null}
     </figure>
   );
 }

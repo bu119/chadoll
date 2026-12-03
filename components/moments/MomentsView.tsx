@@ -25,8 +25,8 @@ export function MomentsView({ group }: { group?: GroupId }) {
     <div className="px-5 pb-20 pt-12 sm:px-8 sm:pb-28 sm:pt-16">
       <div className="mx-auto max-w-6xl">
         <Kicker className="mb-4">MOMENTS</Kicker>
-        <h1 className="text-4xl font-bold leading-tight tracking-[-0.02em] text-cocoa sm:text-5xl">차돌이 사진첩</h1>
-        <p className="mt-3 max-w-2xl break-keep text-brown">
+        <h1 className="text-4xl font-bold leading-tight tracking-[-0.02em] text-ink sm:text-5xl">차돌이 사진첩</h1>
+        <p className="mt-3 max-w-2xl break-keep text-shade">
           사진을 누르면 크게 볼 수 있어요. 주제를 고르면 그 사진만 모아 볼 수 있어요.
         </p>
 
@@ -39,12 +39,12 @@ export function MomentsView({ group }: { group?: GroupId }) {
                   scroll={false}
                   aria-current={filter.current ? "page" : undefined}
                   className={`${chip} ${
-                    filter.current ? "border-cocoa bg-cocoa text-ivory" : "border-line text-cocoa hover:border-golden"
+                    filter.current ? "border-moss bg-moss text-paper" : "border-apricot text-ink hover:border-shade"
                   }`}
                 >
                   {filter.label}
                   <span
-                    className={`ml-2 font-serif text-xl lining-nums ${filter.current ? "text-ivory" : "text-brown"}`}
+                    className={`ml-2 font-serif text-xl lining-nums ${filter.current ? "text-paper" : "text-shade"}`}
                   >
                     <span className="sr-only"> </span>
                     {filter.count}
@@ -68,7 +68,7 @@ export function MomentsView({ group }: { group?: GroupId }) {
                 <li key={scene.id}>
                   <a
                     href={`#${scene.id}`}
-                    className="inline-flex min-h-12 min-w-12 items-center justify-center px-3 text-lg text-brown decoration-golden decoration-2 underline-offset-[7px] hover:text-cocoa hover:underline"
+                    className="inline-flex min-h-12 min-w-12 items-center justify-center px-3 text-lg text-shade decoration-moss decoration-2 underline-offset-[7px] hover:text-ink hover:underline"
                   >
                     {scene.title}
                   </a>

@@ -19,7 +19,7 @@ export async function Footer() {
   const items = getNavItems();
 
   return (
-    <footer className="bg-cream px-5 pt-12 pb-10 sm:px-8 sm:pt-20 sm:pb-12">
+    <footer className="bg-honey px-5 pt-12 pb-10 sm:px-8 sm:pt-20 sm:pb-12">
       <div className="mx-auto max-w-6xl">
         <div className="md:grid md:grid-cols-12 md:items-end md:gap-8">
           <Photo
@@ -29,7 +29,7 @@ export async function Footer() {
             className="md:col-span-6"
           />
           <div className="mt-6 md:col-span-5 md:col-start-8 md:mt-0">
-            <p className="break-keep text-3xl font-bold leading-snug tracking-[-0.02em] text-cocoa sm:text-4xl">
+            <p className="break-keep text-3xl font-bold leading-snug tracking-[-0.02em] text-ink sm:text-4xl">
               차돌이 보러
               <br />
               또 놀러 오세요
@@ -38,10 +38,10 @@ export async function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-line pt-8 md:mt-16 md:flex md:items-start md:justify-between md:gap-10 md:pt-10">
+        <div className="mt-10 border-t border-apricot pt-8 md:mt-16 md:flex md:items-start md:justify-between md:gap-10 md:pt-10">
           <div>
-            <Wordmark className="text-3xl text-cocoa" />
-            <p className="mt-2 font-serif text-lg italic text-brown">{site.subtitle}</p>
+            <Wordmark className="text-3xl text-ink" />
+            <p className="mt-2 font-serif text-lg italic text-shade">{site.subtitle}</p>
           </div>
           {items.length > 1 ? (
             <nav aria-label="아래 메뉴" className="mt-4 md:hidden">
@@ -50,17 +50,17 @@ export async function Footer() {
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="inline-flex min-h-12 items-center gap-2 font-serif text-base font-semibold tracking-[0.1em] text-cocoa hover:underline hover:underline-offset-[6px]"
+                      className="inline-flex min-h-12 items-center gap-2 font-serif text-base font-semibold tracking-[0.1em] text-ink hover:underline hover:underline-offset-[6px]"
                     >
                       {item.label}
-                      <span className="font-sans text-sm font-normal tracking-normal text-brown">{item.hint}</span>
+                      <span className="font-sans text-sm font-normal tracking-normal text-shade">{item.hint}</span>
                     </Link>
                   </li>
                 ))}
               </ul>
             </nav>
           ) : null}
-          <div className="mt-4 break-keep text-base text-brown md:mt-1 md:text-right">
+          <div className="mt-4 break-keep text-base text-shade md:mt-1 md:text-right">
             <p>차돌이 사진은 허락 없이 가져가지 말아 주세요.</p>
             <p className="mt-1 font-serif lining-nums">
               © {year} {site.name}

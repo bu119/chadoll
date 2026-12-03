@@ -35,10 +35,10 @@ export function FeaturedMoments() {
           <SectionLabel no={3} className="mb-5">
             MOMENTS
           </SectionLabel>
-          <h2 id="moments-title" className="break-keep text-3xl font-bold leading-tight tracking-[-0.02em] text-cocoa sm:text-4xl">
+          <h2 id="moments-title" className="break-keep text-3xl font-bold leading-tight tracking-[-0.02em] text-ink sm:text-4xl">
             차돌이의 하루하루
           </h2>
-          <p className="mt-3 max-w-2xl break-keep text-brown">사진을 누르면 크게 볼 수 있어요.</p>
+          <p className="mt-3 max-w-2xl break-keep text-shade">사진을 누르면 크게 볼 수 있어요.</p>
         </Reveal>
         <Reveal order={1} className="mt-10 sm:mt-14">
           <PhotoViewer photos={photos}>

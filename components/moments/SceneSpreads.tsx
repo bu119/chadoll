@@ -123,10 +123,10 @@ export function SceneSpreads({ scenes }: { scenes: GalleryScene[] }) {
             className="grid scroll-mt-24 grid-cols-2 gap-3 sm:gap-4 md:grid-cols-12 md:gap-6"
           >
             <div className={`col-span-2 mb-2 md:mb-0 ${heading[spread]}`}>
-              <h2 id={`scene-${scene.id}`} className="text-2xl font-bold tracking-[-0.02em] text-cocoa sm:text-3xl">
+              <h2 id={`scene-${scene.id}`} className="text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
                 {scene.title}
               </h2>
-              <p className="mt-2 max-w-sm break-keep text-brown">{scene.note}</p>
+              <p className="mt-2 max-w-sm break-keep text-shade">{scene.note}</p>
             </div>
 
             {scene.photos.map((item, i) => {
@@ -152,7 +152,7 @@ export function SceneSpreads({ scenes }: { scenes: GalleryScene[] }) {
                 onClick={() => setExpanded((ids) => [...ids, scene.id])}
                 aria-expanded={false}
                 aria-label={`${scene.title} 사진 ${hiddenCount}장 더 보기`}
-                className="col-span-2 mt-1 flex min-h-12 items-center justify-center gap-2 rounded-[3px] border border-line text-lg font-semibold text-cocoa transition-colors hover:border-golden md:hidden"
+                className="col-span-2 mt-1 flex min-h-12 items-center justify-center gap-2 rounded-[3px] border border-apricot text-lg font-semibold text-ink transition-colors hover:border-shade md:hidden"
               >
                 <span>
                   사진 <span className="font-serif lining-nums">{hiddenCount}</span>장 더 보기

@@ -59,12 +59,12 @@ function GrowthItem({ photo, place, now }: { photo: GrowthPhoto; place: Place; n
   return (
     <li className={place.item}>
       <Photo photo={photo} ratio={place.ratio} sizes={place.sizes} />
-      <p className="mt-3 text-lg font-semibold leading-snug text-cocoa">
+      <p className="mt-3 text-lg font-semibold leading-snug text-ink">
         <Num>{getTakenDate(photo.taken).year}</Num>
-        <span className="text-brown"> · </span>
+        <span className="text-shade"> · </span>
         <AgeLabel taken={photo.taken} now={now} />
       </p>
-      <p className="mt-1 break-keep text-base text-brown">{photo.note}</p>
+      <p className="mt-1 break-keep text-base text-shade">{photo.note}</p>
     </li>
   );
 }

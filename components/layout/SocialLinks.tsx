@@ -18,10 +18,10 @@ export function SocialLinks({ className = "" }: SocialLinksProps) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`차돌이 ${link.label} (새 탭에서 열림)`}
-            className="group inline-flex min-h-12 items-center gap-2 text-lg text-cocoa"
+            className="group inline-flex min-h-12 items-center gap-2 text-lg text-ink"
           >
-            <SocialIcon kind={link.kind} className="h-5 w-5 text-brown" />
-            <span className="underline decoration-golden decoration-2 underline-offset-[6px] transition-colors group-hover:decoration-cocoa">
+            <SocialIcon kind={link.kind} className="h-5 w-5 text-shade" />
+            <span className="underline decoration-moss decoration-2 underline-offset-[6px] transition-colors group-hover:decoration-ink">
               {link.label}
             </span>
           </a>
