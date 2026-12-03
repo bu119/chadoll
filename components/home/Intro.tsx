@@ -10,7 +10,7 @@ import { chadol, site } from "@/lib/site";
  * 이름은 표지의 CHADOLL 보다 한 단계 작게 둬서 서로 다투지 않게 한다.
  * 휴대폰: 라벨 → 이름 → 작은 사진 → 소개 → SNS.
  * 데스크톱: 왼쪽에 라벨 → 이름 → 소개 → SNS 를 한 줄기로, 오른쪽에 4:5 사진 하나.
- *   사진 높이(278px 너비 → 약 347px)를 글 묶음 높이에 맞춰 위·아래 끝이 나란하다.
+ *   사진 높이(274px 너비 → 약 343px)를 글 묶음 높이에 맞춰 위·아래 끝이 나란하다.
  * honey 바탕이라 사진 불러오기 전 바탕은 apricot(--photo-bg)으로 준다.
  */
 export function Intro() {
@@ -29,7 +29,7 @@ export function Intro() {
             <span className="block text-[clamp(1.375rem,3.2vw,1.875rem)] font-medium leading-snug text-shade">
               {site.tagline},
             </span>
-            <span className="mt-2 block text-[clamp(3.25rem,9vw,5rem)] font-bold leading-[1.05] tracking-[-0.03em]">
+            <span className="mt-2 block text-[clamp(2.75rem,7vw,4.5rem)] font-bold leading-[1.05] tracking-[-0.03em]">
               {chadol.fullName}
             </span>
           </h1>
@@ -38,8 +38,8 @@ export function Intro() {
           <Photo
             photo={helloPhoto}
             ratio="4/5"
-            sizes="(min-width: 768px) 278px, 45vw"
-            className="w-[45%] max-w-52 md:w-[17.375rem] md:max-w-none"
+            sizes="(min-width: 768px) 274px, 45vw"
+            className="w-[45%] max-w-52 md:w-[17.125rem] md:max-w-none"
           />
         </Reveal>
         <Reveal order={2} className="md:col-span-7 md:row-start-2">
