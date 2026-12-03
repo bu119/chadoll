@@ -11,7 +11,7 @@ export function DaysCounter({ serverDays }: { serverDays: number }) {
   const days = useTodayValue(getDaysTogether, serverDays);
 
   return (
-    <section aria-label="차돌이와 함께한 날" className="px-5 py-section sm:px-8 md:py-section-lg">
+    <section aria-label="차돌이와 함께한 날" className="bg-honey px-5 py-section sm:px-8 md:py-section-lg">
       <SectionLabel no={3} className="mx-auto mb-8 max-w-6xl md:mb-10">
         DAYS
       </SectionLabel>

@@ -40,7 +40,7 @@
 ```
 app/
   layout.tsx          공통 메뉴 · 푸터 · 글꼴 · 기본 메타데이터
-  page.tsx            HOME: 표지, 인사, 소개 요약, 대표 사진, 함께한 날
+  page.tsx            HOME: 표지, 인사, 소개 요약, 함께한 날, 대표 사진
   about/              ABOUT: 차돌이 소개 전체, 솜뭉치에서 신사로(해마다 한 장)
   moments/            MOMENTS: 사진첩 전체, [group] 주제별 사진
   stories/            STORIES: 차돌이 일기 (목록, [slug] 상세) — 2단계
@@ -123,15 +123,15 @@ public/images/        home/ diary/ friends/
 - 콘셉트는 "Warm Editorial · 사진 중심의 작은 라이프스타일 매거진". 사진이 주인공이고 UI는 사진보다 눈에 띄지 않는다. 특정 계절에 치우치지 않는다.
 - 홈(/)은 "따뜻한 감성 매거진"으로 한 걸음 더 간다: 큰 여백, 큰 사진, 짧은 문구, 번호 달린 작은 라벨. 발랄하기보다 점잖고 따뜻하게.
   섹션 위아래 여백은 휴대폰 80px / 데스크톱 140px(`py-section md:py-section-lg`). /about, /moments는 지금 모습을 지킨다.
-- 홈 구조는 "도착 → 인사 → 소개 → 사진 → 함께한 날 → 배웅"이다: 표지(Hero) → HELLO(Intro) → 01 ABOUT → 02 MOMENTS → 03 DAYS → 푸터.
-  바탕은 번갈아 놓는다: HELLO honey / ABOUT paper / MOMENTS honey / DAYS paper / 푸터 honey.
-  `honey` 띠는 홈 HELLO·MOMENTS와 푸터에만 쓴다. honey 구간의 사진 칸은 불러오기 전 바탕을 apricot으로 준다(`[--photo-bg:var(--color-apricot)]`, `Photo.tsx`의 `photoShape`).
+- 홈 구조: 표지(Hero) → 01 HELLO(Intro) → 02 ABOUT → 03 DAYS → 04 MOMENTS → 푸터. 함께한 날은 소개의 결론으로 두고, 사진으로 마무리한다.
+  바탕은 번갈아 놓는다: HELLO honey / ABOUT paper / DAYS honey / MOMENTS paper / 푸터 honey.
+  `honey` 띠는 홈 HELLO·DAYS와 푸터에만 쓴다. 푸터 사진 칸은 불러오기 전 바탕을 apricot으로 준다(`[--photo-bg:var(--color-apricot)]`, `Photo.tsx`의 `photoShape`). honey 구간에 사진을 두면 같은 방법을 쓴다.
 - 색은 차돌이 사진에서 뽑은 여섯 가지만 쓴다. `app/globals.css`의 Tailwind 테마 변수 한 곳에서 관리하고, 새 색은 만들지 않는다.
 
   | 토큰 | 값 | 차돌이에서 | 용도 | 글자 대비 |
   |---|---|---|---|---|
   | `paper` | #FFFDF9 | 흰 꼬리 | 기본 바탕 (약 65%) | |
-  | `honey` | #F6E6CC | 크림 머리털 | 띠(홈 HELLO·MOMENTS, 푸터), 사진 불러오기 전 바탕 (약 20%) | paper와 1.2:1 |
+  | `honey` | #F6E6CC | 크림 머리털 | 띠(홈 HELLO·DAYS, 푸터), 사진 불러오기 전 바탕 (약 20%) | paper와 1.2:1 |
   | `apricot` | #E4CEAB | 살구 등털 | 구분선·장식 전용, honey 구간의 사진 불러오기 전 바탕 (글자 금지, 이 위 글자는 `ink`만) | |
   | `shade` | #6B625C | 털 그늘 | 보조 글자. 투명도 대신 `shade`를 쓴다 | paper 5.9, honey 4.9 |
   | `ink` | #2A2421 | 까만 코 | 제목·본문, 사진 크게 보기 바탕 | paper 15.1, honey 12.5 |
@@ -141,16 +141,16 @@ public/images/        home/ diary/ friends/
   - 사진 색은 건드리지 않는다.
 - 홈 표지(`components/home/Hero.tsx`): 헤더 아래 첫 화면을 꽉 채운다(`--header-h`).
   휴대폰·태블릿은 사진을 꽉 채우고 아래쪽에 CHADOLL·서브타이틀을 얹는다(아래쪽만 그라데이션). 데스크톱(lg)은 왼쪽 3:4 사진 + 오른쪽 큰 CHADOLL.
-  가로로 긴 표지 사진이 생기면 데스크톱도 꽉 채우는 방식으로 바꾼다. 이름(h1)과 소개·SNS는 그 아래 인사(`Intro`, `— HELLO`)에 둔다.
+  가로로 긴 표지 사진이 생기면 데스크톱도 꽉 채우는 방식으로 바꾼다. 이름(h1)과 소개·SNS는 그 아래 인사(`Intro`, `01 — HELLO`)에 둔다.
   헤더는 홈 맨 위에서 투명하게 시작해 내리면 바탕·구분선이 생긴다(`HeaderShell`).
 - 글꼴은 두 가지만 쓴다.
   - 한글 본문·제목: SUIT Variable (`app/fonts/SUIT-Variable.woff2`, next/font/local, `font-sans`). 본문 400, 소제목 600, 제목 700.
     파일은 자주 쓰는 한글 2,350자 + 영문·기호, 굵기 400–700만 남긴 것이다(`node scripts/subset-font.mjs`로 다시 만든다). 빠진 글자는 시스템 글꼴로 보이고, 400–700 밖의 굵기는 쓰지 않는다.
   - 영문: Jost (next/font/google, `font-serif`). 로고(CHADOLL), 서브타이틀(이탤릭), 섹션 위 라벨(`Kicker`), 메뉴, 숫자에만 쓴다. 숫자는 `lining-nums`. 영문 글꼴 안에 섞인 한글(예: "4,503일"의 "일")은 SUIT로 보인다.
 - 섹션 제목 구조: 영문 라벨 → 한글 제목 → 본문 → 사진. 장식용 영문 문구는 더하지 않는다.
-  - 홈: 번호 라벨(`components/ui/SectionLabel.tsx`, 예: `01 — ABOUT`). 인사는 번호 없이(`— HELLO`), 본문 챕터만 01부터 센다. 번호는 화면 읽기 프로그램에 숨기고 단어만 읽힌다.
+  - 홈: 번호 라벨(`components/ui/SectionLabel.tsx`, 예: `01 — HELLO`). 번호는 인사(HELLO)부터 01로 센다. 번호와 선은 화면 읽기 프로그램에 숨기고 단어만 읽힌다.
     단어는 메뉴 이름이거나 섹션을 한 단어로 부르는 말(HELLO, DAYS)만.
-    한글 제목은 "차돌이 + 조사"로 말을 건네는 리듬을 맞춘다: 차돌이는요 · 차돌이의 하루하루 · 차돌이와 함께한 지.
+    한글 제목은 "차돌이 + 조사"로 말을 건네는 리듬을 맞춘다: 차돌이는요 · 차돌이와 함께한 지 · 차돌이의 하루하루.
   - 다른 페이지: `Kicker`(메뉴 이름과 같은 단어만).
 - 사진은 원본(3:4)을 기준으로 배치에 맞춰 3:4 · 4:5 · 1:1로 자른다(`components/ui/Photo.tsx`의 `ratio`). 푸터 사진만 가로 3:2(`ratio="wide"`)로 쓰고, 파일은 `resize-photos.mjs`의 `FAREWELL`로 따로 만든다. 테두리·그림자 없이 모서리만 아주 살짝(3px).
 - 자를 때 차돌이(귀 끝·턱·발)가 잘리면 안 된다. 귀가 사진 맨 위에 닿은 사진은 `lib/gallery.ts`에서 `photo(..., { focus: "top" })`으로 정사각형 칸에서도 위쪽부터 보이게 한다.

@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { Photo as PhotoData } from "@/lib/gallery";
 
 /** 사진 모양: 테두리·그림자 없이 모서리만 아주 살짝 둥글게. 사진첩의 버튼도 같이 쓴다.
- * 불러오기 전 바탕은 honey. honey 바탕 구간(홈 MOMENTS, 푸터)에서는 --photo-bg 를 apricot 으로 준다. */
+ * 불러오기 전 바탕은 honey. honey 바탕 구간(푸터)에서는 --photo-bg 를 apricot 으로 준다. */
 export const photoShape = "overflow-hidden rounded-[3px] bg-[var(--photo-bg,var(--color-honey))]";
 
 /** 원본(3:4)을 기준으로 배치에 맞춰 자르는 비율. wide(3:2) 는 푸터 사진에만 쓴다. */
