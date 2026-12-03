@@ -156,6 +156,7 @@ public/images/        home/ diary/ friends/
   - 홈: 번호 라벨(`components/ui/SectionLabel.tsx`, 예: `01 — HELLO`). 번호는 인사(HELLO)부터 01로 센다. 번호와 선은 화면 읽기 프로그램에 숨기고 단어만 읽힌다.
     단어는 메뉴 이름이거나 섹션을 한 단어로 부르는 말(HELLO, DAYS)만.
     한글 제목은 "차돌이 + 조사"로 말을 건네는 리듬을 맞춘다: 차돌이는요 · 차돌이와 함께한 지 · 차돌이의 하루하루.
+    라벨과 한글 제목은 세 섹션 모두 같은 틀이다: 라벨 아래 `mb-5`, 제목 h2 `text-3xl sm:text-4xl` bold. 본문은 HELLO 소개 글과 같은 20px·줄간격 1.75.
   - 다른 페이지: `Kicker`(메뉴 이름과 같은 단어만).
 - 사진은 원본(3:4)을 기준으로 배치에 맞춰 3:4 · 4:5 · 1:1로 자른다(`components/ui/Photo.tsx`의 `ratio`). 푸터 사진만 가로 3:2(`ratio="wide"`)로 쓰고, 파일은 `resize-photos.mjs`의 `FAREWELL`로 따로 만든다. 테두리·그림자 없이 모서리만 아주 살짝(3px).
 - 자를 때 차돌이(귀 끝·턱·발)가 잘리면 안 된다. 귀가 사진 맨 위에 닿은 사진은 `lib/gallery.ts`에서 `photo(..., { focus: "top" })`으로 정사각형 칸에서도 위쪽부터 보이게 한다.
