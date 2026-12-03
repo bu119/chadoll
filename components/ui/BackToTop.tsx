@@ -34,7 +34,7 @@ export function BackToTop() {
       hidden={!shown}
       aria-label="맨 위로"
       title="맨 위로"
-      className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-30 flex size-12 items-center justify-center rounded-full border border-brown bg-ivory text-cocoa transition-colors hover:border-cocoa"
+      className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-30 flex size-12 items-center justify-center rounded-full border border-shade bg-paper text-ink transition-colors hover:border-ink"
     >
       <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M12 19V5M5 12l7-7 7 7" />

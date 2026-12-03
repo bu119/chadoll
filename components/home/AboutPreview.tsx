@@ -25,7 +25,7 @@ export function AboutPreview() {
           <SectionLabel no={1} className="mb-5">
             ABOUT
           </SectionLabel>
-          <h2 id="about-title" className="text-3xl font-bold tracking-[-0.02em] text-cocoa sm:text-4xl">
+          <h2 id="about-title" className="text-3xl font-bold tracking-[-0.02em] text-ink sm:text-4xl">
             차돌이는요
           </h2>
         </Reveal>
@@ -37,8 +37,8 @@ export function AboutPreview() {
             slides={cards.map((card) => (
               <article key={card.id}>
                 <Photo photo={card.photo} ratio="3/4" sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 85vw" />
-                <h3 className="mt-5 text-xl font-semibold text-cocoa sm:text-2xl">{card.title}</h3>
-                <p className="mt-2 break-keep text-lg leading-[1.7] text-cocoa">{card.text}</p>
+                <h3 className="mt-5 text-xl font-semibold text-ink sm:text-2xl">{card.title}</h3>
+                <p className="mt-2 break-keep text-lg leading-[1.7] text-ink">{card.text}</p>
               </article>
             ))}
           />

@@ -136,7 +136,7 @@ export function Carousel({ label, slides, slideClassName, className = "" }: Caro
   };
 
   const controlButton =
-    "flex size-12 items-center justify-center rounded-full border border-line text-cocoa transition-colors hover:border-cocoa focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cocoa";
+    "flex size-12 items-center justify-center rounded-full border border-apricot text-ink transition-colors hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
 
   return (
     <div
@@ -186,7 +186,7 @@ export function Carousel({ label, slides, slideClassName, className = "" }: Caro
             >
               <span
                 aria-hidden="true"
-                className={`block h-2 rounded-full transition-all duration-300 ${index === selected ? "w-6 bg-cocoa" : "w-2 bg-greige"}`}
+                className={`block h-2 rounded-full transition-all duration-300 ${index === selected ? "w-6 bg-ink" : "w-2 bg-apricot"}`}
               />
             </button>
           ))}
@@ -200,7 +200,7 @@ export function Carousel({ label, slides, slideClassName, className = "" }: Caro
             <span aria-hidden="true">→</span>
           </button>
           {count > 0 ? (
-            <p className="ml-3 font-serif text-base lining-nums tabular-nums tracking-[0.12em] text-brown">
+            <p className="ml-3 font-serif text-base lining-nums tabular-nums tracking-[0.12em] text-shade">
               {String(selected + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
             </p>
           ) : null}
@@ -213,7 +213,7 @@ export function Carousel({ label, slides, slideClassName, className = "" }: Caro
             type="button"
             aria-label={autoplayOn ? "저절로 넘기기 멈춤" : "저절로 넘기기"}
             onClick={() => setStopped((value) => !value)}
-            className="-mr-3.5 ml-auto flex size-12 shrink-0 items-center justify-center rounded-full text-brown transition-colors hover:text-cocoa focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-cocoa md:mr-0 md:ml-2"
+            className="-mr-3.5 ml-auto flex size-12 shrink-0 items-center justify-center rounded-full text-shade transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-ink md:mr-0 md:ml-2"
           >
             {autoplayOn ? (
               <svg aria-hidden="true" viewBox="0 0 16 16" className="size-3.5 fill-current">

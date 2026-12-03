@@ -52,8 +52,8 @@ function TraitItem({ trait, place }: { trait: Trait; place: Place }) {
     <li className={place.wrap}>
       <Photo photo={traitPhotos[trait.id]} ratio={place.ratio} sizes={place.sizes} className={place.photo} />
       <div className={place.text}>
-        <h2 className="break-keep text-2xl font-bold tracking-[-0.02em] text-cocoa sm:text-3xl">{trait.title}</h2>
-        <p className="mt-2 break-keep text-lg text-cocoa sm:text-xl">{trait.text}</p>
+        <h2 className="break-keep text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">{trait.title}</h2>
+        <p className="mt-2 break-keep text-lg text-ink sm:text-xl">{trait.text}</p>
       </div>
     </li>
   );

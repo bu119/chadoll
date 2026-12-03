@@ -17,7 +17,7 @@ export function Hero() {
       className="relative h-[calc(100svh_-_var(--header-h))] min-h-[32rem] lg:grid lg:min-h-[36rem] lg:grid-cols-[auto_auto] lg:content-center lg:justify-center lg:gap-x-16 lg:px-8 lg:py-8"
     >
       {/* 사진 칸: 휴대폰은 화면 전체, 데스크톱은 표지 높이(위아래 여백 4rem 뺀 만큼)의 3:4. 겨울에는 눈을 얹는다(WinterSnow). */}
-      <div className="absolute inset-0 overflow-hidden bg-cream lg:relative lg:inset-auto lg:aspect-[3/4] lg:h-[calc(max(100svh_-_var(--header-h),36rem)_-_4rem)] lg:rounded-[3px]">
+      <div className="absolute inset-0 overflow-hidden bg-honey lg:relative lg:inset-auto lg:aspect-[3/4] lg:h-[calc(max(100svh_-_var(--header-h),36rem)_-_4rem)] lg:rounded-[3px]">
         <Image
           src={heroPhoto.src}
           alt={heroPhoto.alt}
@@ -30,22 +30,22 @@ export function Hero() {
         {/* 휴대폰·태블릿: 아래쪽 글자가 사진 위에서도 읽히게 아래만 어둡게 */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-cocoa/85 via-cocoa/35 to-transparent lg:hidden"
+          className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-ink/85 via-ink/35 to-transparent lg:hidden"
         />
       </div>
 
-      <div className="absolute inset-x-0 bottom-0 px-5 pb-4 text-ivory sm:px-8 lg:static lg:flex lg:flex-col lg:px-0 lg:pb-0 lg:text-cocoa">
+      <div className="absolute inset-x-0 bottom-0 px-5 pb-4 text-paper sm:px-8 lg:static lg:flex lg:flex-col lg:px-0 lg:pb-0 lg:text-ink">
         <div className="lg:my-auto">
           <p className="font-serif text-[clamp(3rem,14vw,5rem)] font-normal uppercase leading-none tracking-[0.16em] lg:text-[clamp(5rem,7.5vw,7.5rem)] lg:tracking-[0.14em]">
             {site.name}
           </p>
-          <p className="mt-3 font-serif text-2xl italic lg:mt-5 lg:text-3xl lg:text-brown">{site.subtitle}</p>
+          <p className="mt-3 font-serif text-2xl italic lg:mt-5 lg:text-3xl lg:text-shade">{site.subtitle}</p>
         </div>
 
         <a
           href="#hello"
           aria-label="아래로 내려가 차돌이 소개 보기"
-          className="mt-6 inline-flex min-h-12 items-center gap-4 font-serif text-sm uppercase tracking-[0.3em] lg:mt-0 lg:text-brown"
+          className="mt-6 inline-flex min-h-12 items-center gap-4 font-serif text-sm uppercase tracking-[0.3em] lg:mt-0 lg:text-shade"
         >
           <span aria-hidden="true" className="h-px w-12 bg-current" />
           Scroll

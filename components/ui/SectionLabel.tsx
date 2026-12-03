@@ -10,7 +10,7 @@ type SectionLabelProps = {
 export function SectionLabel({ no, children, className = "" }: SectionLabelProps) {
   return (
     <p
-      className={`font-serif text-base font-medium uppercase leading-none tracking-[0.24em] text-brown lining-nums ${className}`}
+      className={`font-serif text-base font-medium uppercase leading-none tracking-[0.24em] text-moss lining-nums ${className}`}
     >
       {String(no).padStart(2, "0")}
       <span aria-hidden="true" className="mx-3 tracking-normal">

@@ -11,15 +11,15 @@ export function DaysCounter({ serverDays }: { serverDays: number }) {
   const days = useTodayValue(getDaysTogether, serverDays);
 
   return (
-    <section aria-label="차돌이와 함께한 날" className="bg-cream px-5 py-section sm:px-8 md:py-section-lg">
+    <section aria-label="차돌이와 함께한 날" className="bg-honey px-5 py-section sm:px-8 md:py-section-lg">
       <SectionLabel no={2} className="mx-auto mb-8 max-w-6xl md:mb-10">
         DAYS
       </SectionLabel>
       <div className="mx-auto max-w-6xl lg:grid lg:grid-cols-12 lg:items-end lg:gap-8">
         {/* 리드줄 선은 "4,502일" 너비에 딱 맞춘다. */}
         <Reveal className="w-fit lg:col-span-8">
-          <p className="text-xl font-semibold text-cocoa sm:text-2xl">차돌이와 함께한 지</p>
-          <p className="mt-1 leading-none text-cocoa">
+          <p className="text-xl font-semibold text-ink sm:text-2xl">차돌이와 함께한 지</p>
+          <p className="mt-1 leading-none text-ink">
             {/* 화면 폭의 절반 가까이. 화면에 들어오면 0 부터 세어 올라간다(CountUp). */}
             <CountUp
               value={days}
@@ -27,10 +27,10 @@ export function DaysCounter({ serverDays }: { serverDays: number }) {
             />
             <span className="ml-2 text-3xl font-semibold sm:text-4xl">일</span>
           </p>
-          <LeashLine className="mt-2 w-full text-leash" />
+          <LeashLine className="mt-2 w-full text-moss" />
         </Reveal>
         <Reveal order={1} className="mt-6 lg:col-span-4 lg:mt-0 lg:pb-6">
-          <p className="max-w-sm break-keep text-lg text-cocoa">
+          <p className="max-w-sm break-keep text-lg text-ink">
             {/* 휴대폰에서도 어색하게 끊기지 않게 세 줄로 나눈다. */}
             2014년 7월 24일,{" "}
             <span className="block">작은 솜뭉치가 우리 집에 왔어요.</span>

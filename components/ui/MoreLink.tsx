@@ -5,9 +5,9 @@ export function MoreLink({ href, children, className = "" }: { href: string; chi
   return (
     <Link
       href={href}
-      className={`group inline-flex min-h-12 items-center gap-2 text-lg font-semibold text-cocoa ${className}`}
+      className={`group inline-flex min-h-12 items-center gap-2 text-lg font-semibold text-ink ${className}`}
     >
-      <span className="underline decoration-golden decoration-2 underline-offset-[7px] transition-colors group-hover:decoration-cocoa">
+      <span className="underline decoration-moss decoration-2 underline-offset-[7px] transition-colors group-hover:decoration-ink">
         {children}
       </span>
       {/* 마우스를 올리면 화살표가 가는 쪽으로 살짝 밀린다. */}
