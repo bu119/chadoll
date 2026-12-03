@@ -1,12 +1,18 @@
+import { AgeText } from "@/components/home/AgeText";
+import { DaysText } from "@/components/home/DaysText";
 import { Photo, type PhotoRatio } from "@/components/ui/Photo";
+import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
-import { getTakenDate } from "@/lib/date";
+import { getAdoption, getTakenDate } from "@/lib/date";
 import { getGrowthPhotos, type GrowthPhoto } from "@/lib/gallery";
+import { getTodaySnapshot } from "@/lib/today";
 
 /**
  * 해마다 한 장(같은 해라도 나이가 다르면 따로), 아기 때부터 지금까지 자라 온 모습. 나이는 사진 찍은 달로 계산한다.
  * 휴대폰: 처음·마지막은 두 칸 크게, 사이는 두 장씩 엇갈려 놓는다.
  * 데스크톱: 처음 사진 옆에 작은 사진 네 장(2×2), 아래 줄에 작은 사진 두 장과 마지막(지금) 사진.
+ * 설명은 시간 순서의 한 단락: 우리 집에 온 날(생후 N개월) → 오늘로 N일째(홈 DAYS 와 같은 계산)·지금 나이 → 해마다 한 장.
+ * 사진은 화면에 들어오면 홈과 같은 Reveal 로 나타난다(둘씩 100ms 차이).
  */
 type Place = { item: string; ratio: PhotoRatio; sizes: string };
 
@@ -55,36 +61,52 @@ function AgeLabel({ taken, now }: { taken: string; now: boolean }) {
   );
 }
 
-function GrowthItem({ photo, place, now }: { photo: GrowthPhoto; place: Place; now: boolean }) {
+function GrowthItem({ photo, place, now, order }: { photo: GrowthPhoto; place: Place; now: boolean; order: number }) {
   return (
     <li className={place.item}>
-      <Photo photo={photo} ratio={place.ratio} sizes={place.sizes} />
-      <p className="mt-3 text-lg font-semibold leading-snug text-ink">
-        <Num>{getTakenDate(photo.taken).year}</Num>
-        <span className="text-shade"> · </span>
-        <AgeLabel taken={photo.taken} now={now} />
-      </p>
-      <p className="mt-1 break-keep text-base text-shade">{photo.note}</p>
+      <Reveal order={order}>
+        <Photo photo={photo} ratio={place.ratio} sizes={place.sizes} />
+        <p className="mt-3 text-lg font-semibold leading-snug text-ink">
+          <Num>{getTakenDate(photo.taken).year}</Num>
+          <span className="text-shade"> · </span>
+          <AgeLabel taken={photo.taken} now={now} />
+        </p>
+        <p className="mt-1 break-keep text-base text-shade">{photo.note}</p>
+      </Reveal>
     </li>
   );
 }
 
-/** 설명 문장용 나이: "생후 3개월" · "12살" */
-function ageText(taken: string): string {
-  const { age, months } = getTakenDate(taken);
-  return age < 1 ? `생후 ${months}개월` : `${age}살`;
-}
-
-export function Timeline() {
+export async function Timeline() {
+  const { age, daysTogether } = await getTodaySnapshot();
+  const adoption = getAdoption();
   const photos = getGrowthPhotos();
-  const first = ageText(photos[0].taken);
-  const last = ageText(photos[photos.length - 1].taken);
 
   return (
     <Section
       id="timeline"
       title="솜뭉치에서 신사로"
-      description={`${first} 작은 솜뭉치가 ${last} 의젓한 신사가 되기까지, 자라 온 모습을 한 장씩 모았어요.`}
+      description={
+        // 태블릿부터는 한 문장씩 한 줄에 둬서 "12살 / 의젓한"처럼 어색하게 끊기지 않게 한다.
+        <>
+          <span className="sm:block">
+            <Num>{adoption.year}</Num>년 <Num>{adoption.month}</Num>월 <Num>{adoption.day}</Num>일, 생후{" "}
+            <Num>{adoption.months}</Num>개월 작은 솜뭉치가 우리 집에 왔어요.
+          </span>{" "}
+          <span className="sm:block">
+            오늘로{" "}
+            <span className="font-serif lining-nums">
+              <DaysText serverDays={daysTogether} />
+            </span>
+            일째, 이제는{" "}
+            <span className="font-serif lining-nums">
+              <AgeText serverAge={age} />
+            </span>
+            살 의젓한 신사예요.
+          </span>{" "}
+          <span className="sm:block">자라 온 모습을 해마다 한 장씩 모았어요.</span>
+        </>
+      }
     >
       <ol className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4 md:gap-x-8 md:gap-y-12">
         {photos.map((photo, index) => (
@@ -93,6 +115,7 @@ export function Timeline() {
             photo={photo}
             place={placeOf(index, photos.length)}
             now={index === photos.length - 1}
+            order={index % 2}
           />
         ))}
       </ol>

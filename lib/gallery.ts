@@ -205,6 +205,7 @@ const scenes: GalleryScene[] = [
     note: "리본도 털모자도 차돌이가 하면 다 어울려요.",
     photos: [
       photo("gallery-33", "초록 리본을 달고 초록 옷을 입은 채 웃는 차돌이"),
+      photo("gallery-151", "파란 겨울 하늘 아래 무릎에 앉아 활짝 웃는 차돌이"),
       photo("gallery-37", "크리스마스트리 앞 하얀 러그에 앉은 차돌이"),
       photo("gallery-95", "크리스마스트리 앞 하얀 털 러그에 엎드려 활짝 웃는 차돌이"),
       photo("gallery-96", "크리스마스트리 옆 하얀 털 러그에 앉아 옆을 바라보는 차돌이"),
@@ -396,7 +397,7 @@ const growthFiles: { file: string; note?: string }[] = [
   { file: "gallery-129", note: "손! 하는 겨울 산책" }, // 2017-01 2살
   { file: "gallery-144", note: "나비넥타이 신사" }, // 2017-06 3살
   { file: "gallery-146", note: "햇살 아래 낮잠" }, // 2018-10 4살
-  { file: "gallery-97", note: "나무 데크 산책길" }, // 2021-02 6살
+  { file: "gallery-151", note: "무릎 위에서 쉬는 겨울 산책" }, // 2021-02 6살
   { file: "gallery-43", note: "숲길 산책" }, // 2021-11 7살
   { file: "gallery-64", note: "봄 잔디밭에서" }, // 2022-05
   { file: "gallery-37", note: "크리스마스트리 앞에서" }, // 2023-11
