@@ -101,8 +101,11 @@ function sizesOf(spread: Spread, i: number): string {
   return "(min-width: 768px) 25vw, 50vw";
 }
 
-/** 사진첩의 장면들. 사진을 누르면 PhotoViewer 가 크게 보여준다. */
-export function SceneSpreads({ scenes }: { scenes: GalleryScene[] }) {
+/**
+ * 사진첩의 장면들. 사진을 누르면 PhotoViewer 가 크게 보여준다.
+ * 장면 제목 옆에는 찍은 해("2015–2016")를 작게 둔다. 계산은 서버(MomentsView)에서 해서 넘긴다.
+ */
+export function SceneSpreads({ scenes, years }: { scenes: GalleryScene[]; years: Partial<Record<SceneId, string>> }) {
   const [expanded, setExpanded] = useState<SceneId[]>([]);
 
   return (
@@ -123,9 +126,17 @@ export function SceneSpreads({ scenes }: { scenes: GalleryScene[] }) {
             className="grid scroll-mt-24 md:scroll-mt-40 grid-cols-2 gap-3 sm:gap-4 md:grid-cols-12 md:gap-6"
           >
             <div className={`col-span-2 mb-2 md:mb-0 ${heading[spread]}`}>
-              <h2 id={`scene-${scene.id}`} className="text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
-                {scene.title}
-              </h2>
+              <div className="flex flex-wrap items-baseline gap-x-3">
+                <h2 id={`scene-${scene.id}`} className="text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+                  {scene.title}
+                </h2>
+                {years[scene.id] ? (
+                  <p className="font-serif text-base lining-nums text-shade">
+                    <span className="sr-only">찍은 해 </span>
+                    {years[scene.id]}
+                  </p>
+                ) : null}
+              </div>
               <p className="mt-2 max-w-sm break-keep text-shade">{scene.note}</p>
             </div>
 

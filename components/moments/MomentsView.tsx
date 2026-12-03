@@ -3,10 +3,20 @@ import { SceneSpreads } from "@/components/moments/SceneSpreads";
 import { Chip } from "@/components/ui/Chip";
 import { ChipRow } from "@/components/ui/ChipRow";
 import { Kicker } from "@/components/ui/Kicker";
-import { getMoments, getSceneGroups, toMomentPhotos, type GroupId } from "@/lib/gallery";
+import { MoreLink } from "@/components/ui/MoreLink";
+import {
+  getMoments,
+  getNextGroup,
+  getSceneGroups,
+  getSceneYears,
+  toMomentPhotos,
+  type GroupId,
+  type SceneId,
+} from "@/lib/gallery";
 
 /**
  * 사진첩 페이지 본문. group 이 있으면 그 주제의 장면만 보여준다.
+ * 장면 제목 옆 찍은 해는 여기서 계산해 넘긴다. 주제 페이지 끝에는 다음 주제로 가는 링크를 둔다.
  * 주제 칩 줄은 내려도 위에 붙어 있다(휴대폰은 화면 맨 위, 데스크톱은 헤더 아래). 바탕이 paper 라 뒤 사진이 비치지 않는다.
  */
 export function MomentsView({ group }: { group?: GroupId }) {
@@ -24,6 +34,13 @@ export function MomentsView({ group }: { group?: GroupId }) {
     })),
   );
   const currentHref = group ? `/moments/${group}` : "/moments";
+  const years: Partial<Record<SceneId, string>> = {};
+  for (const scene of scenes) {
+    const range = getSceneYears(scene);
+    if (range) years[scene.id] = range;
+  }
+  // 주제 페이지 끝에서 다음 주제로 이어 보기. 마지막 주제 다음은 첫 주제.
+  const next = group ? getNextGroup(group) : null;
 
   return (
     <div className="px-5 pb-20 pt-12 sm:px-8 sm:pb-28 sm:pt-16">
@@ -76,9 +93,15 @@ export function MomentsView({ group }: { group?: GroupId }) {
 
         <div className="mt-12 sm:mt-16">
           <PhotoViewer photos={photos}>
-            <SceneSpreads scenes={scenes} />
+            <SceneSpreads scenes={scenes} years={years} />
           </PhotoViewer>
         </div>
+
+        {next ? (
+          <div className="mt-20 border-t border-apricot pt-8 sm:mt-28">
+            <MoreLink href={`/moments/${next.id}`}>{`다음은 ${next.title} 사진이에요`}</MoreLink>
+          </div>
+        ) : null}
       </div>
     </div>
   );
