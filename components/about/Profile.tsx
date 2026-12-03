@@ -21,15 +21,18 @@ export async function Profile() {
 
   return (
     <section aria-labelledby="profile-title" className="px-5 pb-16 pt-12 sm:px-8 sm:pb-24 sm:pt-16">
-      {/* 휴대폰: 제목 → 사진 → 소개 글 → 표 (홈 HELLO 처럼 사진을 먼저 보인다).
-          데스크톱: 왼쪽에 제목·소개 글·표, 오른쪽에 사진. 사진 윗줄은 ABOUT 라벨과 맞는다. */}
+      {/* 휴대폰: 라벨 → 제목 → 사진 → 소개 글 → 표 (홈 HELLO 처럼 사진을 먼저 보인다).
+          데스크톱: 왼쪽에 제목·소개 글·표, 오른쪽에 사진. 라벨은 격자 밖 위에 두어, 사진 윗줄이 제목(차돌이는요)과 맞는다. */}
+      <div className="mx-auto max-w-6xl">
+        <Kicker className="mb-4">ABOUT</Kicker>
+      </div>
       <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-12 md:gap-x-8 md:gap-y-0">
-        <div className="md:col-span-6 md:row-start-1">
-          <Kicker className="mb-4">ABOUT</Kicker>
-          <h1 id="profile-title" className="text-4xl font-bold tracking-[-0.02em] text-ink sm:text-5xl">
-            차돌이는요
-          </h1>
-        </div>
+        <h1
+          id="profile-title"
+          className="text-4xl font-bold tracking-[-0.02em] text-ink sm:text-5xl md:col-span-6 md:row-start-1"
+        >
+          차돌이는요
+        </h1>
 
         <Photo
           photo={profilePhoto}
