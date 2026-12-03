@@ -63,7 +63,7 @@ function TraitItem({ trait, place, no }: { trait: Trait; place: Place; no: numbe
         <p aria-hidden className="mb-2 font-serif text-base lining-nums tracking-[0.1em] text-shade">
           {String(no).padStart(2, "0")}
         </p>
-        <h3 className="break-keep text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">{trait.title}</h3>
+        <h3 className="break-keep text-xl font-semibold tracking-[-0.02em] text-ink sm:text-2xl">{trait.title}</h3>
         <p className="mt-2 break-keep text-lg text-ink sm:text-xl">{trait.text}</p>
       </Reveal>
     </li>
