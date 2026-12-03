@@ -142,7 +142,8 @@ public/images/        home/ diary/ friends/
 - 홈 표지(`components/home/Hero.tsx`): 헤더 아래 첫 화면을 꽉 채운다(`--header-h`).
   휴대폰·태블릿은 사진을 꽉 채우고 아래쪽에 CHADOLL·서브타이틀을 얹는다(아래쪽만 그라데이션). 데스크톱(lg)은 왼쪽 3:4 사진 + 오른쪽 큰 CHADOLL.
   가로로 긴 표지 사진이 생기면 데스크톱도 꽉 채우는 방식으로 바꾼다. 이름(h1)과 소개·SNS는 그 아래 인사(`Intro`, `01 — HELLO`)에 둔다.
-  인사의 이름은 표지 CHADOLL보다 한 단계 작게 두고(`clamp(3.25rem,9vw,5rem)`), 올려다보는 작은 사진 하나(`lib/gallery.ts`의 `helloPhoto`)를 곁들인다.
+  인사의 이름은 표지 CHADOLL보다 한 단계 작게 두고(`clamp(3.25rem,9vw,5rem)`), 활짝 웃는 작은 사진 하나(`lib/gallery.ts`의 `helloPhoto`)를 곁들인다.
+  데스크톱은 사진 · 이름 · 소개를 한 줄로 놓고 아랫줄을 맞춘다. 휴대폰은 이름 → 사진 → 소개.
   헤더 바탕은 늘 paper라 뒤 내용이 비치지 않는다. 홈 맨 위에서만 구분선 없이 시작해 내리면 구분선이 생긴다(`HeaderShell`).
 - 글꼴은 두 가지만 쓴다.
   - 한글 본문·제목: SUIT Variable (`app/fonts/SUIT-Variable.woff2`, next/font/local, `font-sans`). 본문 400, 소제목 600, 제목 700.

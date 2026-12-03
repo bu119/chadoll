@@ -8,7 +8,8 @@ import { chadol, site } from "@/lib/site";
 /**
  * 표지 바로 아래 인사. 페이지의 제목(h1)이 여기 있다. honey 바탕으로 바로 아래 ABOUT(paper)과 구분한다.
  * 이름은 표지의 CHADOLL 보다 한 단계 작게 둬서 서로 다투지 않게 한다.
- * 휴대폰: 라벨 → 이름 → 작은 사진 → 소개 → SNS. 데스크톱: 왼쪽 이름, 오른쪽에 작은 사진과 그 아래 소개·SNS.
+ * 휴대폰: 라벨 → 이름 → 작은 사진 → 소개 → SNS.
+ * 데스크톱: 왼쪽부터 작은 사진 · 라벨과 이름 · 소개와 SNS 를 한 줄로 놓고 아랫줄을 맞춘다.
  * honey 바탕이라 사진 불러오기 전 바탕은 apricot(--photo-bg)으로 준다.
  */
 export function Intro() {
@@ -19,7 +20,7 @@ export function Intro() {
       className="scroll-mt-20 bg-honey px-5 py-section sm:px-8 md:py-section-lg [--photo-bg:var(--color-apricot)]"
     >
       <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-12 md:items-end md:gap-8">
-        <Reveal className="md:col-span-7">
+        <Reveal className="md:col-span-4 lg:col-span-5">
           <SectionLabel no={1} className="mb-6">
             HELLO
           </SectionLabel>
@@ -32,9 +33,16 @@ export function Intro() {
             </span>
           </h1>
         </Reveal>
-        <Reveal order={1} className="md:col-span-5 md:pb-3">
-          <Photo photo={helloPhoto} ratio="4/5" sizes="(min-width: 768px) 208px, 45vw" className="w-[45%] max-w-52 md:w-52" />
-          <p className="mt-8 max-w-[30ch] break-keep text-xl leading-[1.75] text-ink">
+        <Reveal order={1} className="md:order-first md:col-span-3 lg:col-span-2">
+          <Photo
+            photo={helloPhoto}
+            ratio="4/5"
+            sizes="(min-width: 1024px) 170px, (min-width: 768px) 25vw, 45vw"
+            className="w-[45%] max-w-52 md:w-full md:max-w-none"
+          />
+        </Reveal>
+        <Reveal order={2} className="md:col-span-5 md:pb-3">
+          <p className="max-w-[30ch] break-keep text-xl leading-[1.75] text-ink">
             간식과 산책을 사랑하는 {chadol.breedName}이에요. 차돌이의 하루를 천천히 구경하고 가세요.
           </p>
           <SocialLinks className="mt-6" />
