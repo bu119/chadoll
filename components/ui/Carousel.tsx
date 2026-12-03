@@ -56,9 +56,12 @@ type CarouselProps = {
  * - 움직임 줄이기 설정이면 저절로 넘기지 않는다.
  * - 끌어서 넘긴 뒤의 클릭은 Embla 가 막는다(끌기 문턱 넘으면 클릭 무시).
  * - 사진은 next/image 기본값(lazy)이라 화면 가까이 온 칸만 불러온다.
+ * - 화면에 다 들어온 카드는 진하게(카드 왼쪽 간격이 틀 밖에 걸쳐 있어 85% 이상 보이면 다 들어온 것으로 본다), 가장자리에 걸친 카드는 opacity 0.6. 데스크톱(3장)·태블릿(2장)은 보이는 카드가 모두 진하고,
+ *   휴대폰은 지금 카드 한 장만 진하다. 자바스크립트 전에는 모두 진하다.
+ * - 저절로 넘기는 동안 멈춤 단추 옆 얇은 moss 막대가 다음 카드까지 남은 시간만큼 채워진다. 멈추면 막대도 사라진다.
  */
 export function Carousel({ label, slides, slideClassName, className = "" }: CarouselProps) {
-  const [viewportRef, api] = useEmblaCarousel({ loop: true, align: "start" });
+  const [viewportRef, api] = useEmblaCarousel({ loop: true, align: "start", inViewThreshold: 0.85 });
   const { selected, count } = useEmblaSnapshot(api);
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -77,6 +80,8 @@ export function Carousel({ label, slides, slideClassName, className = "" }: Caro
   /** 손가락·마우스로 누르고 있는지. 누른 채 칸이 바뀌었을 때만 "직접 넘겼다"고 본다. */
   const pointerDownRef = useRef(false);
   const [inView, setInView] = useState(false);
+  /** 화면에 다 들어온 칸 번호. 아직 모르면 null(모두 진하게). */
+  const [fullyVisible, setFullyVisible] = useState<number[] | null>(null);
 
   const autoplayOn = hydrated && !reducedMotion && !stopped;
   const running = autoplayOn && !hovered && !focused && !pressed && inView && pageVisible;
@@ -89,6 +94,17 @@ export function Carousel({ label, slides, slideClassName, className = "" }: Caro
     observer.observe(root);
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    if (!api) return;
+    const update = () => setFullyVisible(api.slidesInView());
+    // Embla 가 처음 알림을 이 구독보다 먼저 보낼 수 있어, 붙자마자 한 번 읽는다.
+    queueMicrotask(update);
+    api.on("slidesInView", update).on("reInit", update);
+    return () => {
+      api.off("slidesInView", update).off("reInit", update);
+    };
+  }, [api]);
 
   // 누르고 있는 동안은 잠깐 멈춘다. 끌어서 다른 칸으로 넘겼을 때만 이번 방문 동안 저절로 넘기지 않는다.
   // 누르기만 했거나 화면을 위아래로 내리다 스친 것은 칸이 바뀌지 않으니 무시한다.
@@ -163,7 +179,9 @@ export function Carousel({ label, slides, slideClassName, className = "" }: Caro
               role="group"
               aria-roledescription="slide"
               aria-label={`${slides.length}개 중 ${index + 1}번째`}
-              className={`min-w-0 shrink-0 grow-0 pl-4 sm:pl-6 ${slideClassName}`}
+              className={`min-w-0 shrink-0 grow-0 pl-4 sm:pl-6 motion-safe:transition-opacity motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                fullyVisible && !fullyVisible.includes(index) ? "opacity-60" : ""
+              } ${slideClassName}`}
             >
               {slide}
             </div>
@@ -206,6 +224,19 @@ export function Carousel({ label, slides, slideClassName, className = "" }: Caro
           ) : null}
         </div>
 
+        {/* 진행 막대: 저절로 넘기는 동안만 보인다. 칸이 바뀌거나 다시 넘기기 시작하면 처음부터 채운다. */}
+        {autoplayOn ? (
+          <div aria-hidden="true" className="ml-auto h-0.5 w-10 overflow-hidden bg-apricot md:ml-6">
+            {running ? (
+              <div
+                key={selected}
+                className="carousel-progress h-full bg-moss"
+                style={{ animationDuration: `${AUTOPLAY_MS}ms` }}
+              />
+            ) : null}
+          </div>
+        ) : null}
+
         {/* 저절로 넘기기 멈춤/다시 넘기기. 점과 어울리게 작은 아이콘만 두고(누르는 칸은 48px), 이름은 화면 읽기 프로그램에 알린다.
             움직임 줄이기 설정이면 저절로 넘기지 않으니 두지 않는다. */}
         {hydrated && !reducedMotion ? (
@@ -213,7 +244,7 @@ export function Carousel({ label, slides, slideClassName, className = "" }: Caro
             type="button"
             aria-label={autoplayOn ? "저절로 넘기기 멈춤" : "저절로 넘기기"}
             onClick={() => setStopped((value) => !value)}
-            className="-mr-3.5 ml-auto flex size-12 shrink-0 items-center justify-center rounded-full text-shade transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-ink md:mr-0 md:ml-2"
+            className={`-mr-3.5 flex size-12 shrink-0 items-center justify-center rounded-full text-shade transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-ink md:mr-0 ${autoplayOn ? "ml-1" : "ml-auto md:ml-2"}`}
           >
             {autoplayOn ? (
               <svg aria-hidden="true" viewBox="0 0 16 16" className="size-3.5 fill-current">

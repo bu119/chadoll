@@ -13,7 +13,7 @@
   --color-shade: #6b625c;
   /* ink(까만 코): 제목·본문, 사진 크게 보기 바탕 (paper 위 15.1, honey 위 12.5) */
   --color-ink: #2a2421;
-  /* moss(모스 올리브): 하나뿐인 포인트. 번호 라벨, 링크 밑줄, 선택된 주제 칩, DAYS 리드줄 네 곳에만.
+  /* moss(모스 올리브): 하나뿐인 포인트. 번호 라벨, 링크 밑줄, 선택된 주제 칩, DAYS 리드줄, 캐러셀 진행 막대 다섯 곳에만.
      넓은 면적·배경에는 쓰지 않는다. (paper 위 5.7, honey 위 4.7, moss 위 paper 글자 5.7) */
   --color-moss: #5e6b3a;
 
@@ -124,6 +124,45 @@ body {
     opacity: 1;
     transform: none;
   }
+}
+
+/* 홈 표지가 처음 열릴 때 한 번(Hero). 글자는 올라오며 나타나고, SCROLL 옆 선은 왼쪽부터 그려진다.
+   --hero-delay 로 130ms씩 늦춘다. 움직임 줄이기 설정이면 처음부터 그대로 보인다. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-in {
+    animation: hero-in 800ms cubic-bezier(0.22, 1, 0.36, 1) var(--hero-delay, 0ms) both;
+  }
+
+  .hero-line {
+    transform-origin: left;
+    animation: hero-line 800ms cubic-bezier(0.22, 1, 0.36, 1) var(--hero-delay, 0ms) both;
+  }
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-line {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* 캐러셀 자동 넘김 진행 막대(Carousel). 다음 카드로 넘어갈 때까지 왼쪽부터 채워진다. 길이는 style 의 animation-duration. */
+.carousel-progress {
+  transform-origin: left;
+  animation: hero-line linear both;
 }
 
 @media (prefers-reduced-motion: reduce) {
