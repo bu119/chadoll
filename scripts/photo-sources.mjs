@@ -209,14 +209,14 @@ export const PHOTOS = {
   "gallery-154": 198,
   "gallery-155": 199, // 소풍: 텐트
   "gallery-156": 200, // 더 가까이: 하늘색 배경 촬영
-  "gallery-157": 201, // 소풍: 돗자리. 솜뭉치에서 신사로 5살
-  "gallery-158": { n: 202, crop: { left: 0.31, top: 0.18, size: 0.55 } }, // 가을: 넓은 잔디밭에서 차돌이 쪽만
+  "gallery-157": 201, // 소풍: 돗자리
+  "gallery-158": { n: 202, crop: { left: 0.31, top: 0.18, size: 0.55 } }, // 가을: 넓은 잔디밭에서 차돌이 쪽만. 솜뭉치에서 신사로 5살
   "gallery-159": { n: 203, crop: { left: 0.25, top: 0.18, size: 0.55 } }, // 오른쪽 돗자리를 빼고 차돌이 쪽만
   // 6살 (2020)
   "gallery-160": 204, // 봄: '차돌' 이름표와 흰 털옷
   "gallery-161": 205,
   "gallery-162": 206,
-  "gallery-163": { n: 207, crop: { left: 0.2, top: 0.2, size: 0.8 } }, // 여름: 왼쪽 아래 보호자 다리를 줄인다
-  "gallery-164": { n: 208, crop: { left: 0.15, top: 0.2, size: 0.8 } },
+  "gallery-163": { n: 207, crop: { left: 0.12, top: 0.12, size: 0.88 } }, // 여름: 귀 끝부터 발끝까지 남기고 왼쪽 아래 보호자 다리를 줄인다
+  "gallery-164": { n: 208, crop: { left: 0.1, top: 0.12, size: 0.85 } },
   "gallery-165": { n: 209, crop: { left: 0.05, top: 0.13, size: 0.77 } }, // 뒤쪽 사람을 빼고 차돌이 위주로
 };

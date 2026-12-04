@@ -426,7 +426,7 @@ const growthFiles: { file: string; note?: string }[] = [
   { file: "gallery-94", note: "공원 산책" }, // 2016-08 2살
   { file: "gallery-144", note: "나비넥타이 신사" }, // 2017-06 3살
   { file: "gallery-146", note: "햇살 아래 낮잠" }, // 2018-10 4살
-  { file: "gallery-157", note: "돗자리 위 함박웃음" }, // 2019-10 5살
+  { file: "gallery-158", note: "민트 스카프 가을 산책" }, // 2019-11 5살
   { file: "gallery-151", note: "무릎 위에서 쉬는 겨울 산책" }, // 2021-02 6살
   { file: "gallery-43", note: "숲길 산책" }, // 2021-11 7살
   { file: "gallery-64", note: "봄 잔디밭에서" }, // 2022-05
