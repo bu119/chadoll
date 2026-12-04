@@ -156,6 +156,8 @@ const scenes: GalleryScene[] = [
       photo("gallery-160", "하얀 털옷에 '차돌' 이름표를 하고 잔디밭에 앉아 웃는 차돌이"),
       photo("gallery-161", "하얀 털옷을 입고 잔디밭에 앉아 하늘을 올려다보는 차돌이"),
       photo("gallery-162", "노을빛을 받으며 하얀 털옷을 입고 옆을 바라보는 차돌이 얼굴", { focus: "top" }),
+      photo("gallery-170", "노란 하네스를 하고 공원 잔디밭에서 눈을 감고 활짝 웃는 차돌이"),
+      photo("gallery-168", "노란 하네스를 하고 공원 돌길 옆에서 혀를 내밀며 활짝 웃는 차돌이 얼굴", { focus: "top" }),
       photo("gallery-64", "나무가 우거진 공원 잔디밭에 얌전히 앉은 차돌이"),
       photo("gallery-65", "노란 하네스에 손수건을 두르고 옆을 바라보는 차돌이"),
       photo("gallery-71", "혀를 내밀고 활짝 웃는 차돌이 얼굴"),
@@ -214,6 +216,7 @@ const scenes: GalleryScene[] = [
     photos: [
       photo("gallery-33", "초록 리본을 달고 초록 옷을 입은 채 웃는 차돌이"),
       photo("gallery-151", "파란 겨울 하늘 아래 무릎에 앉아 활짝 웃는 차돌이"),
+      photo("gallery-167", "햇살 드는 마른 잔디밭에 앉아 정면을 보며 웃는 차돌이"),
       photo("gallery-37", "크리스마스트리 앞 하얀 러그에 앉은 차돌이"),
       photo("gallery-95", "크리스마스트리 앞 하얀 털 러그에 엎드려 활짝 웃는 차돌이"),
       photo("gallery-96", "크리스마스트리 옆 하얀 털 러그에 앉아 옆을 바라보는 차돌이"),
@@ -278,6 +281,7 @@ const scenes: GalleryScene[] = [
       photo("gallery-39", "테라스 의자에 놓인 겉옷 옆에 앉은 차돌이"),
       photo("gallery-40", "햇살 드는 테라스에서 혀로 코를 핥는 차돌이"),
       photo("gallery-41", "햇살에 눈을 감고 혀를 내민 차돌이"),
+      photo("gallery-169", "카페 창가 의자 위 무릎에 앉아 활짝 웃는 차돌이", { focus: "top" }),
       photo("gallery-103", "카페 의자 등받이에 턱을 괴고 꾸벅꾸벅 조는 차돌이"),
       photo("gallery-75", "빵이 담긴 접시 앞 의자에 앉아 웃는 차돌이"),
       photo("gallery-166", "노란 목도리를 하고 카페 바닥 매트 위에 서서 혀를 내밀고 활짝 웃는 차돌이"),
@@ -430,7 +434,7 @@ const growthFiles: { file: string; note?: string }[] = [
   { file: "gallery-158", note: "민트 스카프 가을 산책" }, // 2019-11 5살
   { file: "gallery-151", note: "무릎 위에서 쉬는 겨울 산책" }, // 2021-02 6살
   { file: "gallery-43", note: "숲길 산책" }, // 2021-11 7살
-  { file: "gallery-64", note: "봄 잔디밭에서" }, // 2022-05
+  { file: "gallery-170", note: "눈 감고 활짝" }, // 2022-04 8살
   { file: "gallery-37", note: "크리스마스트리 앞에서" }, // 2023-11
   { file: "gallery-32", note: "초록 리본 단 날" }, // 2024-12
   { file: "gallery-74", note: "카페 소파에서 활짝" }, // 2026-02 11살
