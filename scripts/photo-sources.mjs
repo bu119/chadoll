@@ -219,4 +219,6 @@ export const PHOTOS = {
   "gallery-163": { n: 207, crop: { left: 0.12, top: 0.12, size: 0.88 } }, // 여름: 귀 끝부터 발끝까지 남기고 왼쪽 아래 보호자 다리를 줄인다
   "gallery-164": { n: 208, crop: { left: 0.1, top: 0.12, size: 0.85 } },
   "gallery-165": { n: 209, crop: { left: 0.05, top: 0.13, size: 0.77 } }, // 뒤쪽 사람을 빼고 차돌이 위주로
+  // 카페 (2025-07). 솜뭉치에서 신사로 11살
+  "gallery-166": 65,
 };

@@ -280,6 +280,7 @@ const scenes: GalleryScene[] = [
       photo("gallery-41", "햇살에 눈을 감고 혀를 내민 차돌이"),
       photo("gallery-103", "카페 의자 등받이에 턱을 괴고 꾸벅꾸벅 조는 차돌이"),
       photo("gallery-75", "빵이 담긴 접시 앞 의자에 앉아 웃는 차돌이"),
+      photo("gallery-166", "노란 목도리를 하고 카페 바닥 매트 위에 서서 혀를 내밀고 활짝 웃는 차돌이"),
       photo("gallery-74", "카페 소파 자리에서 고개를 내밀고 웃는 차돌이"),
       photo("gallery-28", "깃 달린 옷을 입고 카페 의자 방석에 앉은 차돌이"),
       photo("gallery-30", "카페 둥근 러그 위에서 웃으며 서 있는 차돌이"),
@@ -432,7 +433,7 @@ const growthFiles: { file: string; note?: string }[] = [
   { file: "gallery-64", note: "봄 잔디밭에서" }, // 2022-05
   { file: "gallery-37", note: "크리스마스트리 앞에서" }, // 2023-11
   { file: "gallery-32", note: "초록 리본 단 날" }, // 2024-12
-  { file: "gallery-79", note: "단풍잎 더미 속으로" }, // 2025-11
+  { file: "gallery-166", note: "카페에서 활짝 웃는 얼굴" }, // 2025-07 11살
   { file: "gallery-53", note: "오늘도 간식 사냥 중" }, // 2026-10 지금
 ];
 
