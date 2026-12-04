@@ -153,6 +153,11 @@ const scenes: GalleryScene[] = [
     note: "연둣빛 잔디 위에서는 발걸음이 가벼워요.",
     photos: [
       photo("gallery-62", "햇살 드는 초록 잔디밭 돌길 위에 선 차돌이"),
+      photo("gallery-160", "하얀 털옷에 '차돌' 이름표를 하고 잔디밭에 앉아 웃는 차돌이"),
+      photo("gallery-161", "하얀 털옷을 입고 잔디밭에 앉아 하늘을 올려다보는 차돌이"),
+      photo("gallery-162", "노을빛을 받으며 하얀 털옷을 입고 옆을 바라보는 차돌이 얼굴", { focus: "top" }),
+      photo("gallery-170", "노란 하네스를 하고 공원 잔디밭에서 눈을 감고 활짝 웃는 차돌이"),
+      photo("gallery-168", "노란 하네스를 하고 공원 돌길 옆에서 혀를 내밀며 활짝 웃는 차돌이 얼굴", { focus: "top" }),
       photo("gallery-64", "나무가 우거진 공원 잔디밭에 얌전히 앉은 차돌이"),
       photo("gallery-65", "노란 하네스에 손수건을 두르고 옆을 바라보는 차돌이"),
       photo("gallery-71", "혀를 내밀고 활짝 웃는 차돌이 얼굴"),
@@ -166,6 +171,9 @@ const scenes: GalleryScene[] = [
     note: "뜨거운 햇살 아래서도, 파도 앞에서도 의젓해요.",
     photos: [
       photo("gallery-67", "파도가 밀려오는 모래사장에 선 차돌이"),
+      photo("gallery-163", "하늘색 하네스를 하고 초록 잔디 앞에서 활짝 웃는 차돌이", { focus: "top" }),
+      photo("gallery-164", "분홍 줄을 매고 잔디밭 가장자리에 서서 웃는 차돌이", { focus: "top" }),
+      photo("gallery-165", "체크무늬 손수건에 빨간 리본을 매고 잔디밭에서 활짝 웃는 차돌이", { focus: "top" }),
       photo("gallery-66", "구름 낀 하늘 아래 잔디밭에서 웃는 차돌이"),
       photo("gallery-68", "파란 파라솔 아래에서 물안경을 쓰고 눈을 감은 차돌이"),
       photo("gallery-106", "품에 안겨 바다 쪽을 바라보는 차돌이 옆얼굴"),
@@ -183,6 +191,8 @@ const scenes: GalleryScene[] = [
     note: "낙엽 밟는 소리를 제일 좋아해요.",
     photos: [
       photo("gallery-03", "알록달록한 단풍을 배경으로 잔디밭에 서 있는 차돌이"),
+      photo("gallery-158", "낙엽 떨어진 잔디밭에서 민트색 스카프를 하고 꼬리를 세운 채 서 있는 차돌이"),
+      photo("gallery-159", "햇살 드는 잔디밭에서 민트색 스카프를 하고 걸어오는 차돌이"),
       photo("gallery-44", "숲속에서 정면을 보며 웃는 차돌이"),
       photo("gallery-42", "숲길에서 먼 곳을 바라보는 차돌이 옆얼굴"),
       photo("gallery-79", "주황빛 단풍잎이 수북이 쌓인 곳에 들어간 차돌이"),
@@ -206,6 +216,7 @@ const scenes: GalleryScene[] = [
     photos: [
       photo("gallery-33", "초록 리본을 달고 초록 옷을 입은 채 웃는 차돌이"),
       photo("gallery-151", "파란 겨울 하늘 아래 무릎에 앉아 활짝 웃는 차돌이"),
+      photo("gallery-167", "햇살 드는 마른 잔디밭에 앉아 정면을 보며 웃는 차돌이"),
       photo("gallery-37", "크리스마스트리 앞 하얀 러그에 앉은 차돌이"),
       photo("gallery-95", "크리스마스트리 앞 하얀 털 러그에 엎드려 활짝 웃는 차돌이"),
       photo("gallery-96", "크리스마스트리 옆 하얀 털 러그에 앉아 옆을 바라보는 차돌이"),
@@ -247,6 +258,8 @@ const scenes: GalleryScene[] = [
     note: "돗자리만 펴면 웃음이 나요.",
     photos: [
       photo("gallery-21", "소풍 나온 잔디밭에서 친구들 사이에 서 있는 차돌이"),
+      photo("gallery-155", "초록 텐트 안 담요 위에 엎드려 웃는 차돌이"),
+      photo("gallery-157", "잔디밭에 편 돗자리 위에 앉아 혀를 내밀고 활짝 웃는 차돌이", { focus: "top" }),
       photo("gallery-77", "체크무늬 돗자리에 앉아 활짝 웃는 차돌이"),
       photo("gallery-102", "민트색 테두리 담요를 두르고 하늘을 올려다보는 차돌이"),
       photo("gallery-76", "꽃무늬 돗자리 위에서 옆을 바라보며 웃는 차돌이"),
@@ -268,8 +281,10 @@ const scenes: GalleryScene[] = [
       photo("gallery-39", "테라스 의자에 놓인 겉옷 옆에 앉은 차돌이"),
       photo("gallery-40", "햇살 드는 테라스에서 혀로 코를 핥는 차돌이"),
       photo("gallery-41", "햇살에 눈을 감고 혀를 내민 차돌이"),
+      photo("gallery-169", "카페 창가 의자 위 무릎에 앉아 활짝 웃는 차돌이", { focus: "top" }),
       photo("gallery-103", "카페 의자 등받이에 턱을 괴고 꾸벅꾸벅 조는 차돌이"),
       photo("gallery-75", "빵이 담긴 접시 앞 의자에 앉아 웃는 차돌이"),
+      photo("gallery-166", "노란 목도리를 하고 카페 바닥 매트 위에 서서 혀를 내밀고 활짝 웃는 차돌이"),
       photo("gallery-74", "카페 소파 자리에서 고개를 내밀고 웃는 차돌이"),
       photo("gallery-28", "깃 달린 옷을 입고 카페 의자 방석에 앉은 차돌이"),
       photo("gallery-30", "카페 둥근 러그 위에서 웃으며 서 있는 차돌이"),
@@ -312,6 +327,10 @@ const scenes: GalleryScene[] = [
       photo("gallery-69", "반짝이는 배경 앞 하얀 털 방석에 앉아 웃는 차돌이"),
       photo("gallery-144", "하늘색 나비넥타이를 하고 벤치에 앉아 웃는 차돌이"),
       photo("gallery-146", "하늘색 담요 위에서 햇살을 받으며 조는 차돌이"),
+      photo("gallery-152", "주황 배경 앞 하얀 털 방석에 앉아 나비 리본 칼라를 하고 옆을 보며 웃는 차돌이"),
+      photo("gallery-153", "주황 배경 앞에서 나비 리본 칼라를 하고 고개를 갸웃하며 웃는 차돌이"),
+      photo("gallery-154", "주황 배경 앞에서 나비 리본 칼라를 하고 정면을 보며 웃는 차돌이"),
+      photo("gallery-156", "하늘색 배경 앞 나무 의자에 앉아 빨간 리본 세일러 칼라를 하고 활짝 웃는 차돌이", { focus: "top" }),
       photo("gallery-43", "숲속 평상 위에서 활짝 웃는 차돌이"),
       photo("gallery-120", "혀를 살짝 내밀고 활짝 웃는 차돌이 얼굴"),
       photo("gallery-73", "햇살 아래 복슬복슬한 털로 앉아 웃는 차돌이"),
@@ -410,16 +429,16 @@ const growthFiles: { file: string; note?: string }[] = [
   { file: "gallery-135", note: "처음 맞는 봄 산책" }, // 2015-03 생후 11개월
   { file: "gallery-125", note: "벚꽃잎 길 첫 봄나들이" }, // 2015-04 1살 (첫 돌 무렵)
   { file: "gallery-94", note: "공원 산책" }, // 2016-08 2살
-  { file: "gallery-129", note: "손! 하는 겨울 산책" }, // 2017-01 2살
   { file: "gallery-144", note: "나비넥타이 신사" }, // 2017-06 3살
   { file: "gallery-146", note: "햇살 아래 낮잠" }, // 2018-10 4살
+  { file: "gallery-158", note: "민트 스카프 가을 산책" }, // 2019-11 5살
   { file: "gallery-151", note: "무릎 위에서 쉬는 겨울 산책" }, // 2021-02 6살
   { file: "gallery-43", note: "숲길 산책" }, // 2021-11 7살
-  { file: "gallery-64", note: "봄 잔디밭에서" }, // 2022-05
+  { file: "gallery-170", note: "눈 감고 활짝" }, // 2022-04 8살
   { file: "gallery-37", note: "크리스마스트리 앞에서" }, // 2023-11
   { file: "gallery-32", note: "초록 리본 단 날" }, // 2024-12
-  { file: "gallery-79", note: "단풍잎 더미 속으로" }, // 2025-11
-  { file: "gallery-53", note: "오늘도 간식 사냥 중" }, // 2026-10 지금
+  { file: "gallery-74", note: "카페 소파에서 활짝" }, // 2026-02 11살
+  { file: "gallery-08", note: "오늘도 간식 사냥 중" }, // 2026-10 지금
 ];
 
 export type GrowthPhoto = MomentPhoto & { taken: string; note: string };

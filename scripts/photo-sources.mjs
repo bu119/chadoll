@@ -41,7 +41,7 @@ export const PHOTOS = {
   "gallery-20": { n: 48, crop: { left: 0.125, top: 0.16, size: 0.7 } }, // 뒤의 사람 다리를 줄인다
   "gallery-21": { n: 47, crop: { left: 0.18, top: 0.085, size: 0.75 } },
   // 카페
-  "gallery-08": { n: 23, crop: { left: 0.155, top: 0.205, size: 0.75 } },
+  "gallery-08": { n: 23, crop: { left: 0.23, top: 0.28, size: 0.6 } }, // 솜뭉치에서 신사로 12살. 화분·의자를 줄이고 차돌이 위주로
   "gallery-09": 27,
   "gallery-10": 29,
   "gallery-22": 37,
@@ -101,7 +101,7 @@ export const PHOTOS = {
   "gallery-72": 107,
   "gallery-73": 129,
   // 카페
-  "gallery-74": 60,
+  "gallery-74": { n: 60, crop: { left: 0.2, top: 0.22, size: 0.6 } }, // 솜뭉치에서 신사로 11살. 창문과 테이블을 줄이고 차돌이 위주로
   "gallery-75": 70,
   // 소풍
   "gallery-76": 66,
@@ -203,4 +203,27 @@ export const PHOTOS = {
   "gallery-150": { n: 195, crop: { left: 0.285, top: 0.265, size: 0.45 } }, // 차·도로·기둥을 빼고 낙엽 위 차돌이만
   // 겨울 (2021-02 무릎 위 겨울 산책). 솜뭉치에서 신사로 6살
   "gallery-151": { n: 126, crop: { left: 0.11, top: 0.2, size: 0.75 } }, // 보호자는 거의 빼고 차돌이 위주로(왼쪽 털 바로 앞까지)
+  // 5살 (2019-04 ~ 2020-03)
+  "gallery-152": 196, // 더 가까이: 주황 배경 촬영
+  "gallery-153": 197,
+  "gallery-154": 198,
+  "gallery-155": 199, // 소풍: 텐트
+  "gallery-156": 200, // 더 가까이: 하늘색 배경 촬영
+  "gallery-157": 201, // 소풍: 돗자리
+  "gallery-158": { n: 202, crop: { left: 0.31, top: 0.18, size: 0.55 } }, // 가을: 넓은 잔디밭에서 차돌이 쪽만. 솜뭉치에서 신사로 5살
+  "gallery-159": { n: 203, crop: { left: 0.25, top: 0.18, size: 0.55 } }, // 오른쪽 돗자리를 빼고 차돌이 쪽만
+  // 6살 (2020)
+  "gallery-160": 204, // 봄: '차돌' 이름표와 흰 털옷
+  "gallery-161": 205,
+  "gallery-162": 206,
+  "gallery-163": { n: 207, crop: { left: 0.12, top: 0.12, size: 0.88 } }, // 여름: 귀 끝부터 발끝까지 남기고 왼쪽 아래 보호자 다리를 줄인다
+  "gallery-164": { n: 208, crop: { left: 0.1, top: 0.12, size: 0.85 } },
+  "gallery-165": { n: 209, crop: { left: 0.05, top: 0.13, size: 0.77 } }, // 뒤쪽 사람을 빼고 차돌이 위주로
+  // 카페 (2025-07)
+  "gallery-166": { n: 65, crop: { left: 0.09, top: 0.14, size: 0.75 } }, // 매트 위 차돌이 위주로, 위쪽 나무 벽과 바닥 러그를 줄인다
+  // 8살 (2022-04 ~ 2023-02)
+  "gallery-167": { n: 103, crop: { left: 0.11, top: 0.17, size: 0.75 } }, // 겨울: 위쪽 사람과 빈 잔디를 줄인다
+  "gallery-168": { n: 110, crop: { left: 0.04, top: 0.13, size: 0.82 } }, // 봄: 뒤쪽 사람 다리를 줄인다
+  "gallery-169": { n: 102, crop: { left: 0.12, top: 0.13, size: 0.82 } }, // 카페: 창밖 거리를 줄인다
+  "gallery-170": { n: 113, crop: { left: 0.12, top: 0.2, size: 0.75 } }, // 봄: 뒤쪽 나무 줄이 보이게 조금 넓게. 솜뭉치에서 신사로 8살
 };
