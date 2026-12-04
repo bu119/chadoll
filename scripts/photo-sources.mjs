@@ -225,5 +225,5 @@ export const PHOTOS = {
   "gallery-167": { n: 103, crop: { left: 0.11, top: 0.17, size: 0.75 } }, // 겨울: 위쪽 사람과 빈 잔디를 줄인다
   "gallery-168": { n: 110, crop: { left: 0.04, top: 0.13, size: 0.82 } }, // 봄: 뒤쪽 사람 다리를 줄인다
   "gallery-169": { n: 102, crop: { left: 0.12, top: 0.13, size: 0.82 } }, // 카페: 창밖 거리를 줄인다
-  "gallery-170": { n: 113, crop: { left: 0.22, top: 0.36, size: 0.55 } }, // 봄: 하늘과 잔디를 줄이고 차돌이 위주로. 솜뭉치에서 신사로 8살
+  "gallery-170": { n: 113, crop: { left: 0.12, top: 0.2, size: 0.75 } }, // 봄: 뒤쪽 나무 줄이 보이게 조금 넓게. 솜뭉치에서 신사로 8살
 };
