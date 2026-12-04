@@ -101,7 +101,7 @@ export const PHOTOS = {
   "gallery-72": 107,
   "gallery-73": 129,
   // 카페
-  "gallery-74": 60,
+  "gallery-74": { n: 60, crop: { left: 0.2, top: 0.22, size: 0.6 } }, // 솜뭉치에서 신사로 11살. 창문과 테이블을 줄이고 차돌이 위주로
   "gallery-75": 70,
   // 소풍
   "gallery-76": 66,
@@ -219,6 +219,6 @@ export const PHOTOS = {
   "gallery-163": { n: 207, crop: { left: 0.12, top: 0.12, size: 0.88 } }, // 여름: 귀 끝부터 발끝까지 남기고 왼쪽 아래 보호자 다리를 줄인다
   "gallery-164": { n: 208, crop: { left: 0.1, top: 0.12, size: 0.85 } },
   "gallery-165": { n: 209, crop: { left: 0.05, top: 0.13, size: 0.77 } }, // 뒤쪽 사람을 빼고 차돌이 위주로
-  // 카페 (2025-07). 솜뭉치에서 신사로 11살
-  "gallery-166": 65,
+  // 카페 (2025-07)
+  "gallery-166": { n: 65, crop: { left: 0.09, top: 0.14, size: 0.75 } }, // 매트 위 차돌이 위주로, 위쪽 나무 벽과 바닥 러그를 줄인다
 };

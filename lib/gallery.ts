@@ -433,7 +433,7 @@ const growthFiles: { file: string; note?: string }[] = [
   { file: "gallery-64", note: "봄 잔디밭에서" }, // 2022-05
   { file: "gallery-37", note: "크리스마스트리 앞에서" }, // 2023-11
   { file: "gallery-32", note: "초록 리본 단 날" }, // 2024-12
-  { file: "gallery-166", note: "카페에서 활짝 웃는 얼굴" }, // 2025-07 11살
+  { file: "gallery-74", note: "카페 소파에서 활짝" }, // 2026-02 11살
   { file: "gallery-53", note: "오늘도 간식 사냥 중" }, // 2026-10 지금
 ];
 
