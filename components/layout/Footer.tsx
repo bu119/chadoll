@@ -45,12 +45,12 @@ export async function Footer() {
           </div>
           {items.length > 1 ? (
             <nav aria-label="아래 메뉴" className="mt-4 md:hidden">
-              <ul className="flex flex-wrap gap-x-6">
+              <ul className="flex flex-wrap gap-x-4">
                 {items.map((item) => (
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="inline-flex min-h-12 items-center gap-2 font-serif text-base font-semibold tracking-[0.1em] text-ink hover:underline hover:underline-offset-[6px]"
+                      className="inline-flex min-h-12 items-center gap-1.5 font-serif text-base font-semibold tracking-[0.1em] text-ink hover:underline hover:underline-offset-[6px]"
                     >
                       {item.label}
                       <span className="font-sans text-sm font-normal tracking-normal text-shade">{item.hint}</span>

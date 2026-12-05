@@ -40,7 +40,7 @@ export function Photo({ photo, sizes, ratio = "3/4", caption, preload = false, c
           className={photo.focus === "top" ? "object-cover object-top" : "object-cover"}
         />
       </div>
-      {caption ? <figcaption className="mt-3 break-keep text-base text-shade">{caption}</figcaption> : null}
+      {caption ? <figcaption className="mt-3 break-keep text-lg text-shade">{caption}</figcaption> : null}
     </figure>
   );
 }

@@ -84,7 +84,7 @@ function GrowthItem({ photo, place, now, order }: { photo: GrowthPhoto; place: P
             <span className="text-shade"> · </span>
             <AgeLabel taken={photo.taken} now={now} />
           </p>
-          <p className="mt-1 break-keep text-base text-shade">
+          <p className="mt-1 break-keep text-lg text-shade">
             {photo.note}
             <span className="sr-only"> · 그 무렵 사진 더 보기</span>
           </p>

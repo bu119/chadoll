@@ -200,7 +200,7 @@ export function Carousel({ label, slides, slideClassName, className = "" }: Caro
               aria-label={`${index + 1}번째로 가기`}
               aria-current={index === selected ? "true" : undefined}
               onClick={() => go((a) => a.scrollTo(index))}
-              className="flex h-12 w-11 items-center justify-center"
+              className="flex h-12 w-12 items-center justify-center"
             >
               <span
                 aria-hidden="true"
