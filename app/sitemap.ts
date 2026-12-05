@@ -1,10 +1,12 @@
 import type { MetadataRoute } from "next";
-import { getSceneGroups } from "@/lib/gallery";
+import { ageHref, getAgeGroups, getSceneGroups } from "@/lib/gallery";
 import { getNavItems, getSiteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = getSiteUrl();
   const pages = getNavItems().map((item) => item.href);
   const groupPages = getSceneGroups().map((group) => `/moments/${group.id}`);
-  return [...pages, ...groupPages].map((path) => ({ url: `${base}${path === "/" ? "" : path}` }));
+  // 나이별은 묶음마다 대표 주소 하나만 (3~5살 → /moments/age/3)
+  const agePages = ["/moments/age", ...getAgeGroups().map(ageHref)];
+  return [...pages, ...groupPages, ...agePages].map((path) => ({ url: `${base}${path === "/" ? "" : path}` }));
 }
