@@ -19,11 +19,13 @@ const FAREWELL_SIZE = { width: 1800, height: 1200 };
 const ICON = { n: 1, left: 158, top: 112, size: 810 };
 
 // 가로 사진은 세로(3:4)로 자른다. position 으로 남길 쪽을 정한다.
-const fitted = async (n, { position = "centre", crop, ext } = {}) => {
-  let image = sharp(source(n, ext)).rotate(); // rotate: EXIF 방향 보정
+// turn: EXIF 방향 정보 없이 옆으로 누워 저장된 원본을 돌리는 각도(90·180·270). crop 은 돌린 뒤의 사진 기준이다.
+const fitted = async (n, { position = "centre", crop, ext, turn } = {}) => {
+  let image = sharp(source(n, ext)).rotate(turn); // 각도가 없으면 EXIF 방향 보정
   if (crop) {
     const meta = await sharp(source(n, ext)).metadata();
-    const turned = (meta.orientation ?? 1) >= 5; // 옆으로 누운 원본은 가로·세로가 바뀐다
+    // 옆으로 누운 원본(EXIF)이나 90·270도 돌린 원본은 가로·세로가 바뀐다
+    const turned = turn ? turn % 180 !== 0 : (meta.orientation ?? 1) >= 5;
     const width = turned ? meta.height : meta.width;
     const height = turned ? meta.width : meta.height;
     image = image.extract({

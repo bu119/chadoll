@@ -226,4 +226,16 @@ export const PHOTOS = {
   "gallery-168": { n: 110, crop: { left: 0.04, top: 0.13, size: 0.82 } }, // 봄: 뒤쪽 사람 다리를 줄인다
   "gallery-169": { n: 102, crop: { left: 0.12, top: 0.13, size: 0.82 } }, // 카페: 창밖 거리를 줄인다
   "gallery-170": { n: 113, crop: { left: 0.12, top: 0.2, size: 0.75 } }, // 봄: 뒤쪽 나무 줄이 보이게 조금 넓게. 솜뭉치에서 신사로 8살
+  // 솜뭉치 시절 (2014-08 ~ 09)
+  "gallery-171": { n: 210, crop: { left: 0.13, top: 0.16, size: 0.74 } }, // 문틈으로 간식을 물고 나오는 모습 (211은 2초 뒤 같은 장면이라 뺐다)
+  "gallery-172": { n: 221, turn: 270, crop: { left: 0.149, top: 0.206, width: 0.84, height: 0.63 } }, // 휴대폰을 옆으로 들고 찍은 가로 원본. 신문 글씨가 바로 서게 돌리면 세로가 된다
+  "gallery-173": { n: 215, crop: { left: 0, top: 0.1, width: 0.9, height: 0.675 } }, // 215~220은 날짜 없는 작은 원본(810×1440). 2014-09로 손으로 채움
+  "gallery-174": { n: 216, crop: { left: 0.255, top: 0.29, width: 0.7, height: 0.525 } }, // 담요를 줄이고 차돌이를 가운데로
+  "gallery-175": { n: 217, crop: { left: 0.02, top: 0.125, width: 0.867, height: 0.65 } },
+  "gallery-176": { n: 218, crop: { left: 0.1, top: 0.11, width: 0.8, height: 0.6 } }, // 꼬리 끝부터 발까지
+  "gallery-177": { n: 219, crop: { left: 0.2, top: 0.23, width: 0.8, height: 0.6 } }, // 왼쪽 문짝을 줄인다
+  "gallery-178": { n: 220, crop: { left: 0, top: 0, width: 1, height: 0.5625 } }, // 머리가 맨 위에 닿아 있어 위쪽부터 자른다
+  // 더 가까이: 3살(2017-06) · 4살(2018-06)
+  "gallery-179": 213,
+  "gallery-180": { n: 214, crop: { left: 0.2, top: 0.04, size: 0.8 } }, // 왼쪽 보호자 발을 빼고 차돌이 위주로
 };
