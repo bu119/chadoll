@@ -41,8 +41,8 @@
 app/
   layout.tsx          공통 메뉴 · 푸터 · 글꼴 · 기본 메타데이터
   page.tsx            HOME: 표지, 인사, 소개 요약, 함께한 날, 대표 사진
-  about/              ABOUT: 차돌이 소개 전체, 솜뭉치에서 신사로(해마다 한 장)
-  moments/            MOMENTS: 사진첩 전체, [group] 주제별 사진
+  about/              ABOUT: 차돌이 소개 전체, 솜뭉치에서 신사로(나이마다 한 장)
+  moments/            MOMENTS: 사진첩 전체, [group] 주제별 사진, age/ · age/[age] 나이별 사진
   stories/            STORIES: 차돌이 일기 (목록, [slug] 상세) — 2단계
   friends/            차돌이의 친구들 (목록, [slug] 상세)
   guestbook/          방명록
@@ -55,7 +55,8 @@ content/
   friends.ts          친구 목록 데이터
 lib/
   site.ts             브랜드, 차돌이 정보, 메뉴, SNS 링크
-  gallery.ts          사진 데이터, 장면, 주제(sceneGroups), getMoments(group), getSceneGroups(), getFeaturedPhotos()
+  gallery.ts          사진 데이터, 장면, 주제(sceneGroups), getMoments(group), getSceneGroups(), getFeaturedPhotos(),
+                      나이별 묶음 getAgeGroups(), getMomentsByAge(age), ageCoverFiles
   metadata.ts         페이지 메타데이터(pageMetadata)
   date.ts             나이 · 함께한 일수 계산
   diary.ts            getDiaries(), getDiary(slug)  (DB에서 읽기)
@@ -70,6 +71,7 @@ public/images/        home/ diary/ friends/
 - 준비된 페이지만 메뉴에 연다(`enabled`). STORIES는 일기 기록이 생기면 연다.
 
 ### 사진첩 (`/moments`)
+- 보기는 두 가지다: 주제별(기본, `/moments`)과 나이별(`/moments/age`). 제목 설명 아래 "주제별 | 나이별" 글자 링크로 바꾸고, 보고 있는 쪽은 굵게 + moss 밑줄이다. 화면은 `components/moments/MomentsView.tsx` 하나가 두 보기를 모두 그린다.
 - 장면(봄·가을·카페 …)은 제목과 메모를 가진 펼침면 단위다. 장면마다 놓는 방식은 `components/moments/SceneSpreads.tsx`의 `spreadOf`에서 정하고, 이웃한 장면끼리 다르게 한다.
 - 사진은 장면 하나에, 장면은 주제 하나에만 속한다. 주제는 `lib/gallery.ts`의 `sceneGroups`에서 정하고, 사진첩 장면도 이 순서대로 놓는다: 아기 차돌(솜뭉치 시절·한 살·두 살) · 사계절(봄·여름·가을·겨울) · 산책(산책길·비 오는 날) · 소풍 · 카페 · 간식 사냥꾼 · 친구들 · 더 가까이.
 - 두 살까지(찍은 달 2017-03까지) 사진은 아기 차돌의 나이별 장면(솜뭉치 시절 · 한 살 · 두 살)에 둔다. 나이는 찍은 달로 계산한다.
@@ -83,8 +85,16 @@ public/images/        home/ diary/ friends/
 - 장면 제목 옆에는 찍은 해("2015–2016", 한 해뿐이면 "2026")를 작게(Jost 16px, shade) 둔다. `lib/gallery.ts`의 `getSceneYears`로 찍은 날에서 계산하고, 날짜 없는 사진은 뺀다.
 - 주제별 페이지 끝에는 다음 주제로 가는 링크("다음은 산책 사진이에요 →", `MoreLink`)를 둔다. 순서는 `sceneGroups`, 마지막 주제 다음은 첫 주제(`getNextGroup`).
 - 첫 화면의 대표 사진은 `lib/gallery.ts`의 `featuredFiles` 순서를 따른다.
-- ABOUT의 "솜뭉치에서 신사로"는 `lib/gallery.ts`의 `ageCoverFiles`(나이별 대표 사진, 오래된 순)를 따른다. 같은 해라도 나이가 다르면 한 장씩 더 둘 수 있다(예: 2016 · 1살, 2016 · 2살). 찍은 날이 있는 사진만 쓰고, 나이는 찍은 달로 계산한다.
-- ABOUT은 프로필 · 어디서든 매력쟁이 · 솜뭉치에서 신사로 세 장이다. 프로필은 휴대폰에서 제목 → 사진 → 소개 글 → 표, 데스크톱에서 왼쪽 글·오른쪽 사진이고 사진 윗줄은 제목(차돌이는요)과 맞춘다(라벨 ABOUT은 그 위). 두 장 모두 제목(h2) 아래 설명 한 단락을 두고, 모습 이름은 h3이다. "솜뭉치에서 신사로" 설명은 시간 순서의 한 단락이다: 우리 집에 온 날(생후 N개월) → 오늘로 N일째(홈 DAYS와 같은 계산, `DaysText`)·지금 나이(`AgeText`) → 해마다 한 장씩 모았다는 말. 숫자는 모두 계산값이다.
+- 나이별 보기
+  - 나이는 찍은 달로 계산한다(`lib/date.ts`의 `getTakenDate`). 날짜 없는 사진은 넣지 않는다. 0살은 "솜뭉치 시절"이다.
+  - 사진이 `MIN_PHOTOS_PER_AGE`(`lib/gallery.ts`, 5)장 미만인 나이는 합친다: 어린 나이부터 더해 기준이 되면 끊고, 마지막에 남은 나이는 앞 묶음에 붙인다(`getAgeGroups`). 사진이나 날짜가 바뀌면 묶음도 저절로 다시 나뉜다.
+  - 묶음 이름은 장면 이름처럼 우리말 숫자다: 한 살 · 두 살 · 세~다섯 살 · 열두 살. 연도와 함께 쓰는 나이(ABOUT "2018 · 4살", 크게 보기 "차돌이 3살", 홈)는 숫자다.
+  - 묶음은 장면처럼 펼침면 하나다(제목 + 찍은 해, 메모 없음). 놓는 방식은 text → pair → lead를 돌려 가며 쓴다. 첫 사진은 묶음에서 가장 어린 나이의 대표 사진(`ageCoverFiles`), 나머지는 찍은 달 오래된 순이다. 크게 보기에는 묶음 이름이 나온다.
+  - 주소는 `/moments/age/[나이]`로 0살부터 사진이 있는 가장 많은 나이까지 미리 만든다(그 밖은 404). 합쳐진 나이(3·4·5)는 모두 같은 묶음을 보여주고, 대표 주소(canonical·칩·sitemap)는 첫 나이(`ageHref`)다.
+  - 칩은 전체 + 묶음(사진 수 함께). 묶음 이름이 칩과 같아서 바로가기 줄은 두지 않는다. 끝에는 "다음은 여섯 살 사진이에요 →"(`getNextAgeGroup`, 마지막 다음은 솜뭉치 시절).
+  - "아기 차돌" 주제(솜뭉치 시절·한 살·두 살 장면)는 나이별 보기와 별개로 그대로 둔다.
+- ABOUT의 "솜뭉치에서 신사로"와 나이별 묶음의 첫 사진은 한 목록 `lib/gallery.ts`의 `ageCoverFiles`(나이별 대표 사진, 오래된 순)를 함께 쓴다. 나이마다 한 장이고 솜뭉치 시절만 두 장(생후 3개월·11개월)까지 둔다(어기면 빌드 에러). 찍은 날이 있는 사진만 쓰고, 나이는 찍은 달로 계산한다. 사진(과 아래 글)을 누르면 그 나이 묶음으로 간다(마우스를 올리면 사진 2% 확대). ABOUT 끝 링크는 "차돌이 사진 보러 가기 →"(`/moments`) 하나만 둔다. 홈 대표 사진(`featuredFiles`)과 겹치지 않게 고른다.
+- ABOUT은 프로필 · 어디서든 매력쟁이 · 솜뭉치에서 신사로 세 장이다. 프로필은 휴대폰에서 제목 → 사진 → 소개 글 → 표, 데스크톱에서 왼쪽 글·오른쪽 사진이고 사진 윗줄은 제목(차돌이는요)과 맞춘다(라벨 ABOUT은 그 위). 두 장 모두 제목(h2) 아래 설명 한 단락을 두고, 모습 이름은 h3이다. "솜뭉치에서 신사로" 설명은 시간 순서의 한 단락이다: 우리 집에 온 날(생후 N개월) → 오늘로 N일째(홈 DAYS와 같은 계산, `DaysText`)·지금 나이(`AgeText`) → 한 살 한 살 자라 온 모습이고 사진을 누르면 그 무렵 사진을 더 볼 수 있다는 말. 숫자는 모두 계산값이다.
 
 ### 차돌이 일기 (`/stories`)
 - 메뉴 이름은 STORIES. 하루일기와 산책 에피소드, 성장 기록을 **하나로 통일**한다. 구분은 `category`로 한다.
@@ -143,7 +153,7 @@ public/images/        home/ diary/ friends/
   | `ink` | #2A2421 | 까만 코 | 제목·본문, 사진 크게 보기 바탕 | paper 15.1, honey 12.5 |
   | `moss` | #5E6B3A | 모스 올리브 | 하나뿐인 포인트 | paper 5.7, honey 4.7, moss 위 paper 5.7 |
 
-  - 포인트 `moss`는 **다섯 곳에만** 쓴다: 홈 번호 라벨(`SectionLabel`), 링크 밑줄(`MoreLink`·SNS·현재 메뉴·장면 바로가기), 선택된 주제 칩(moss 바탕 + paper 글자), DAYS 리드줄 선(`LeashLine`), 캐러셀 자동 넘김 진행 막대. 넓은 면적·배경에는 쓰지 않는다.
+  - 포인트 `moss`는 **다섯 곳에만** 쓴다: 홈 번호 라벨(`SectionLabel`), 링크 밑줄(`MoreLink`·SNS·현재 메뉴·장면 바로가기·사진첩 보기 전환), 선택된 주제 칩(moss 바탕 + paper 글자), DAYS 리드줄 선(`LeashLine`), 캐러셀 자동 넘김 진행 막대. 넓은 면적·배경에는 쓰지 않는다.
   - 사진 색은 건드리지 않는다.
 - 홈 표지(`components/home/Hero.tsx`): 헤더 아래 첫 화면을 꽉 채운다(`--header-h`).
   휴대폰·태블릿은 사진을 꽉 채우고 아래쪽에 CHADOLL·서브타이틀을 얹는다(아래쪽만 그라데이션). 데스크톱(lg)은 왼쪽 3:4 사진 + 오른쪽 큰 CHADOLL.
