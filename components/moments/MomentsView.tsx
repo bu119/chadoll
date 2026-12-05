@@ -152,9 +152,10 @@ export function MomentsView(props: MomentsViewProps) {
           사진 {photos.length}장
         </p>
 
-        {/* 보이는 장면·나이 묶음으로 바로 가기. 하나뿐이면 두지 않는다. */}
-        {view.sections.length > 1 ? (
-          <nav aria-label={props.byAge ? "나이 바로가기" : "장면 바로가기"} className="mt-4">
+        {/* 보이는 장면으로 바로 가기. 장면이 하나뿐이면 두지 않는다.
+            나이별은 묶음 이름이 칩과 같아 겹쳐 보이므로 두지 않는다. */}
+        {!props.byAge && view.sections.length > 1 ? (
+          <nav aria-label="장면 바로가기" className="mt-4">
             <ul className="-ml-3 flex flex-wrap">
               {view.sections.map((section) => (
                 <li key={section.id}>
