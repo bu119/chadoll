@@ -88,6 +88,12 @@ html {
   }
 }
 
+/* 다른 페이지로 옮길 때 Next.js 는 새 페이지 첫 요소를 화면 맨 위에 맞추는데, 위에 붙은 헤더는 셈에 넣지 않는다.
+   헤더 높이만큼 띄워서 헤더 아래 맨 위(scrollY 0)부터 보이게 한다. */
+main > :first-child {
+  scroll-margin-top: var(--header-h);
+}
+
 /* 사진을 크게 보는 동안에는 뒤 화면이 스크롤되지 않게 한다. */
 html:has(dialog[open]) {
   overflow: hidden;
