@@ -79,7 +79,7 @@ export function Traits() {
         // 솜뭉치에서 신사로와 같이, 태블릿부터는 한 문장씩 한 줄에 둔다.
         <>
           <span className="sm:block">간식 앞에선 사냥꾼, 낯선 길에선 모험가, 카페에선 단골 손님.</span>{" "}
-          <span className="sm:block">차돌이의 다섯 가지 모습을 모았어요.</span>
+          <span className="sm:block">새침하다가도 간식을 보면 슬그머니 다가가고, 말도 척척 알아들어요.</span>
         </>
       }
     >
