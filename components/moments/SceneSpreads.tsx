@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { PhotoButton } from "@/components/moments/PhotoViewer";
-import type { GalleryScene, SceneId } from "@/lib/gallery";
+import type { Photo, SceneId } from "@/lib/gallery";
 
 /** 휴대폰에서는 장면마다 이만큼만 먼저 보여주고, 나머지는 "더 보기"로 펼친다. */
 const MOBILE_VISIBLE = 5;
@@ -35,12 +35,22 @@ const spreadOf: Record<SceneId, Spread> = {
   closeup: "lead",
 };
 
-/** 사진이 한두 장뿐인 장면은 그 수에 맞는 방식으로 바꾼다. */
-function pickSpread(scene: GalleryScene): Spread {
-  const n = scene.photos.length;
+// 나이별 묶음처럼 정해 둔 방식이 없는 묶음은 이 순서를 돌려 가며 써서 이웃끼리 겹치지 않게 한다.
+const cycle: Spread[] = ["text", "pair", "lead"];
+
+/** 펼침면 하나: 장면이나 나이별 묶음. 제목 옆 찍은 해와 메모는 없으면 두지 않는다. */
+export type SpreadSection = { id: string; title: string; note?: string; years?: string | null; photos: Photo[] };
+
+function isSceneId(id: string): id is SceneId {
+  return id in spreadOf;
+}
+
+/** 장면은 spreadOf 대로, 그 밖의 묶음은 차례대로. 사진이 한두 장뿐이면 그 수에 맞는 방식으로 바꾼다. */
+function pickSpread(section: SpreadSection, index: number): Spread {
+  const n = section.photos.length;
   if (n === 1) return "single";
   if (n === 2) return "pair";
-  const spread = spreadOf[scene.id];
+  const spread = isSceneId(section.id) ? spreadOf[section.id] : cycle[index % cycle.length];
   if (spread === "strip" && n > 4) return "pair";
   return spread;
 }
@@ -102,16 +112,17 @@ function sizesOf(spread: Spread, i: number): string {
 }
 
 /**
- * 사진첩의 장면들. 사진을 누르면 PhotoViewer 가 크게 보여준다.
- * 장면 제목 옆에는 찍은 해("2015–2016")를 작게 둔다. 계산은 서버(MomentsView)에서 해서 넘긴다.
+ * 사진첩의 펼침면들(주제별은 장면, 나이별은 나이 묶음). 사진을 누르면 PhotoViewer 가 크게 보여준다.
+ * 제목 옆에는 찍은 해("2015–2016")를 작게 둔다. 계산은 서버(MomentsView)에서 해서 넘긴다.
+ * 크게 보기의 장면 이름 자리에는 펼침면 제목(장면 이름, 나이별은 "3~5살")이 나온다.
  */
-export function SceneSpreads({ scenes, years }: { scenes: GalleryScene[]; years: Partial<Record<SceneId, string>> }) {
-  const [expanded, setExpanded] = useState<SceneId[]>([]);
+export function SceneSpreads({ scenes }: { scenes: SpreadSection[] }) {
+  const [expanded, setExpanded] = useState<string[]>([]);
 
   return (
     <div className="space-y-20 sm:space-y-28">
-      {scenes.map((scene) => {
-        const spread = pickSpread(scene);
+      {scenes.map((scene, index) => {
+        const spread = pickSpread(scene, index);
         // strip 은 첫 사진도 줄의 한 칸이다.
         const restCount = spread === "strip" ? scene.photos.length : scene.photos.length - featuredCount[spread];
         const isExpanded = expanded.includes(scene.id);
@@ -130,14 +141,14 @@ export function SceneSpreads({ scenes, years }: { scenes: GalleryScene[]; years:
                 <h2 id={`scene-${scene.id}`} className="text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
                   {scene.title}
                 </h2>
-                {years[scene.id] ? (
+                {scene.years ? (
                   <p className="font-serif text-base lining-nums text-shade">
                     <span className="sr-only">찍은 해 </span>
-                    {years[scene.id]}
+                    {scene.years}
                   </p>
                 ) : null}
               </div>
-              <p className="mt-2 max-w-sm break-keep text-shade">{scene.note}</p>
+              {scene.note ? <p className="mt-2 max-w-sm break-keep text-shade">{scene.note}</p> : null}
             </div>
 
             {scene.photos.map((item, i) => {

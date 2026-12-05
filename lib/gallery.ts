@@ -361,7 +361,7 @@ const scenes: GalleryScene[] = [
 /**
  * 사진첩 주제. 장면을 묶고, 주제 버튼에 이 순서대로 보이며 장면도 이 순서대로 놓는다.
  * 사진은 장면 하나에, 장면은 주제 하나에만 속한다. 장면이 하나뿐인 주제는 장면 이름을 주제 이름과 같게 한다.
- * id 는 주제별 페이지 주소(/moments/[id])로 쓴다.
+ * id 는 주제별 페이지 주소(/moments/[id])로 쓴다. "age" 는 나이별 보기 주소(/moments/age)라서 id 로 쓰지 않는다.
  */
 const sceneGroups = [
   { id: "baby", title: "아기 차돌", scenes: ["puppy", "age-one", "age-two"] },
@@ -573,6 +573,11 @@ export function getAgeParams(): number[] {
 /** 그 나이가 든 묶음. 합쳐진 묶음은 어느 나이로 찾아도 같은 묶음이다. 없는 나이면 undefined. */
 export function getMomentsByAge(age: number): AgeGroup | undefined {
   return getAgeGroups().find((group) => group.ages.includes(age));
+}
+
+/** 나이 묶음 주소. 합쳐진 묶음은 첫 나이 주소를 대표로 쓴다(3~5살 → /moments/age/3). */
+export function ageHref(group: AgeGroup): string {
+  return `/moments/age/${group.ages[0]}`;
 }
 
 /** 나이 순서에서 다음 묶음. 마지막 묶음 다음은 첫 묶음으로 돌아간다. */
