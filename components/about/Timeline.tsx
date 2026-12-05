@@ -1,17 +1,19 @@
 import { AgeText } from "@/components/home/AgeText";
 import { DaysText } from "@/components/home/DaysText";
+import Link from "next/link";
 import { Photo, type PhotoRatio } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { getAdoption, getTakenDate } from "@/lib/date";
-import { getGrowthPhotos, type GrowthPhoto } from "@/lib/gallery";
+import { ageHref, getGrowthPhotos, getMomentsByAge, type GrowthPhoto } from "@/lib/gallery";
 import { getTodaySnapshot } from "@/lib/today";
 
 /**
- * 해마다 한 장(같은 해라도 나이가 다르면 따로), 아기 때부터 지금까지 자라 온 모습. 나이는 사진 찍은 달로 계산한다.
+ * 나이마다 한 장(솜뭉치 시절만 두 장), 아기 때부터 지금까지 자라 온 모습. 나이는 사진 찍은 달로 계산한다.
+ * 사진(과 그 아래 글)을 누르면 사진첩의 그 나이 묶음(/moments/age/[나이])으로 간다.
  * 휴대폰: 처음·마지막은 두 칸 크게, 사이는 두 장씩 엇갈려 놓는다.
  * 데스크톱: 처음 사진 옆에 작은 사진 네 장(2×2), 아래 줄에 작은 사진 두 장과 마지막(지금) 사진.
- * 설명은 시간 순서의 한 단락: 우리 집에 온 날(생후 N개월) → 오늘로 N일째(홈 DAYS 와 같은 계산)·지금 나이 → 해마다 한 장.
+ * 설명은 시간 순서의 한 단락: 우리 집에 온 날(생후 N개월) → 오늘로 N일째(홈 DAYS 와 같은 계산)·지금 나이 → 나이마다 한 장.
  * 사진은 화면에 들어오면 홈과 같은 Reveal 로 나타난다(둘씩 100ms 차이).
  */
 type Place = { item: string; ratio: PhotoRatio; sizes: string };
@@ -61,17 +63,32 @@ function AgeLabel({ taken, now }: { taken: string; now: boolean }) {
   );
 }
 
+/** 사진이 속한 사진첩 나이 묶음 주소. 묶음이 없으면(있을 수 없지만) 나이별 전체로. */
+function growthHref(photo: GrowthPhoto): string {
+  const group = getMomentsByAge(getTakenDate(photo.taken).age);
+  return group ? ageHref(group) : "/moments/age";
+}
+
 function GrowthItem({ photo, place, now, order }: { photo: GrowthPhoto; place: Place; now: boolean; order: number }) {
   return (
     <li className={place.item}>
       <Reveal order={order}>
-        <Photo photo={photo} ratio={place.ratio} sizes={place.sizes} />
-        <p className="mt-3 text-lg font-semibold leading-snug text-ink">
-          <Num>{getTakenDate(photo.taken).year}</Num>
-          <span className="text-shade"> · </span>
-          <AgeLabel taken={photo.taken} now={now} />
-        </p>
-        <p className="mt-1 break-keep text-base text-shade">{photo.note}</p>
+        {/* 사진첩과 같이, 마우스를 올리면 사진이 틀 안에서 2% 다가온다. */}
+        <Link
+          href={growthHref(photo)}
+          className="block [&_img]:transition-transform [&_img]:duration-500 [&_img]:ease-out motion-safe:[&:hover_img]:scale-[1.02]"
+        >
+          <Photo photo={photo} ratio={place.ratio} sizes={place.sizes} />
+          <p className="mt-3 text-lg font-semibold leading-snug text-ink">
+            <Num>{getTakenDate(photo.taken).year}</Num>
+            <span className="text-shade"> · </span>
+            <AgeLabel taken={photo.taken} now={now} />
+          </p>
+          <p className="mt-1 break-keep text-base text-shade">
+            {photo.note}
+            <span className="sr-only"> · 그 무렵 사진 더 보기</span>
+          </p>
+        </Link>
       </Reveal>
     </li>
   );
@@ -104,7 +121,7 @@ export async function Timeline() {
             </span>
             살 의젓한 신사예요.
           </span>{" "}
-          <span className="sm:block">자라 온 모습을 해마다 한 장씩 모았어요.</span>
+          <span className="sm:block">자라 온 모습을 나이마다 한 장씩 모았어요.</span>
         </>
       }
     >
