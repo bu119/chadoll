@@ -419,13 +419,13 @@ export function getSceneYears(scene: GalleryScene): string | null {
   return yearRange(scene.photos);
 }
 
-/** 첫 화면에 먼저 보여주는 사진. 장면마다 하나씩, 이 순서대로 놓는다. */
+/** 첫 화면에 먼저 보여주는 사진. 장면이 고르게 섞이도록 골라 이 순서대로 놓는다. */
 const featuredFiles = [
   "gallery-43", // 더 가까이 (2021 숲속 평상). 같은 날 44번은 ABOUT 7살 대표 사진이라 겹치지 않게
   "gallery-41", // 카페 (테라스)
   "gallery-34", // 친구들
   "gallery-03", // 가을
-  "gallery-17", // 소풍
+  "gallery-165", // 여름 (2020 잔디밭, 체크 손수건에 빨간 리본)
   "gallery-09", // 카페
   "gallery-47", // 비 오는 날
 ];
