@@ -493,7 +493,7 @@ export type AgeGroup = {
   id: string;
   /** 묶음에 든 나이 (예: [3, 4, 5]). 주소(/moments/age/[나이])는 이 나이 모두 같은 묶음을 보여준다. */
   ages: number[];
-  /** "솜뭉치 시절" · "1살" · "3~5살" */
+  /** "솜뭉치 시절" · "한 살" · "세~다섯 살" */
   title: string;
   /** 찍은 해 범위 ("2017–2019") */
   years: string | null;
@@ -501,10 +501,26 @@ export type AgeGroup = {
   photos: Photo[];
 };
 
+const ones = ["", "한", "두", "세", "네", "다섯", "여섯", "일곱", "여덟", "아홉"];
+
+/** 나이를 우리말 숫자로 (1 → "한", 12 → "열두", 20 → "스무"). 30 이상은 숫자 그대로. */
+function koreanAge(n: number): string {
+  if (n < 10) return ones[n];
+  if (n < 20) return `열${ones[n - 10]}`;
+  if (n === 20) return "스무";
+  if (n < 30) return `스물${ones[n - 20]}`;
+  return String(n);
+}
+
+/**
+ * 나이 묶음 이름. 장면 이름("한 살", "두 살")처럼 우리말 숫자로 쓴다.
+ * 연도와 함께 쓰는 나이(ABOUT "2018 · 4살", 크게 보기 "차돌이 3살")는 숫자 그대로다.
+ */
 function ageTitle(ages: number[]): string {
-  const name = (age: number) => (age === 0 ? "솜뭉치 시절" : `${age}살`);
+  const name = (age: number) => (age === 0 ? "솜뭉치 시절" : `${koreanAge(age)} 살`);
   if (ages.length === 1) return name(ages[0]);
-  return ages[0] === 0 ? `솜뭉치 시절~${ages.at(-1)}살` : `${ages[0]}~${ages.at(-1)}살`;
+  const last = `${koreanAge(ages.at(-1) ?? 0)} 살`;
+  return ages[0] === 0 ? `솜뭉치 시절~${last}` : `${koreanAge(ages[0])}~${last}`;
 }
 
 /** 묶음의 대표 사진: 가장 어린 나이의 지정 사진 → 장면 대표 사진 중 가장 오래된 것 → 가장 오래된 사진 */
@@ -575,7 +591,7 @@ export function getMomentsByAge(age: number): AgeGroup | undefined {
   return getAgeGroups().find((group) => group.ages.includes(age));
 }
 
-/** 나이 묶음 주소. 합쳐진 묶음은 첫 나이 주소를 대표로 쓴다(3~5살 → /moments/age/3). */
+/** 나이 묶음 주소. 합쳐진 묶음은 첫 나이 주소를 대표로 쓴다(세~다섯 살 → /moments/age/3). */
 export function ageHref(group: AgeGroup): string {
   return `/moments/age/${group.ages[0]}`;
 }

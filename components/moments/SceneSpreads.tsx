@@ -114,7 +114,7 @@ function sizesOf(spread: Spread, i: number): string {
 /**
  * 사진첩의 펼침면들(주제별은 장면, 나이별은 나이 묶음). 사진을 누르면 PhotoViewer 가 크게 보여준다.
  * 제목 옆에는 찍은 해("2015–2016")를 작게 둔다. 계산은 서버(MomentsView)에서 해서 넘긴다.
- * 크게 보기의 장면 이름 자리에는 펼침면 제목(장면 이름, 나이별은 "3~5살")이 나온다.
+ * 크게 보기의 장면 이름 자리에는 펼침면 제목(장면 이름, 나이별은 "세~다섯 살")이 나온다.
  */
 export function SceneSpreads({ scenes }: { scenes: SpreadSection[] }) {
   const [expanded, setExpanded] = useState<string[]>([]);

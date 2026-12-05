@@ -4,7 +4,7 @@ import { MomentsView } from "@/components/moments/MomentsView";
 import { ageHref, getAgeParams, getMomentsByAge } from "@/lib/gallery";
 import { pageMetadata } from "@/lib/metadata";
 
-// 0살부터 사진이 있는 가장 많은 나이까지 주소를 미리 만든다. 합쳐진 묶음(3~5살)은 3·4·5 모두 같은 묶음을 보여준다.
+// 0살부터 사진이 있는 가장 많은 나이까지 주소를 미리 만든다. 합쳐진 묶음(세~다섯 살)은 3·4·5 모두 같은 묶음을 보여준다.
 export function generateStaticParams() {
   return getAgeParams().map((age) => ({ age: String(age) }));
 }
