@@ -1,4 +1,5 @@
 import photoDates from "@/content/photo-dates.json";
+import { getTakenDate } from "@/lib/date";
 import type { TraitId } from "@/lib/site";
 
 /** 사진 찍은 달. scripts/photo-dates.mjs 가 원본에서 읽어 만들고, 없는 것은 손으로 채운다. */
@@ -404,18 +405,23 @@ export function getNextGroup(group: GroupId): SceneGroup {
   return groups[(index + 1) % groups.length];
 }
 
-/** 장면 사진을 찍은 해의 범위("2015–2016", 한 해뿐이면 "2026"). 찍은 날이 없는 사진은 빼고, 하나도 없으면 null. */
-export function getSceneYears(scene: GalleryScene): string | null {
-  const years = scene.photos.flatMap((item) => (item.taken ? [Number(item.taken.slice(0, 4))] : []));
+/** 사진들을 찍은 해의 범위("2015–2016", 한 해뿐이면 "2026"). 찍은 날이 없는 사진은 빼고, 하나도 없으면 null. */
+function yearRange(photos: Photo[]): string | null {
+  const years = photos.flatMap((item) => (item.taken ? [Number(item.taken.slice(0, 4))] : []));
   if (years.length === 0) return null;
   const from = Math.min(...years);
   const to = Math.max(...years);
   return from === to ? `${from}` : `${from}–${to}`;
 }
 
+/** 장면 사진을 찍은 해의 범위. */
+export function getSceneYears(scene: GalleryScene): string | null {
+  return yearRange(scene.photos);
+}
+
 /** 첫 화면에 먼저 보여주는 사진. 장면마다 하나씩, 이 순서대로 놓는다. */
 const featuredFiles = [
-  "gallery-44", // 가을 (2021 숲길)
+  "gallery-43", // 더 가까이 (2021 숲속 평상). 같은 날 44번은 ABOUT 7살 대표 사진이라 겹치지 않게
   "gallery-41", // 카페 (테라스)
   "gallery-34", // 친구들
   "gallery-03", // 가을
@@ -430,37 +436,150 @@ export function toMomentPhotos(list: GalleryScene[]): MomentPhoto[] {
 }
 
 /**
- * ABOUT "솜뭉치에서 신사로": 해마다 한 장, 오래된 순서로 놓는다. 같은 해라도 나이가 다르면 한 장씩 더 둘 수 있다.
+ * 나이별 대표 사진. 나이마다 보여주고 싶은 차돌이 한 장을 고르고, 오래된 순서로 놓는다.
+ * ABOUT "솜뭉치에서 신사로"가 이 목록을 그대로 보여주고, 사진첩 나이별 묶음은 첫 사진(가장 큰 자리)으로 쓴다.
+ * 솜뭉치 시절(0살)만 두 장(생후 3개월 · 11개월)까지 둘 수 있다. 앞의 것이 묶음의 대표다.
  * 찍은 날(content/photo-dates.json)이 있는 사진만 쓸 수 있고, 나이는 찍은 달로 계산한다.
  * 사진을 바꾸려면 file 만 바꾸면 된다. note 가 없으면 장면 이름을 보여준다.
  */
-const growthFiles: { file: string; note?: string }[] = [
+const ageCoverFiles: { file: string; note?: string }[] = [
   { file: "gallery-82", note: "우리 집에 온 해" }, // 2014-07 생후 3개월
   { file: "gallery-135", note: "처음 맞는 봄 산책" }, // 2015-03 생후 11개월
   { file: "gallery-125", note: "벚꽃잎 길 첫 봄나들이" }, // 2015-04 1살 (첫 돌 무렵)
   { file: "gallery-94", note: "공원 산책" }, // 2016-08 2살
   { file: "gallery-144", note: "나비넥타이 신사" }, // 2017-06 3살
-  { file: "gallery-146", note: "햇살 아래 낮잠" }, // 2018-10 4살
+  { file: "gallery-180", note: "체크 리본 하고 무릎 위에서" }, // 2018-06 4살
   { file: "gallery-158", note: "민트 스카프 가을 산책" }, // 2019-11 5살
   { file: "gallery-151", note: "무릎 위에서 쉬는 겨울 산책" }, // 2021-02 6살
-  { file: "gallery-43", note: "숲길 산책" }, // 2021-11 7살
-  { file: "gallery-170", note: "눈 감고 활짝" }, // 2022-04 8살
-  { file: "gallery-37", note: "크리스마스트리 앞에서" }, // 2023-11
-  { file: "gallery-32", note: "초록 리본 단 날" }, // 2024-12
+  { file: "gallery-44", note: "숲길 산책" }, // 2021-11 7살
+  { file: "gallery-120", note: "활짝 웃는 얼굴" }, // 2023-02 8살
+  { file: "gallery-95", note: "크리스마스트리 앞에서" }, // 2023-11 9살
+  { file: "gallery-32", note: "초록 리본 단 날" }, // 2024-12 10살
   { file: "gallery-74", note: "카페 소파에서 활짝" }, // 2026-02 11살
-  { file: "gallery-08", note: "오늘도 간식 사냥 중" }, // 2026-10 지금
+  { file: "gallery-08", note: "오늘도 간식 사냥 중" }, // 2026-10 12살 (지금)
 ];
 
 export type GrowthPhoto = MomentPhoto & { taken: string; note: string };
 
+/** 사진 찍은 달로 계산한 그때 나이. 찍은 날이 없으면 null. */
+function ageOf(item: Photo): number | null {
+  return item.taken ? getTakenDate(item.taken).age : null;
+}
+
+/** ABOUT "솜뭉치에서 신사로": 나이별 대표 사진을 오래된 순서로. */
 export function getGrowthPhotos(): GrowthPhoto[] {
   const all = toMomentPhotos(scenes);
-  return growthFiles.map(({ file, note }) => {
+  const counts = new Map<number, number>();
+  return ageCoverFiles.map(({ file, note }) => {
     const found = all.find((item) => item.id === file);
-    if (!found) throw new Error(`사진첩에 없는 걸어온 길 사진: ${file}`);
-    if (!found.taken) throw new Error(`찍은 날이 없는 걸어온 길 사진: ${file}`);
+    if (!found) throw new Error(`사진첩에 없는 나이별 대표 사진: ${file}`);
+    if (!found.taken) throw new Error(`찍은 날이 없는 나이별 대표 사진: ${file}`);
+    const age = getTakenDate(found.taken).age;
+    counts.set(age, (counts.get(age) ?? 0) + 1);
+    if (age > 0 && (counts.get(age) ?? 0) > 1) throw new Error(`${age}살 대표 사진이 두 장: ${file}`);
     return { ...found, taken: found.taken, note: note ?? found.scene };
   });
+}
+
+/**
+ * 사진첩 나이별 묶음에서 사진이 이보다 적은 나이는 옆 나이와 합친다.
+ * 어린 나이부터 더해 가다 이만큼이 되면 한 묶음으로 끊고, 마지막에 남은 나이는 바로 앞 묶음에 붙인다.
+ */
+export const MIN_PHOTOS_PER_AGE = 5;
+
+/** 사진첩 나이별 묶음. 장면처럼 제목·찍은 해·사진을 가진다. */
+export type AgeGroup = {
+  /** 바로가기(#age-3-5)에 쓰는 이름 */
+  id: string;
+  /** 묶음에 든 나이 (예: [3, 4, 5]). 주소(/moments/age/[나이])는 이 나이 모두 같은 묶음을 보여준다. */
+  ages: number[];
+  /** "솜뭉치 시절" · "1살" · "3~5살" */
+  title: string;
+  /** 찍은 해 범위 ("2017–2019") */
+  years: string | null;
+  /** 첫 사진은 묶음의 대표 사진, 나머지는 찍은 달 오래된 순(같은 달은 사진첩 순서) */
+  photos: Photo[];
+};
+
+function ageTitle(ages: number[]): string {
+  const name = (age: number) => (age === 0 ? "솜뭉치 시절" : `${age}살`);
+  if (ages.length === 1) return name(ages[0]);
+  return ages[0] === 0 ? `솜뭉치 시절~${ages.at(-1)}살` : `${ages[0]}~${ages.at(-1)}살`;
+}
+
+/** 묶음의 대표 사진: 가장 어린 나이의 지정 사진 → 장면 대표 사진 중 가장 오래된 것 → 가장 오래된 사진 */
+function coverOf(ages: number[], photos: Photo[]): Photo {
+  for (const age of ages) {
+    const cover = ageCoverFiles.map(({ file }) => photos.find((item) => item.id === file)).find((item) => item && ageOf(item) === age);
+    if (cover) return cover;
+  }
+  const leads = new Set(scenes.map((scene) => scene.photos[0].id));
+  return photos.find((item) => leads.has(item.id)) ?? photos[0];
+}
+
+let ageGroups: AgeGroup[] | undefined;
+
+/** 사진첩 나이별 묶음, 어린 나이부터. 사진을 더하고 찍은 날을 채우면 묶음은 저절로 다시 나뉜다. */
+export function getAgeGroups(): AgeGroup[] {
+  if (ageGroups) return ageGroups;
+  // 찍은 달 오래된 순. sort 는 같은 값의 순서를 지키므로 같은 달은 사진첩 순서대로 남는다.
+  const dated = scenes
+    .flatMap((scene) => scene.photos)
+    .filter((item) => item.taken)
+    .sort((a, b) => (a.taken ?? "").localeCompare(b.taken ?? ""));
+  const byAge = new Map<number, Photo[]>();
+  for (const item of dated) {
+    const age = ageOf(item) ?? 0;
+    byAge.set(age, [...(byAge.get(age) ?? []), item]);
+  }
+  const oldest = Math.max(...byAge.keys());
+
+  const chunks: number[][] = [];
+  let current: number[] = [];
+  let count = 0;
+  for (let age = 0; age <= oldest; age += 1) {
+    current.push(age);
+    count += byAge.get(age)?.length ?? 0;
+    if (count >= MIN_PHOTOS_PER_AGE) {
+      chunks.push(current);
+      current = [];
+      count = 0;
+    }
+  }
+  if (current.length > 0) {
+    if (chunks.length > 0) chunks[chunks.length - 1].push(...current);
+    else chunks.push(current);
+  }
+
+  ageGroups = chunks.map((ages) => {
+    const photos = ages.flatMap((age) => byAge.get(age) ?? []);
+    const cover = coverOf(ages, photos);
+    return {
+      id: `age-${ages[0]}${ages.length > 1 ? `-${ages.at(-1)}` : ""}`,
+      ages,
+      title: ageTitle(ages),
+      years: yearRange(photos),
+      photos: [cover, ...photos.filter((item) => item !== cover)],
+    };
+  });
+  return ageGroups;
+}
+
+/** 나이 주소(/moments/age/[나이])로 열 수 있는 나이: 0살부터 사진이 있는 가장 많은 나이까지. */
+export function getAgeParams(): number[] {
+  return getAgeGroups().flatMap((group) => group.ages);
+}
+
+/** 그 나이가 든 묶음. 합쳐진 묶음은 어느 나이로 찾아도 같은 묶음이다. 없는 나이면 undefined. */
+export function getMomentsByAge(age: number): AgeGroup | undefined {
+  return getAgeGroups().find((group) => group.ages.includes(age));
+}
+
+/** 나이 순서에서 다음 묶음. 마지막 묶음 다음은 첫 묶음으로 돌아간다. */
+export function getNextAgeGroup(id: string): AgeGroup {
+  const groups = getAgeGroups();
+  const index = groups.findIndex((group) => group.id === id);
+  return groups[(index + 1) % groups.length];
 }
 
 export function getFeaturedPhotos(): MomentPhoto[] {
