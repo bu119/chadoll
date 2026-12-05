@@ -53,7 +53,7 @@ export async function Profile() {
             <Row label="견종">{chadol.breedName}</Row>
             <Row label="나이">
               <AgeText serverAge={age} />살{" "}
-              <span className="text-base text-shade">
+              <span className="text-lg text-shade">
                 ({chadol.birth.year}년 {chadol.birth.month}월생)
               </span>
             </Row>
@@ -62,7 +62,7 @@ export async function Profile() {
             <Row label="싫어하는 것">
               {chadol.dislikes.join(", ")}
               {/* 덧붙임은 줄 중간에서 끊기지 않게 아래 줄에 따로 둔다. */}
-              <span className="mt-1 block text-base text-shade">{chadol.dislikesNote}</span>
+              <span className="mt-1 block text-lg text-shade">{chadol.dislikesNote}</span>
             </Row>
           </dl>
         </div>

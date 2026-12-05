@@ -30,7 +30,7 @@ export function NavLinks({ items }: { items: NavItem[] }) {
                   {item.label}
                 </span>
                 {/* 한글 이름은 휴대폰에서만 보인다. (어르신 방문자 배려, 데스크톱은 영문만 깔끔하게) */}
-                <span className="mt-1.5 text-xs leading-none text-shade md:hidden">{item.hint}</span>
+                <span className="mt-1.5 text-sm leading-none text-shade md:hidden">{item.hint}</span>
               </Link>
             </li>
           );

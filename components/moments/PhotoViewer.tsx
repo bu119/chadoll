@@ -219,8 +219,8 @@ export function PhotoViewer({ photos, children }: { photos: MomentPhoto[]; child
               <button type="button" onClick={() => move(-1)} aria-label="이전 사진" className={barButton}>
                 ‹
               </button>
-              <p className="min-w-0 flex-1 break-keep text-center text-base leading-snug sm:text-lg">
-                <span className="block text-sm text-honey">
+              <p className="min-w-0 flex-1 break-keep text-center text-lg leading-snug">
+                <span className="block text-base text-honey">
                   {current.scene}
                   {current.taken ? <TakenText taken={current.taken} /> : null}
                 </span>

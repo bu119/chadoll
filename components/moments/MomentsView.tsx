@@ -153,15 +153,16 @@ export function MomentsView(props: MomentsViewProps) {
         </p>
 
         {/* 보이는 장면으로 바로 가기. 장면이 하나뿐이면 두지 않는다.
-            나이별은 묶음 이름이 칩과 같아 겹쳐 보이므로 두지 않는다. */}
+            나이별은 묶음 이름이 칩과 같아 겹쳐 보이므로 두지 않는다.
+            휴대폰은 칩 줄처럼 한 줄로 두고 옆으로 넘긴다(화면 끝까지 이어져 끝 이름이 잘려 보인다). 데스크톱은 여러 줄. */}
         {!props.byAge && view.sections.length > 1 ? (
           <nav aria-label="장면 바로가기" className="mt-4">
-            <ul className="-ml-3 flex flex-wrap">
+            <ul className="-mx-5 -my-1 flex overflow-x-auto px-2 py-1 [scrollbar-width:none] sm:-mx-8 sm:px-5 [&::-webkit-scrollbar]:hidden md:mx-0 md:-ml-3 md:my-0 md:flex-wrap md:overflow-visible md:p-0">
               {view.sections.map((section) => (
-                <li key={section.id}>
+                <li key={section.id} className="shrink-0">
                   <a
                     href={`#${section.id}`}
-                    className="inline-flex min-h-12 min-w-12 items-center justify-center px-3 text-lg text-shade decoration-moss decoration-2 underline-offset-[7px] hover:text-ink hover:underline"
+                    className="inline-flex min-h-12 min-w-12 items-center justify-center whitespace-nowrap px-3 text-lg text-shade decoration-moss decoration-2 underline-offset-[7px] hover:text-ink hover:underline"
                   >
                     {section.title}
                   </a>
