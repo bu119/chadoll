@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/moments/age/[age]
   // 합쳐진 묶음은 첫 나이 주소를 대표 주소(canonical)로 둔다.
   return pageMetadata({
     title: `${group.title} 사진`,
-    description: `차돌이 사진첩에서 ${group.title} 무렵 사진만 모아 봤어요.`,
+    description: `차돌이의 하루하루 중 ${group.title} 무렵 사진만 모아 봤어요.`,
     path: ageHref(group),
   });
 }
