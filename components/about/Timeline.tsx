@@ -13,7 +13,7 @@ import { getTodaySnapshot } from "@/lib/today";
  * 사진(과 그 아래 글)을 누르면 사진첩의 그 나이 묶음(/moments/age/[나이])으로 간다.
  * 휴대폰: 처음·마지막은 두 칸 크게, 사이는 두 장씩 엇갈려 놓는다.
  * 데스크톱: 처음 사진 옆에 작은 사진 네 장(2×2), 아래 줄에 작은 사진 두 장과 마지막(지금) 사진.
- * 설명은 시간 순서의 한 단락: 우리 집에 온 날(생후 N개월) → 오늘로 N일째(홈 DAYS 와 같은 계산)·지금 나이 → 나이마다 한 장.
+ * 설명은 시간 순서의 한 단락: 우리 집에 온 날(생후 N개월) → 오늘로 N일째(홈 DAYS 와 같은 계산)·지금 나이 → 한 살 한 살 자라 온 모습 · 누르면 그 무렵 사진.
  * 사진은 화면에 들어오면 홈과 같은 Reveal 로 나타난다(둘씩 100ms 차이).
  */
 type Place = { item: string; ratio: PhotoRatio; sizes: string };
@@ -121,7 +121,7 @@ export async function Timeline() {
             </span>
             살 의젓한 신사예요.
           </span>{" "}
-          <span className="sm:block">자라 온 모습을 나이마다 한 장씩 모았어요.</span>
+          <span className="sm:block">한 살 한 살 자라 온 모습이에요. 사진을 누르면 그 무렵 사진을 더 볼 수 있어요.</span>
         </>
       }
     >
