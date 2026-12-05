@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: PageProps<"/moments/[group]">
   if (!info) return {};
   return pageMetadata({
     title: `${info.title} 사진`,
-    description: `차돌이 사진첩에서 '${info.title}' 사진만 모아 봤어요.`,
+    description: `차돌이의 하루하루 중 '${info.title}' 사진만 모아 봤어요.`,
     path: `/moments/${info.id}`,
   });
 }

@@ -128,7 +128,7 @@ export function MomentsView(props: MomentsViewProps) {
     <div className="px-5 pb-20 pt-12 sm:px-8 sm:pb-28 sm:pt-16">
       <div className="mx-auto max-w-6xl">
         <Kicker className="mb-4">MOMENTS</Kicker>
-        <h1 className="text-4xl font-bold leading-tight tracking-[-0.02em] text-ink sm:text-5xl">차돌이 사진첩</h1>
+        <h1 className="text-4xl font-bold leading-tight tracking-[-0.02em] text-ink sm:text-5xl">차돌이의 하루하루</h1>
         <p className="mt-3 max-w-2xl break-keep text-shade">{view.description}</p>
         <ViewSwitch byAge={Boolean(props.byAge)} sub={sub} />
       </div>
