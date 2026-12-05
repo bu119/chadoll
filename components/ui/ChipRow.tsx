@@ -3,8 +3,8 @@
 import { useEffect, useRef, type MouseEvent, type ReactNode } from "react";
 
 type ChipRowProps = {
-  /** 지금 고른 칩의 주소. 바뀔 때마다 그 칩이 보이는 자리로 옮긴다. */
-  current: string;
+  /** 지금 고른 칩의 주소. 바뀔 때마다 그 칩이 보이는 자리로 옮긴다. 홈처럼 고른 칩이 없으면 비워 둔다. */
+  current?: string;
   children: ReactNode;
   className?: string;
 };
@@ -28,12 +28,12 @@ function stuckScrollTop(nav: HTMLElement): number | null {
 }
 
 /**
- * 칩 목록(ul). 늘 한 줄로 두고 넘치면 옆으로 넘긴다(고정된 칩 줄이 두꺼워지지 않게). 휴대폰은 스크롤바를 숨기고, 데스크톱은 마우스로도 넘기게 얇은 스크롤바를 보인다.
+ * 칩 목록(ul). 사진첩과 홈 MOMENTS 가 같이 쓴다. 위에 붙이는 건 쓰는 쪽(사진첩 nav)이 정한다. 늘 한 줄로 두고 넘치면 옆으로 넘긴다(고정된 칩 줄이 두꺼워지지 않게). 휴대폰은 스크롤바를 숨기고, 데스크톱은 마우스로도 넘기게 얇은 스크롤바를 보인다.
  * 휴대폰에서 고른 칩이 화면 밖에 있으면 가운데로 옮긴다. 움직임 없이 바로 옮기므로 움직임 줄이기 설정과도 맞다.
  * 칩은 자리를 지키며(scroll={false}) 주제·나이만 바꾼다. 다만 사진을 보며 칩 줄 아래로 내려와 있었다면,
  * 새 사진들이 칩 줄 바로 아래에서 시작하도록 칩 줄이 막 붙는 자리로 옮긴다(그보다 위에 있었다면 그대로).
  */
-export function ChipRow({ current, children, className = "" }: ChipRowProps) {
+export function ChipRow({ current = "", children, className = "" }: ChipRowProps) {
   const ref = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
