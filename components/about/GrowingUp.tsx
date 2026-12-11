@@ -18,9 +18,9 @@ export type GrowthFrame = {
   days: number;
 };
 
-/** 한 장 넘기는 시간. 사진은 0.3초 동안 겹쳐 바뀌고, 끝의 세 장은 천천히 넘겨 지금 사진에 내려앉는다. */
-const STEP_MS = 260;
-const LAST_STEPS_MS = [380, 500, 650];
+/** 한 장 넘기는 시간. 사진은 0.25초 동안 겹쳐 바뀌어(한 장보다 짧게 해 매 장이 잠깐 또렷이 선다), 끝의 세 장은 천천히 넘겨 지금 사진에 내려앉는다. */
+const STEP_MS = 400;
+const LAST_STEPS_MS = [600, 800, 1000];
 
 const format = (value: number) => value.toLocaleString("ko-KR");
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -100,7 +100,7 @@ export function GrowingUp({ frames, serverDays }: { frames: GrowthFrame[]; serve
       <Link
         href={frame.href}
         aria-label={`${last.year}년 ${last.age.prefix ?? ""}${last.age.n}${last.age.unit} 무렵 사진 더 보기`}
-        className="block [&_img]:[transition:transform_500ms_ease-out,opacity_300ms_ease-in-out] motion-safe:[&:hover_img]:scale-[1.02]"
+        className="block [&_img]:[transition:transform_500ms_ease-out,opacity_250ms_ease-in-out] motion-safe:[&:hover_img]:scale-[1.02]"
       >
         <div className={`relative aspect-[3/4] ${photoShape}`}>
           {frames.map((item, i) => (
@@ -122,10 +122,10 @@ export function GrowingUp({ frames, serverDays }: { frames: GrowthFrame[]; serve
       {/* 시간 막대: 바깥 감싸개를 왼쪽으로 밀고 안쪽을 반대로 밀어, 선은 제자리에 둔 채 왼쪽부터 드러낸다(LeashLine 과 같은 방법). */}
       <div aria-hidden="true" className="mt-6 overflow-hidden">
         <div
-          className="overflow-hidden transition-transform duration-300 ease-out"
+          className="overflow-hidden transition-transform duration-[250ms] ease-out"
           style={{ transform: `translateX(-${hide})` }}
         >
-          <div className="transition-transform duration-300 ease-out" style={{ transform: `translateX(${hide})` }}>
+          <div className="transition-transform duration-[250ms] ease-out" style={{ transform: `translateX(${hide})` }}>
             <LeashLine className="w-full text-moss" />
           </div>
         </div>
