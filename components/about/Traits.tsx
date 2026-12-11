@@ -55,7 +55,8 @@ const places: Place[] = [
 
 function TraitItem({ trait, place, no }: { trait: Trait; place: Place; no: number }) {
   return (
-    <li className={place.wrap}>
+    // 홈 카드에서 이 모습으로 바로 오는 주소(/about#trait-snack 등). 휴대폰 헤더(--header-h)에도 가리지 않게 띄운다.
+    <li id={`trait-${trait.id}`} className={`scroll-mt-[calc(var(--header-h)+1rem)] ${place.wrap}`}>
       <Reveal className={place.photo}>
         <Photo photo={traitPhotos[trait.id]} ratio={place.ratio} sizes={place.sizes} />
       </Reveal>
@@ -74,6 +75,7 @@ export function Traits() {
   return (
     <Section
       id="traits"
+      tone="band"
       title="어디서든 매력쟁이"
       description={
         // 솜뭉치에서 신사로와 같이, 태블릿부터는 한 문장씩 한 줄에 둔다.

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useTodayValue } from "@/components/home/useTodayValue";
 import { CountUp } from "@/components/ui/CountUp";
 import { LeashLine } from "@/components/ui/LeashLine";
+import { MoreLink } from "@/components/ui/MoreLink";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { getAge, getDaysTogether } from "@/lib/date";
@@ -54,6 +55,10 @@ export function DaysCounter({ serverDays, serverAge }: { serverDays: number; ser
               <span className="block">작은 솜뭉치가 우리 집에 왔어요.</span>
               <span className="block">그날부터 매일이 행복이에요.</span>
             </p>
+            {/* 그동안 자라 온 모습은 /about 의 마지막 장에 있다. */}
+            <MoreLink href="/about#timeline" className="mt-6">
+              솜뭉치에서 신사로 보러 가기
+            </MoreLink>
           </Reveal>
         </div>
       </div>

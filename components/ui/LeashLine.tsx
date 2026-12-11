@@ -1,5 +1,5 @@
 /**
- * 차돌이의 리드줄을 닮은 손그림 선. 홈 함께한 날 숫자 밑 한 곳에만 쓴다. 색은 포인트색 text-moss.
+ * 차돌이의 리드줄을 닮은 손그림 선. 홈 함께한 날 숫자 밑과 /about 넘겨보기(GrowingUp) 두 곳에만 쓴다. 색은 포인트색 text-moss.
  * draw 가 "hidden" 이면 숨겨 두고, "draw" 가 되면 왼쪽부터 그려진다(globals.css 의 leash-*).
  * 선 굵기를 늘이지 않는 SVG(non-scaling-stroke)라 stroke-dashoffset 대신, 바깥 감싸개를 왼쪽에서 밀어 넣고
  * 안쪽 선은 반대로 밀어 제자리에 둔 채 왼쪽부터 드러나게 한다(transform 만 쓴다).
