@@ -81,6 +81,15 @@ export const traitPhotos: Record<TraitId, Photo> = {
   cat: photo("gallery-56", "카페 의자 방석에 고양이처럼 엎드린 차돌이"),
   smart: photo("gallery-101", "식탁 의자에 앉아 고개를 갸우뚱하며 올려다보는 차돌이"),
 };
+
+/** 홈 소개 카드의 사진. /about(traitPhotos)과 같은 사진을 쓰지 않는다. 모두 사진첩에 있는 사진이다. */
+export const homeTraitPhotos: Record<TraitId, Photo> = {
+  snack: photo("gallery-90", "뼈 간식을 입에 물고 정면을 보는 차돌이"),
+  adventure: photo("gallery-107", "노란 구명조끼를 입고 바다에서 헤엄치는 차돌이"),
+  cafe: photo("gallery-75", "빵이 담긴 접시 앞 의자에 앉아 웃는 차돌이"),
+  cat: photo("gallery-42", "숲길에서 먼 곳을 바라보는 차돌이 옆얼굴"),
+  smart: photo("gallery-22", "카페 매트에 얌전히 앉아 간식 통을 든 손을 올려다보는 차돌이"),
+};
 /** 푸터의 인사 사진. 가로(3:2)로 따로 만든 사진이다. (scripts/resize-photos.mjs 의 FAREWELL) */
 export const farewellPhoto: Photo = {
   id: "farewell",
@@ -298,7 +307,7 @@ const scenes: GalleryScene[] = [
       photo("gallery-28", "깃 달린 옷을 입고 카페 의자 방석에 앉은 차돌이"),
       photo("gallery-30", "카페 둥근 러그 위에서 웃으며 서 있는 차돌이"),
       photo("gallery-57", "털을 짧게 다듬고 분홍 하네스를 한 채 카페 러그 위에 선 차돌이"),
-      photo("gallery-22", "카페 문 앞 방석에 앉아 올려다보는 차돌이"),
+      photo("gallery-22", "카페 매트에 얌전히 앉아 간식 통을 든 손을 올려다보는 차돌이"),
       photo("gallery-23", "카페에서 쓰다듬을 받으며 웃는 차돌이"),
       photo("gallery-09", "카페 테이블 앞에 앉아 활짝 웃는 차돌이"),
       photo("gallery-10", "카페에서 아이스커피 뒤로 얌전히 앉아 바라보는 차돌이"),

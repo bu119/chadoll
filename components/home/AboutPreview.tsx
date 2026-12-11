@@ -3,7 +3,7 @@ import { MoreLink } from "@/components/ui/MoreLink";
 import { Photo } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { aboutPreviewPhoto, traitPhotos, type Photo as PhotoData } from "@/lib/gallery";
+import { aboutPreviewPhoto, homeTraitPhotos, type Photo as PhotoData } from "@/lib/gallery";
 import { chadol, getTraits, type TraitId } from "@/lib/site";
 
 type Card = { id: string; title: string; text: string; photo: PhotoData };
@@ -13,13 +13,16 @@ const homeOrder: TraitId[] = ["snack", "cat", "adventure", "cafe", "smart"];
 
 /**
  * 첫 화면의 짧은 소개. 사진 카드 여섯 장을 옆으로 넘긴다(Carousel).
- * 첫 카드는 동네의 "신사"(성격 소개), 이어서 소개 페이지와 같은 다섯 가지를 homeOrder 순서로. 자세한 내용은 /about 에 있다.
+ * 첫 카드는 동네의 "신사", 이어서 소개 페이지와 같은 다섯 가지를 homeOrder 순서로.
+ * 홈은 한눈에 보는 곳이라 카드마다 짧은 한 줄(short)과 /about 과 다른 사진(homeTraitPhotos)을 쓴다. 긴 이야기는 /about 에만 둔다.
  */
 export function AboutPreview() {
   const traits = getTraits();
   const cards: Card[] = [
-    { id: "gentleman", title: "동네 신사", text: chadol.personality, photo: aboutPreviewPhoto },
-    ...homeOrder.flatMap((id) => traits.filter((trait) => trait.id === id)).map((trait) => ({ ...trait, photo: traitPhotos[trait.id] })),
+    { id: "gentleman", title: "동네 신사", text: chadol.gentlemanShort, photo: aboutPreviewPhoto },
+    ...homeOrder
+      .flatMap((id) => traits.filter((trait) => trait.id === id))
+      .map((trait) => ({ id: trait.id, title: trait.title, text: trait.short, photo: homeTraitPhotos[trait.id] })),
   ];
 
   return (
