@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { WalkedDays } from "@/components/about/WalkedDays";
 import { AgeText } from "@/components/home/AgeText";
 import { DaysText } from "@/components/home/DaysText";
 import { Photo, type PhotoRatio } from "@/components/ui/Photo";
@@ -9,9 +10,9 @@ import { ageHref, getGrowthPhotos, getMomentsByAge, type GrowthPhoto } from "@/l
 import { getTodaySnapshot } from "@/lib/today";
 
 /**
- * /about 을 마무리하는 장. honey 띠 바탕(Section tone="finale")에 제목을 한 단계 크게 둔다.
- * 맨 위는 비포·애프터: 처음(생후 3개월)과 지금 사진을 크게 나란히, 그 사이에 "오늘로 N일째"(홈 DAYS 와 같은 계산).
- *   데스크톱은 [사진 | 숫자 | 사진] 한 줄, 휴대폰은 사진 → 숫자 → 사진.
+ * /about 을 마무리하는 장. 제목을 한 단계 크게, 위 여백을 더 둔다(Section tone="finale").
+ * 맨 위는 비포·애프터: 처음(생후 3개월)과 지금 사진을 붙여 크게 나란히(휴대폰도 두 장 가로),
+ *   그 아래 두 사진을 잇는 리드줄과 "함께 걸어 온 N일"(홈 DAYS 와 같은 계산, 세어 올라간 뒤 줄이 그려진다. WalkedDays).
  * 아래 격자는 그 사이 나이들(나이마다 한 장, 솜뭉치 시절만 두 장). 나이는 사진 찍은 달로 계산한다.
  * 사진(과 그 아래 글)을 누르면 사진첩의 그 나이 묶음(/moments/age/[나이])으로 간다.
  * 설명은 시간 순서의 한 단락: 우리 집에 온 날(생후 N개월) → 오늘로 N일째·지금 나이 → 한 살 한 살 자라 온 모습 · 누르면 그 무렵 사진.
@@ -90,26 +91,21 @@ function GrowthLink({ photo, ratio, sizes, now }: { photo: GrowthPhoto; ratio: P
   );
 }
 
-/** 처음과 지금을 크게 나란히, 그 사이에 함께한 날 */
+/** 처음과 지금을 나란히 붙여 크게, 그 아래 두 사진을 잇는 리드줄과 함께 걸어 온 날 */
 function BeforeAfter({ first, last, daysTogether }: { first: GrowthPhoto; last: GrowthPhoto; daysTogether: number }) {
-  const sizes = "(min-width: 768px) 30vw, 100vw";
+  const sizes = "(min-width: 896px) 432px, 48vw";
   return (
-    <div className="grid gap-10 md:grid-cols-12 md:items-center md:gap-8">
-      {/* 세로로 쌓이는 태블릿 폭에서는 사진이 너무 길어지지 않게 폭을 줄인다. */}
-      <Reveal className="sm:max-w-md md:col-span-4 md:max-w-none">
-        <GrowthLink photo={first} ratio="3/4" sizes={sizes} now={false} />
-      </Reveal>
-      <Reveal order={1} className="md:col-span-4 md:text-center">
-        <p className="text-xl font-medium text-shade sm:text-2xl">오늘로</p>
-        <p className="mt-1 whitespace-nowrap leading-none text-ink">
-          <span className="font-serif text-[clamp(3.25rem,7vw,6rem)] font-light lining-nums tabular-nums tracking-[-0.02em]">
-            <DaysText serverDays={daysTogether} />
-          </span>
-          <span className="ml-1 text-3xl font-semibold md:text-2xl lg:text-4xl">일째</span>
-        </p>
-      </Reveal>
-      <Reveal order={2} className="sm:max-w-md md:col-span-4 md:max-w-none">
-        <GrowthLink photo={last} ratio="3/4" sizes={sizes} now />
+    <div className="max-w-4xl">
+      <div className="grid grid-cols-2 gap-4 md:gap-8">
+        <Reveal>
+          <GrowthLink photo={first} ratio="3/4" sizes={sizes} now={false} />
+        </Reveal>
+        <Reveal order={1}>
+          <GrowthLink photo={last} ratio="3/4" sizes={sizes} now />
+        </Reveal>
+      </div>
+      <Reveal order={2} className="mt-10 sm:mt-12">
+        <WalkedDays serverDays={daysTogether} />
       </Reveal>
     </div>
   );

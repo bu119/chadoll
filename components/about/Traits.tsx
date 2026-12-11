@@ -75,6 +75,7 @@ export function Traits() {
   return (
     <Section
       id="traits"
+      tone="band"
       title="어디서든 매력쟁이"
       description={
         // 솜뭉치에서 신사로와 같이, 태블릿부터는 한 문장씩 한 줄에 둔다.

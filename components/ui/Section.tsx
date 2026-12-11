@@ -9,10 +9,10 @@ type SectionProps = {
   /** 제목 아래 설명 한 단락. 오늘 날짜로 바뀌는 숫자가 섞이면 ReactNode 로 넘긴다. */
   description?: ReactNode;
   /**
-   * finale: 페이지를 마무리하는 장(/about "솜뭉치에서 신사로"). honey 띠 바탕에 위 여백을 더 두고,
-   * 제목을 한 단계 크게, 설명은 본문(20px, ink)으로 올린다. honey 위 사진은 불러오기 전 바탕이 apricot 이다.
+   * band: honey 띠 바탕(/about "어디서든 매력쟁이"). honey 위 사진은 불러오기 전 바탕이 apricot 이다.
+   * finale: 페이지를 마무리하는 장(/about "솜뭉치에서 신사로"). 위 여백을 더 두고, 제목을 한 단계 크게, 설명은 본문(20px, ink)으로 올린다.
    */
-  tone?: "default" | "finale";
+  tone?: "default" | "band" | "finale";
   children: ReactNode;
   className?: string;
 };
@@ -23,8 +23,13 @@ const tones = {
     title: "text-3xl sm:text-4xl",
     description: "mt-3 text-shade",
   },
+  band: {
+    section: "bg-honey py-16 sm:py-24 [--photo-bg:var(--color-apricot)]",
+    title: "text-3xl sm:text-4xl",
+    description: "mt-3 text-shade",
+  },
   finale: {
-    section: "bg-honey pt-24 pb-20 sm:pt-36 sm:pb-28 [--photo-bg:var(--color-apricot)]",
+    section: "pt-24 pb-20 sm:pt-36 sm:pb-28",
     title: "text-4xl sm:text-5xl",
     description: "mt-5 text-xl leading-[1.75] text-ink",
   },
