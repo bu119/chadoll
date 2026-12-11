@@ -85,7 +85,7 @@ export const traitPhotos: Record<TraitId, Photo> = {
 /** 홈 소개 카드의 사진. /about(traitPhotos)과 같은 사진을 쓰지 않는다. 모두 사진첩에 있는 사진이다. */
 export const homeTraitPhotos: Record<TraitId, Photo> = {
   snack: photo("gallery-90", "뼈 간식을 입에 물고 정면을 보는 차돌이"),
-  adventure: photo("gallery-107", "노란 구명조끼를 입고 바다에서 헤엄치는 차돌이"),
+  adventure: photo("gallery-80", "나무 데크 길에서 활짝 웃으며 다가오는 차돌이"),
   cafe: photo("gallery-75", "빵이 담긴 접시 앞 의자에 앉아 웃는 차돌이"),
   cat: photo("gallery-42", "숲길에서 먼 곳을 바라보는 차돌이 옆얼굴"),
   smart: photo("gallery-22", "카페 매트에 얌전히 앉아 간식 통을 든 손을 올려다보는 차돌이"),
