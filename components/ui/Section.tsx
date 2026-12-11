@@ -8,26 +8,47 @@ type SectionProps = {
   title: string;
   /** 제목 아래 설명 한 단락. 오늘 날짜로 바뀌는 숫자가 섞이면 ReactNode 로 넘긴다. */
   description?: ReactNode;
+  /**
+   * finale: 페이지를 마무리하는 장(/about "솜뭉치에서 신사로"). honey 띠 바탕에 위 여백을 더 두고,
+   * 제목을 한 단계 크게, 설명은 본문(20px, ink)으로 올린다. honey 위 사진은 불러오기 전 바탕이 apricot 이다.
+   */
+  tone?: "default" | "finale";
   children: ReactNode;
   className?: string;
 };
 
-export function Section({ id, kicker, title, description, children, className = "" }: SectionProps) {
+const tones = {
+  default: {
+    section: "py-16 sm:py-24",
+    title: "text-3xl sm:text-4xl",
+    description: "mt-3 text-shade",
+  },
+  finale: {
+    section: "bg-honey pt-24 pb-20 sm:pt-36 sm:pb-28 [--photo-bg:var(--color-apricot)]",
+    title: "text-4xl sm:text-5xl",
+    description: "mt-5 text-xl leading-[1.75] text-ink",
+  },
+} as const;
+
+export function Section({ id, kicker, title, description, tone = "default", children, className = "" }: SectionProps) {
+  const style = tones[tone];
   return (
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className={`scroll-mt-20 px-5 py-16 sm:px-8 sm:py-24 ${className}`}
+      // 주소 끝 #id 로 올 때 휴대폰 헤더(--header-h)에도 가리지 않게 띄운다.
+      className={`scroll-mt-[calc(var(--header-h)+1rem)] px-5 sm:px-8 ${style.section} ${className}`}
     >
       <div className="mx-auto max-w-6xl">
         {kicker ? <Kicker className="mb-4">{kicker}</Kicker> : null}
         <h2
           id={`${id}-title`}
-          className="break-keep text-3xl font-bold leading-tight tracking-[-0.02em] text-ink sm:text-4xl"
+          className={`break-keep font-bold leading-tight tracking-[-0.02em] text-ink ${style.title}`}
         >
           {title}
         </h2>
-        {description ? <p className="mt-3 max-w-2xl break-keep text-shade">{description}</p> : null}        <div className="mt-10 sm:mt-14">{children}</div>
+        {description ? <p className={`max-w-2xl break-keep ${style.description}`}>{description}</p> : null}
+        <div className="mt-10 sm:mt-14">{children}</div>
       </div>
     </section>
   );

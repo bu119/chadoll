@@ -96,6 +96,9 @@ public/images/        home/ diary/ friends/
   - "아기 차돌" 주제(솜뭉치 시절·한 살·두 살 장면)는 나이별 보기와 별개로 그대로 둔다.
 - ABOUT의 "솜뭉치에서 신사로"와 나이별 묶음의 첫 사진은 한 목록 `lib/gallery.ts`의 `ageCoverFiles`(나이별 대표 사진, 오래된 순)를 함께 쓴다. 나이마다 한 장이고 솜뭉치 시절만 두 장(생후 3개월·11개월)까지 둔다(어기면 빌드 에러). 찍은 날이 있는 사진만 쓰고, 나이는 찍은 달로 계산한다. 사진(과 아래 글)을 누르면 그 나이 묶음으로 간다(마우스를 올리면 사진 2% 확대). ABOUT 끝 링크는 "차돌이 사진 보러 가기 →"(`/moments`) 하나만 둔다. 홈 대표 사진(`featuredFiles`)과 겹치지 않게 고른다.
 - ABOUT은 프로필 · 어디서든 매력쟁이 · 솜뭉치에서 신사로 세 장이다. 프로필은 휴대폰에서 제목 → 사진 → 소개 글 → 표, 데스크톱에서 왼쪽 글·오른쪽 사진이고 사진 윗줄은 제목(차돌이는요)과 맞춘다(라벨 ABOUT은 그 위). 두 장 모두 제목(h2) 아래 설명 한 단락을 두고, 모습 이름은 h3이다. "솜뭉치에서 신사로" 설명은 시간 순서의 한 단락이다: 우리 집에 온 날(생후 N개월) → 오늘로 N일째(홈 DAYS와 같은 계산, `DaysText`)·지금 나이(`AgeText`) → 한 살 한 살 자라 온 모습이고 사진을 누르면 그 무렵 사진을 더 볼 수 있다는 말. 숫자는 모두 계산값이다.
+  "솜뭉치에서 신사로"는 페이지의 피날레다: 바탕은 honey 띠, 제목은 다른 h2보다 한 단계 크게(`Section`의 `tone="finale"`), 설명은 본문(20px, ink).
+  맨 위는 비포·애프터로 처음(생후 3개월)과 지금 사진을 크게 나란히 두고(데스크톱 가로, 휴대폰 세로) 사이에 "오늘로 N일째"를 큰 숫자로 둔다. 그 아래 격자에는 가운데 나이 사진만 둔다(빈칸 없이, `Timeline.tsx`의 `placeOf`).
+  들어오는 입구는 프로필 표 아래 "자란 모습 보러 가기 ↓"(`#timeline`)와 홈 DAYS의 "솜뭉치에서 신사로 보러 가기"(`/about#timeline`) 두 곳이다. 페이지 끝 "차돌이 사진 보러 가기"(paper) 줄이 honey 띠와 푸터 사이를 나눈다.
 
 ### 차돌이 일기 (`/stories`)
 - 메뉴 이름은 STORIES. 하루일기와 산책 에피소드, 성장 기록을 **하나로 통일**한다. 구분은 `category`로 한다.
@@ -142,13 +145,13 @@ public/images/        home/ diary/ friends/
   섹션 위아래 여백은 휴대폰 80px / 데스크톱 140px(`py-section md:py-section-lg`). /about, /moments는 지금 모습을 지킨다.
 - 홈 구조: 표지(Hero) → 01 HELLO(Intro) → 02 ABOUT → 03 DAYS → 04 MOMENTS → 푸터. 함께한 날은 소개의 결론으로 두고, 사진으로 마무리한다.
   바탕은 번갈아 놓는다: HELLO honey / ABOUT paper / DAYS honey / MOMENTS paper / 푸터 honey.
-  `honey` 띠는 홈 HELLO·DAYS와 푸터에만 쓴다. honey 구간(HELLO·푸터)의 사진 칸은 불러오기 전 바탕을 apricot으로 준다(`[--photo-bg:var(--color-apricot)]`, `Photo.tsx`의 `photoShape`).
+  `honey` 띠는 홈 HELLO·DAYS와 푸터, /about의 "솜뭉치에서 신사로"에만 쓴다. honey 구간(HELLO·푸터·솜뭉치에서 신사로)의 사진 칸은 불러오기 전 바탕을 apricot으로 준다(`[--photo-bg:var(--color-apricot)]`, `Photo.tsx`의 `photoShape`).
 - 색은 차돌이 사진에서 뽑은 여섯 가지만 쓴다. `app/globals.css`의 Tailwind 테마 변수 한 곳에서 관리하고, 새 색은 만들지 않는다.
 
   | 토큰 | 값 | 차돌이에서 | 용도 | 글자 대비 |
   |---|---|---|---|---|
   | `paper` | #FFFDF9 | 흰 꼬리 | 기본 바탕 (약 65%) | |
-  | `honey` | #F6E6CC | 크림 머리털 | 띠(홈 HELLO·DAYS, 푸터), 사진 불러오기 전 바탕 (약 20%) | paper와 1.2:1 |
+  | `honey` | #F6E6CC | 크림 머리털 | 띠(홈 HELLO·DAYS, 푸터, /about 솜뭉치에서 신사로), 사진 불러오기 전 바탕 (약 20%) | paper와 1.2:1 |
   | `apricot` | #E4CEAB | 살구 등털 | 구분선·장식 전용, honey 구간의 사진 불러오기 전 바탕 (글자 금지, 이 위 글자는 `ink`만) | |
   | `shade` | #6B625C | 털 그늘 | 보조 글자. 투명도 대신 `shade`를 쓴다 | paper 5.9, honey 4.9 |
   | `ink` | #2A2421 | 까만 코 | 제목·본문, 사진 크게 보기 바탕 | paper 15.1, honey 12.5 |
