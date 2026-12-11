@@ -1,7 +1,5 @@
 import Link from "next/link";
 import { GrowingUp, type GrowthFrame } from "@/components/about/GrowingUp";
-import { AgeText } from "@/components/home/AgeText";
-import { DaysText } from "@/components/home/DaysText";
 import { Photo, type PhotoRatio } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
@@ -15,7 +13,8 @@ import { getTodaySnapshot } from "@/lib/today";
  *   옆의 연도·나이·함께한 날이 같이 바뀐 뒤 리드줄이 그려진다.
  * 아래 격자는 같은 나이별 대표 사진 모두(나이마다 한 장, 솜뭉치 시절만 두 장). 나이는 사진 찍은 달로 계산한다.
  * 사진(과 그 아래 글)을 누르면 사진첩의 그 나이 묶음(/moments/age/[나이])으로 간다.
- * 설명은 시간 순서의 한 단락: 우리 집에 온 날(생후 N개월) → 오늘로 N일째·지금 나이 → 한 살 한 살 자라 온 모습 · 누르면 그 무렵 사진.
+ * 설명은 시간 순서의 한 단락: 우리 집에 온 날(생후 N개월) → 의젓한 신사가 되기까지 자라 온 모습 → 누르면 그 무렵 사진.
+ * 오늘의 날 수·나이는 바로 아래 넘겨보기가 보여 주므로 설명에 다시 쓰지 않는다.
  * 사진은 화면에 들어오면 홈과 같은 Reveal 로 나타난다.
  */
 type Place = { item: string; ratio: PhotoRatio; sizes: string };
@@ -104,7 +103,7 @@ function toFrame(photo: GrowthPhoto): GrowthFrame {
 }
 
 export async function Timeline() {
-  const { age, daysTogether } = await getTodaySnapshot();
+  const { daysTogether } = await getTodaySnapshot();
   const adoption = getAdoption();
   const photos = getGrowthPhotos();
 
@@ -120,18 +119,8 @@ export async function Timeline() {
             <Num>{adoption.year}</Num>년 <Num>{adoption.month}</Num>월 <Num>{adoption.day}</Num>일, 생후{" "}
             <Num>{adoption.months}</Num>개월 작은 솜뭉치가 우리 집에 왔어요.
           </span>{" "}
-          <span className="sm:block">
-            오늘로{" "}
-            <span className="font-serif lining-nums">
-              <DaysText serverDays={daysTogether} />
-            </span>
-            일째, 이제는{" "}
-            <span className="font-serif lining-nums">
-              <AgeText serverAge={age} />
-            </span>
-            살 의젓한 신사예요.
-          </span>{" "}
-          <span className="sm:block">한 살 한 살 자라 온 모습이에요. 사진을 누르면 그 무렵 사진을 더 볼 수 있어요.</span>
+          <span className="sm:block">그날부터 의젓한 신사가 되기까지, 한 살 한 살 자라 온 모습이에요.</span>{" "}
+          <span className="sm:block">사진을 누르면 그 무렵 사진을 더 볼 수 있어요.</span>
         </>
       }
     >
