@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { AgeText } from "@/components/home/AgeText";
 import { Kicker } from "@/components/ui/Kicker";
-import { MoreLink } from "@/components/ui/MoreLink";
 import { Photo } from "@/components/ui/Photo";
 import { profilePhoto } from "@/lib/gallery";
 import { getTodaySnapshot } from "@/lib/today";
@@ -66,11 +65,6 @@ export async function Profile() {
               <span className="mt-1 block text-lg text-shade">{chadol.dislikesNote}</span>
             </Row>
           </dl>
-
-          {/* 페이지 끝의 "솜뭉치에서 신사로"로 바로 내려가는 입구 */}
-          <MoreLink href="#timeline" arrow="↓" className="mt-6">
-            자란 모습 보러 가기
-          </MoreLink>
         </div>
       </div>
     </section>
