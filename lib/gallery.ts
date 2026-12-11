@@ -210,7 +210,7 @@ const scenes: GalleryScene[] = [
       photo("gallery-53", "잔디밭에서 이쪽으로 신나게 달려오는 차돌이"),
       photo("gallery-48", "단풍 든 공원에서 활짝 웃으며 서 있는 차돌이"),
       photo("gallery-49", "단풍 든 공원 잔디밭에서 뒤돌아보는 차돌이"),
-      photo("gallery-02", "단풍나무 아래 잔디밭에서 고개를 갸웃하는 차돌이"),
+      photo("gallery-02", "단풍 든 공원 잔디밭을 걸어오며 이쪽을 보는 차돌이"),
       photo("gallery-78", "빨갛게 물든 단풍나무 아래 낙엽 길에 선 차돌이"),
       photo("gallery-05", "노란 낙엽이 떨어진 길에서 뒤돌아보는 차돌이"),
       photo("gallery-148", "솔잎 깔린 흙길에서 고개를 들어 이쪽을 올려다보는 차돌이"),
