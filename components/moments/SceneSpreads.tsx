@@ -83,17 +83,14 @@ const special: Record<Spread, string[]> = {
 };
 
 /**
- * 줄지어 놓는 사진의 너비: 한 줄에 서너 장이 고르게 들어가게.
- * count 는 줄지어 놓는 사진 수, k 는 그중 몇 번째(0부터)인지.
+ * 줄지어 놓는 사진의 너비: 한 줄에 넉 장(3칸씩)을 놓고, 넉 장씩 딱 나뉘지 않으면 끝의 몇 줄을 석 장(4칸씩)으로 바꿔
+ * 마지막 줄에 빈칸이 남지 않게 한다. 남는 장이 1·2·3이면 끝 9·6·3장을 석 장씩(예: 10 = 4+3+3, 11 = 4+4+3, 13 = 4+3+3+3).
+ * 그만큼 장수가 없으면(5·6 …) 모두 석 장씩. count 는 줄지어 놓는 사진 수, k 는 그중 몇 번째(0부터)인지.
  */
 function restSpan(count: number, k: number): string {
-  if (count % 4 === 0) return "md:col-span-3";
-  if (count % 3 === 0 || count < 4) return "md:col-span-4";
-  // 넷씩으로도 셋씩으로도 한 장이 남는 수(13, 25 …)는 셋씩 놓다가 마지막 넉 장만 넷으로 놓는다.
-  if (count % 4 === 1 && count % 3 === 1) return k >= count - 4 ? "md:col-span-3" : "md:col-span-4";
-  // 넷씩 놓으면 한 장만 남는 수(5, 9 …)는 셋씩 놓는다.
-  if (count % 4 === 1) return "md:col-span-4";
-  return "md:col-span-3";
+  const tail = [0, 9, 6, 3][count % 4] ?? 0;
+  if (count < tail) return "md:col-span-4";
+  return k >= count - tail ? "md:col-span-4" : "md:col-span-3";
 }
 
 function itemClass(spread: Spread, i: number, restCount: number): string {
