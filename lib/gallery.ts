@@ -242,6 +242,9 @@ const scenes: GalleryScene[] = [
       photo("gallery-132", "햇살 드는 마른 잔디밭에 서서 옆을 바라보는 차돌이"),
       photo("gallery-133", "흙길에서 혀로 코를 핥으며 서 있는 차돌이"),
       photo("gallery-32", "초록 리본을 양쪽에 달고 웃는 차돌이 옆얼굴"),
+      photo("gallery-182", "빨간 꽃무늬 옷을 입고 카페 문 앞에 선 차돌이"),
+      photo("gallery-183", "크리스마스트리 앞 방석에 엎드려 옆을 바라보는 차돌이"),
+      photo("gallery-181", "솔잎이 깔린 마른 땅에서 리드줄을 하고 뒤돌아보는 차돌이"),
     ],
   },
   {
@@ -258,6 +261,7 @@ const scenes: GalleryScene[] = [
       photo("gallery-12", "햇살이 드는 잔디밭에서 산책 중인 차돌이"),
       photo("gallery-11", "넓은 잔디밭을 신나게 달려오는 차돌이"),
       photo("gallery-01", "공원 돌길을 따라 씩씩하게 걸어오는 차돌이"),
+      photo("gallery-187", "노란 선 옆 보도블록 길을 걷는 차돌이"),
     ],
   },
   {
@@ -311,6 +315,8 @@ const scenes: GalleryScene[] = [
       photo("gallery-23", "카페에서 쓰다듬을 받으며 웃는 차돌이"),
       photo("gallery-09", "카페 테이블 앞에 앉아 활짝 웃는 차돌이"),
       photo("gallery-10", "카페에서 아이스커피 뒤로 얌전히 앉아 바라보는 차돌이"),
+      photo("gallery-188", "초록 옷을 입고 카페 나무 의자 옆에서 웃는 차돌이"),
+      photo("gallery-184", "카페 둥근 러그에 엎드려 보호자 손을 잡고 쉬는 차돌이"),
     ],
   },
   {
@@ -335,6 +341,8 @@ const scenes: GalleryScene[] = [
       photo("gallery-59", "햇살 드는 흙길에서 소담이, 호두와 나란히 선 차돌이"),
       photo("gallery-58", "카페 의자 위에서 노란 패딩을 입은 호두와 함께 창밖을 보는 차돌이"),
       photo("gallery-25", "탁자 옆에서 토리, 소담이와 함께 고개를 내민 차돌이"),
+      photo("gallery-186", "공원 바위 위에 소담이와 나란히 선 차돌이"),
+      photo("gallery-185", "카페 의자 위에서 하얀 친구 소진이와 함께 앉은 차돌이"),
     ],
   },
   {
@@ -363,6 +371,7 @@ const scenes: GalleryScene[] = [
       photo("gallery-110", "동그란 안경을 쓰고 의자에 앉은 선비 차돌이"),
       photo("gallery-105", "분홍 꽃벽 앞에서 노란 하네스를 하고 정면을 보는 차돌이"),
       photo("gallery-101", "식탁 의자에 앉아 고개를 갸우뚱하며 올려다보는 차돌이"),
+      photo("gallery-189", "하얀 마스크를 쓰고 품에 안긴 차돌이 얼굴"),
     ],
   },
 ];
