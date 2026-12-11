@@ -69,9 +69,9 @@ export const profilePhoto: Photo = photo("gallery-50", "단풍 든 공원 잔디
 /** 첫 화면 인사(HELLO) 이름 옆 작은 사진. 방문자에게 활짝 웃으며 인사하는 얼굴. */
 export const helloPhoto: Photo = photo("gallery-71", "혀를 내밀고 활짝 웃는 차돌이 얼굴");
 
-/** 첫 화면 소개 첫 카드 "동네 신사" 사진. 차분히 올려다보는 얼굴. 사진첩 "가을"에도 있다.
+/** 첫 화면 소개 첫 카드 "동네 신사" 사진. 친구들 사이에서도 의젓하게 선 모습. 사진첩 "소풍"에도 있다.
  * 소개 페이지 첫머리(profilePhoto)와 겹치지 않게 다른 사진을 쓴다. */
-export const aboutPreviewPhoto: Photo = photo("gallery-148", "솔잎 깔린 흙길에서 고개를 들어 이쪽을 올려다보는 차돌이");
+export const aboutPreviewPhoto: Photo = photo("gallery-21", "소풍 나온 잔디밭에서 친구들 사이에 서 있는 차돌이");
 
 /** "차돌이는요" 소개 다섯 칸의 사진 */
 export const traitPhotos: Record<TraitId, Photo> = {
@@ -87,7 +87,7 @@ export const homeTraitPhotos: Record<TraitId, Photo> = {
   snack: photo("gallery-90", "뼈 간식을 입에 물고 정면을 보는 차돌이"),
   adventure: photo("gallery-80", "나무 데크 길에서 활짝 웃으며 다가오는 차돌이"),
   cafe: photo("gallery-75", "빵이 담긴 접시 앞 의자에 앉아 웃는 차돌이"),
-  cat: photo("gallery-42", "숲길에서 먼 곳을 바라보는 차돌이 옆얼굴"),
+  cat: photo("gallery-148", "솔잎 깔린 흙길에서 고개를 들어 이쪽을 올려다보는 차돌이"),
   smart: photo("gallery-22", "카페 매트에 얌전히 앉아 간식 통을 든 손을 올려다보는 차돌이"),
 };
 /** 푸터의 인사 사진. 가로(3:2)로 따로 만든 사진이다. (scripts/resize-photos.mjs 의 FAREWELL) */
