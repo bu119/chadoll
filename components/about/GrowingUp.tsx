@@ -30,7 +30,7 @@ const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)"
  * 옆의 연도·나이·함께한 날이 함께 바뀐다. 지금 사진에서 멈추면 리드줄이 왼쪽부터 그려진다.
  * - 서버 HTML은 마지막 장(지금)과 오늘 숫자라 JS가 없어도 맞게 보인다.
  * - 화면에 반쯤 들어오면 한 번 넘긴다. 처음 열 때 이미 화면 안이면 자동으로 넘기지 않는다(다시 보기로는 넘긴다).
- * - 움직임 줄이기 설정이면 넘기지 않고 다시 보기 단추도 숨긴다. 사진은 opacity 만 바꾼다.
+ * - 움직임 줄이기 설정이면 넘기지 않고 "처음부터 다시 보기" 단추도 숨긴다. 사진은 opacity 만 바꾼다.
  * - 바뀌는 글자는 화면 읽기 프로그램에 숨기고 지금의 문장만 읽어 준다.
  */
 export function GrowingUp({ frames, serverDays }: { frames: GrowthFrame[]; serverDays: number }) {
@@ -119,17 +119,20 @@ export function GrowingUp({ frames, serverDays }: { frames: GrowthFrame[]; serve
 
       <div className="md:col-span-5 md:col-start-7 md:self-center">
         <div aria-hidden="true">
-          <p className="text-xl font-semibold text-ink sm:text-2xl">
-            <span className="font-serif lining-nums tabular-nums">{frame.year}</span>
-            <span className="text-shade"> · </span>
-            {index === lastIndex ? "지금 · " : null}
+          {/* 연도는 작은 라벨, 나이는 크게. 사진이 넘어갈 때 가장 먼저 눈에 들어오는 글자다. */}
+          <p className="font-serif text-xl tracking-[0.08em] text-shade lining-nums tabular-nums sm:text-2xl">{frame.year}</p>
+          <p className="mt-2 whitespace-nowrap text-4xl font-bold leading-tight text-ink sm:text-5xl">
+            {index === lastIndex ? "지금 " : null}
             {frame.age.prefix}
             <span className="font-serif lining-nums tabular-nums">{frame.age.n}</span>
             {frame.age.unit}
           </p>
-          <p className="mt-6 text-xl font-medium text-shade sm:text-2xl">함께한 지</p>
-          <p className="mt-1 whitespace-nowrap leading-none text-ink">
-            <span className="font-serif text-[clamp(3.5rem,8vw,5.5rem)] font-light lining-nums tabular-nums tracking-[-0.02em]">
+        </div>
+        <LeashLine draw={line} className="my-8 w-full max-w-md text-moss" />
+        <div aria-hidden="true">
+          <p className="text-xl font-medium text-shade sm:text-2xl">함께한 지</p>
+          <p className="mt-2 whitespace-nowrap leading-none text-ink">
+            <span className="font-serif text-[clamp(3.25rem,7vw,5rem)] font-light lining-nums tabular-nums tracking-[-0.02em]">
               {format(days)}
             </span>
             <span className="ml-1 text-3xl font-semibold">일</span>
@@ -139,13 +142,19 @@ export function GrowingUp({ frames, serverDays }: { frames: GrowthFrame[]; serve
           {last.year}년 지금 {last.age.n}
           {last.age.unit}, 함께한 지 {format(today)}일
         </p>
-        <LeashLine draw={line} className="mt-6 w-full max-w-sm text-moss" />
+        {/* 맨 위로 단추와 같은 48px 동그라미. 테두리는 장식색 apricot, 올리면 shade. */}
         <button
           type="button"
           onClick={play}
-          className="mt-4 inline-flex min-h-12 items-center text-lg text-shade transition-colors hover:text-ink motion-reduce:hidden"
+          className="group mt-10 inline-flex min-h-12 items-center gap-3 text-lg text-ink motion-reduce:hidden"
         >
-          <span aria-hidden="true">↻ </span>다시 보기
+          <span
+            aria-hidden="true"
+            className="flex size-12 items-center justify-center rounded-full border border-apricot text-xl transition-colors group-hover:border-shade"
+          >
+            ↻
+          </span>
+          처음부터 다시 보기
         </button>
       </div>
     </div>
