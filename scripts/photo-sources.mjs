@@ -242,10 +242,10 @@ export const PHOTOS = {
   "gallery-181": { n: 221, crop: { left: 0.2, top: 0.22, size: 0.6 } }, // 겨울: 넓은 솔잎 땅을 줄이고 차돌이 위주로
   "gallery-182": { n: 222, crop: { left: 0.2, top: 0.2, size: 0.6 } }, // 겨울: 문·바닥을 줄이고 차돌이 위주로
   "gallery-183": { n: 223, crop: { left: 0.05, top: 0.15, size: 0.85 } }, // 겨울: 트리는 남기고 바닥을 조금 줄인다
-  "gallery-184": { n: 224, crop: { left: 0.21, top: 0.1, size: 0.68 } }, // 카페: 아래 탁자를 줄인다
-  "gallery-185": { n: 225, crop: { left: 0.1, top: 0.18, size: 0.7 } }, // 친구들: 오른쪽 휴대폰 든 손을 줄인다
+  "gallery-184": { n: 224, crop: { left: 0.1, top: 0.02, size: 0.82 } }, // 카페: 손에 올린 앞발과 꼬리 끝까지 보이게, 아래 탁자만 조금 줄인다
+  "gallery-185": { n: 225, crop: { left: 0.355, top: 0.32, size: 0.42 } }, // 친구들: 차돌이와 소진이 위주로, 오른쪽 휴대폰 든 손은 뺀다
   "gallery-186": { n: 226, crop: { left: 0.17, top: 0.22, size: 0.6 } }, // 친구들: 소담이와 둘이 바위 위에 있게
   "gallery-187": { n: 227, crop: { left: 0.25, top: 0.25, size: 0.55 } }, // 산책길: 작게 찍힌 차돌이를 가까이
-  "gallery-188": { n: 228, crop: { left: 0.25, top: 0.2, size: 0.7 } }, // 카페: 위 의자를 줄인다
+  "gallery-188": { n: 228, crop: { left: 0.15, top: 0.12, size: 0.82 } }, // 카페: 의자와 바닥을 조금 남겨 여유 있게
   "gallery-189": 229, // 더 가까이
 };
