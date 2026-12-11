@@ -13,7 +13,8 @@ import { getTodaySnapshot } from "@/lib/today";
  *   옆의 연도·나이·함께한 날이 같이 바뀐 뒤 리드줄이 그려진다.
  * 아래 격자는 같은 나이별 대표 사진 모두(나이마다 한 장, 솜뭉치 시절만 두 장). 나이는 사진 찍은 달로 계산한다.
  * 사진(과 그 아래 글)을 누르면 사진첩의 그 나이 묶음(/moments/age/[나이])으로 간다.
- * 설명은 시간 순서의 한 단락: 우리 집에 온 날(생후 N개월) → 의젓한 신사가 되기까지 자라 온 모습 → 누르면 그 무렵 사진.
+ * 설명은 시간 순서의 두 문장: 우리 집에 온 날(생후 N개월) → 의젓한 신사가 되기까지 자라 온 모습.
+ * "사진을 누르면 그 무렵 사진을 더 볼 수 있어요"는 실제로 골라 누르는 나이별 격자 바로 위에 둔다.
  * 오늘의 날 수·나이는 바로 아래 넘겨보기가 보여 주므로 설명에 다시 쓰지 않는다.
  * 사진은 화면에 들어오면 홈과 같은 Reveal 로 나타난다.
  */
@@ -119,14 +120,14 @@ export async function Timeline() {
             <Num>{adoption.year}</Num>년 <Num>{adoption.month}</Num>월 <Num>{adoption.day}</Num>일, 생후{" "}
             <Num>{adoption.months}</Num>개월 작은 솜뭉치가 우리 집에 왔어요.
           </span>{" "}
-          <span className="sm:block">그날부터 의젓한 신사가 되기까지, 한 살 한 살 자라 온 모습이에요.</span>{" "}
-          <span className="sm:block">사진을 누르면 그 무렵 사진을 더 볼 수 있어요.</span>
+          <span className="sm:block">그날부터 의젓한 신사가 되기까지, 한 살 한 살 자라 온 모습이에요.</span>
         </>
       }
     >
       <GrowingUp frames={photos.map(toFrame)} serverDays={daysTogether} />
 
-      <ol className="mt-20 grid grid-cols-2 gap-x-4 gap-y-10 sm:mt-28 md:grid-cols-12 md:gap-x-8 md:gap-y-12">
+      <p className="mt-20 break-keep text-lg text-shade sm:mt-28">사진을 누르면 그 무렵 사진을 더 볼 수 있어요.</p>
+      <ol className="mt-6 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-12 md:gap-x-8 md:gap-y-12">
         {photos.map((photo, index) => {
           const place = placeOf(index, photos.length);
           return (
