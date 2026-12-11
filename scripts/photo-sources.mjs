@@ -41,7 +41,7 @@ export const PHOTOS = {
   "gallery-20": { n: 48, crop: { left: 0.125, top: 0.16, size: 0.7 } }, // 뒤의 사람 다리를 줄인다
   "gallery-21": { n: 47, crop: { left: 0.18, top: 0.085, size: 0.75 } },
   // 카페
-  "gallery-08": { n: 23, crop: { left: 0.23, top: 0.28, size: 0.6 } }, // 솜뭉치에서 신사로 12살. 화분·의자를 줄이고 차돌이 위주로
+  "gallery-08": { n: 23, crop: { left: 0.225, top: 0.385, size: 0.41 } }, // 솜뭉치에서 신사로 12살(비포·애프터 "지금"). 생후 3개월 사진과 크기가 맞게 얼굴·앞발 위주로
   "gallery-09": 27,
   "gallery-10": 29,
   "gallery-22": { n: 37, crop: { left: 0.06, top: 0.17, size: 0.8 } }, // 차돌이와 간식 든 손이 크게 보이게 (꼬리까지)

@@ -18,7 +18,7 @@ export function WalkedDays({ serverDays }: { serverDays: number }) {
   return (
     <div>
       <LeashLine draw={line} className="w-full text-moss" />
-      <p className="mt-5 text-xl font-medium text-ink sm:text-2xl">
+      <p className="mt-5 text-center text-xl font-medium text-ink sm:text-2xl">
         함께 걸어 온{" "}
         <CountUp
           value={days}

@@ -95,7 +95,7 @@ function GrowthLink({ photo, ratio, sizes, now }: { photo: GrowthPhoto; ratio: P
 function BeforeAfter({ first, last, daysTogether }: { first: GrowthPhoto; last: GrowthPhoto; daysTogether: number }) {
   const sizes = "(min-width: 896px) 432px, 48vw";
   return (
-    <div className="max-w-4xl">
+    <div className="mx-auto max-w-4xl">
       <div className="grid grid-cols-2 gap-4 md:gap-8">
         <Reveal>
           <GrowthLink photo={first} ratio="3/4" sizes={sizes} now={false} />
