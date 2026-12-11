@@ -44,7 +44,7 @@ export const PHOTOS = {
   "gallery-08": { n: 23, crop: { left: 0.23, top: 0.28, size: 0.6 } }, // 솜뭉치에서 신사로 12살. 화분·의자를 줄이고 차돌이 위주로
   "gallery-09": 27,
   "gallery-10": 29,
-  "gallery-22": { n: 37, crop: { left: 0.06, top: 0.2, size: 0.74 } }, // 차돌이와 간식 든 손이 크게 보이게
+  "gallery-22": { n: 37, crop: { left: 0.06, top: 0.17, size: 0.8 } }, // 차돌이와 간식 든 손이 크게 보이게 (꼬리까지)
   "gallery-23": 39,
   "gallery-30": { n: 50, crop: { left: 0.01, top: 0.04, size: 0.75 } }, // 꼬리부터 발끝까지 차돌이가 가운데 오게
   // 숲길
