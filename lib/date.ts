@@ -71,3 +71,10 @@ export function getDaysTogether(now: Date = new Date()): number {
   const start = toDayNumber(parseDate(chadol.adoptedOn));
   return today - start + 1;
 }
+
+/** 사진 찍은 달("2021-11")에 함께한 일수. 날짜를 몰라 그 달 15일로 보고, 우리 집에 오기 전이면 1일째로 둔다. */
+export function getDaysTogetherAt(taken: string): number {
+  const [year, month] = taken.split("-").map(Number);
+  const start = toDayNumber(parseDate(chadol.adoptedOn));
+  return Math.max(1, toDayNumber({ year, month, day: 15 }) - start + 1);
+}

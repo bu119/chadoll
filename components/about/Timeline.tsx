@@ -1,19 +1,19 @@
 import Link from "next/link";
-import { WalkedDays } from "@/components/about/WalkedDays";
+import { GrowingUp, type GrowthFrame } from "@/components/about/GrowingUp";
 import { AgeText } from "@/components/home/AgeText";
 import { DaysText } from "@/components/home/DaysText";
 import { Photo, type PhotoRatio } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
-import { getAdoption, getTakenDate } from "@/lib/date";
+import { getAdoption, getDaysTogetherAt, getTakenDate } from "@/lib/date";
 import { ageHref, getGrowthPhotos, getMomentsByAge, type GrowthPhoto } from "@/lib/gallery";
 import { getTodaySnapshot } from "@/lib/today";
 
 /**
  * /about 을 마무리하는 장. 제목을 한 단계 크게, 위 여백을 더 둔다(Section tone="finale").
- * 맨 위는 비포·애프터: 처음(생후 3개월)과 지금 사진을 붙여 크게 나란히(휴대폰도 두 장 가로),
- *   그 아래 두 사진을 잇는 리드줄과 "함께 걸어 온 N일"(홈 DAYS 와 같은 계산, 세어 올라간 뒤 줄이 그려진다. WalkedDays).
- * 아래 격자는 그 사이 나이들(나이마다 한 장, 솜뭉치 시절만 두 장). 나이는 사진 찍은 달로 계산한다.
+ * 맨 위는 넘겨보기(GrowingUp): 나이별 대표 사진이 큰 칸 하나에서 생후 3개월부터 지금까지 넘어가고,
+ *   옆의 연도·나이·함께한 날이 같이 바뀐 뒤 리드줄이 그려진다.
+ * 아래 격자는 같은 나이별 대표 사진 모두(나이마다 한 장, 솜뭉치 시절만 두 장). 나이는 사진 찍은 달로 계산한다.
  * 사진(과 그 아래 글)을 누르면 사진첩의 그 나이 묶음(/moments/age/[나이])으로 간다.
  * 설명은 시간 순서의 한 단락: 우리 집에 온 날(생후 N개월) → 오늘로 N일째·지금 나이 → 한 살 한 살 자라 온 모습 · 누르면 그 무렵 사진.
  * 사진은 화면에 들어오면 홈과 같은 Reveal 로 나타난다.
@@ -73,7 +73,7 @@ function growthHref(photo: GrowthPhoto): string {
   return group ? ageHref(group) : "/moments/age";
 }
 
-/** 사진 + "2014 · 생후 3개월" + 메모. 비포·애프터와 격자가 같이 쓴다. */
+/** 사진 + "2014 · 생후 3개월" + 메모 */
 function GrowthLink({ photo, ratio, sizes, now }: { photo: GrowthPhoto; ratio: PhotoRatio; sizes: string; now: boolean }) {
   return (
     <Link href={growthHref(photo)} className={zoomLink}>
@@ -91,33 +91,22 @@ function GrowthLink({ photo, ratio, sizes, now }: { photo: GrowthPhoto; ratio: P
   );
 }
 
-/** 처음과 지금을 나란히 붙여 크게, 그 아래 두 사진을 잇는 리드줄과 함께 걸어 온 날 */
-function BeforeAfter({ first, last, daysTogether }: { first: GrowthPhoto; last: GrowthPhoto; daysTogether: number }) {
-  const sizes = "(min-width: 896px) 432px, 48vw";
-  return (
-    <div className="mx-auto max-w-4xl">
-      <div className="grid grid-cols-2 gap-4 md:gap-8">
-        <Reveal>
-          <GrowthLink photo={first} ratio="3/4" sizes={sizes} now={false} />
-        </Reveal>
-        <Reveal order={1}>
-          <GrowthLink photo={last} ratio="3/4" sizes={sizes} now />
-        </Reveal>
-      </div>
-      <Reveal order={2} className="mt-10 sm:mt-12">
-        <WalkedDays serverDays={daysTogether} />
-      </Reveal>
-    </div>
-  );
+/** 넘겨보기 한 장. 나이 글은 AgeLabel 과 같은 규칙(1살 전은 "생후 N개월"). */
+function toFrame(photo: GrowthPhoto): GrowthFrame {
+  const { year, age, months } = getTakenDate(photo.taken);
+  return {
+    photo,
+    href: growthHref(photo),
+    year,
+    age: age < 1 ? { prefix: "생후 ", n: months, unit: "개월" } : { n: age, unit: "살" },
+    days: getDaysTogetherAt(photo.taken),
+  };
 }
 
 export async function Timeline() {
   const { age, daysTogether } = await getTodaySnapshot();
   const adoption = getAdoption();
   const photos = getGrowthPhotos();
-  const first = photos[0];
-  const last = photos[photos.length - 1];
-  const between = photos.slice(1, -1);
 
   return (
     <Section
@@ -146,15 +135,15 @@ export async function Timeline() {
         </>
       }
     >
-      {first && last && first !== last ? <BeforeAfter first={first} last={last} daysTogether={daysTogether} /> : null}
+      <GrowingUp frames={photos.map(toFrame)} serverDays={daysTogether} />
 
       <ol className="mt-20 grid grid-cols-2 gap-x-4 gap-y-10 sm:mt-28 md:grid-cols-12 md:gap-x-8 md:gap-y-12">
-        {between.map((photo, index) => {
-          const place = placeOf(index, between.length);
+        {photos.map((photo, index) => {
+          const place = placeOf(index, photos.length);
           return (
             <li key={photo.id} className={place.item}>
               <Reveal order={index % 2}>
-                <GrowthLink photo={photo} ratio={place.ratio} sizes={place.sizes} now={false} />
+                <GrowthLink photo={photo} ratio={place.ratio} sizes={place.sizes} now={index === photos.length - 1} />
               </Reveal>
             </li>
           );
