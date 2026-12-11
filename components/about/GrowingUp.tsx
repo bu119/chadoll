@@ -18,9 +18,9 @@ export type GrowthFrame = {
   days: number;
 };
 
-/** 한 장 넘기는 시간. 끝의 세 장은 천천히 넘겨 지금 사진에 내려앉는다. */
-const STEP_MS = 170;
-const LAST_STEPS_MS = [260, 340, 450];
+/** 한 장 넘기는 시간. 사진은 0.3초 동안 겹쳐 바뀌고, 끝의 세 장은 천천히 넘겨 지금 사진에 내려앉는다. */
+const STEP_MS = 260;
+const LAST_STEPS_MS = [380, 500, 650];
 
 const format = (value: number) => value.toLocaleString("ko-KR");
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -60,7 +60,7 @@ export function GrowingUp({ frames, serverDays }: { frames: GrowthFrame[]; serve
       delay += fromEnd < LAST_STEPS_MS.length ? (LAST_STEPS_MS[LAST_STEPS_MS.length - 1 - fromEnd] ?? STEP_MS) : STEP_MS;
       timers.current.push(window.setTimeout(() => setIndex(next), delay));
     }
-    timers.current.push(window.setTimeout(() => setLine("draw"), delay + 200));
+    timers.current.push(window.setTimeout(() => setLine("draw"), delay + 350));
   };
 
   useEffect(() => {
@@ -98,7 +98,7 @@ export function GrowingUp({ frames, serverDays }: { frames: GrowthFrame[]; serve
       <Link
         href={frame.href}
         aria-label={`${last.year}년 ${last.age.prefix ?? ""}${last.age.n}${last.age.unit} 무렵 사진 더 보기`}
-        className="block sm:max-w-md md:col-span-5 md:max-w-none [&_img]:transition-transform [&_img]:duration-500 [&_img]:ease-out motion-safe:[&:hover_img]:scale-[1.02]"
+        className="block sm:max-w-md md:col-span-5 md:max-w-none [&_img]:[transition:transform_500ms_ease-out,opacity_300ms_ease-in-out] motion-safe:[&:hover_img]:scale-[1.02]"
       >
         <div className={`relative aspect-[3/4] ${photoShape}`}>
           {frames.map((item, i) => (
