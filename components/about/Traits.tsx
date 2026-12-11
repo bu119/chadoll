@@ -55,7 +55,8 @@ const places: Place[] = [
 
 function TraitItem({ trait, place, no }: { trait: Trait; place: Place; no: number }) {
   return (
-    <li className={place.wrap}>
+    // 홈 카드에서 이 모습으로 바로 오는 주소(/about#trait-snack 등). 휴대폰 헤더(--header-h)에도 가리지 않게 띄운다.
+    <li id={`trait-${trait.id}`} className={`scroll-mt-[calc(var(--header-h)+1rem)] ${place.wrap}`}>
       <Reveal className={place.photo}>
         <Photo photo={traitPhotos[trait.id]} ratio={place.ratio} sizes={place.sizes} />
       </Reveal>

@@ -175,7 +175,7 @@ public/images/        home/ diary/ friends/
   - 다른 페이지: `Kicker`(메뉴 이름과 같은 단어만).
 - 사진은 원본(3:4)을 기준으로 배치에 맞춰 3:4 · 4:5 · 1:1로 자른다(`components/ui/Photo.tsx`의 `ratio`). 푸터 사진만 가로 3:2(`ratio="wide"`)로 쓰고, 파일은 `resize-photos.mjs`의 `FAREWELL`로 따로 만든다. 테두리·그림자 없이 모서리만 아주 살짝(3px).
 - 자를 때 차돌이(귀 끝·턱·발)가 잘리면 안 된다. 귀가 사진 맨 위에 닿은 사진은 `lib/gallery.ts`에서 `photo(..., { focus: "top" })`으로 정사각형 칸에서도 위쪽부터 보이게 한다.
-- 큰 사진과 작은 사진의 크기를 분명히 다르게 하고, 같은 모양 카드를 반복하지 않는다. 예외: 홈 ABOUT 카드 캐러셀은 같은 모양 카드를 옆으로 넘긴다(순서는 `AboutPreview`의 `homeOrder`, /about 순서와 따로). 홈 카드는 한눈에 보는 곳이라 짧은 한 줄(`getTraits`의 `short`, 첫 카드는 `chadol.gentlemanShort`)과 /about과 다른 사진(`lib/gallery.ts`의 `homeTraitPhotos`)을 쓰고, 긴 이야기(`text`)는 /about에만 둔다. 홈 MOMENTS는 캐러셀로 바꾸지 않고 한눈에 보이는 펼침면으로 둔다. 펼침면 아래에는 사진첩 주제(사진 수 함께)를 공용 칩 줄(ChipRow)로 한 줄에 두고(넘치면 옆으로 넘김, 홈에서는 고정하지 않음), 누르면 그 주제 페이지 맨 위로 간다.
+- 큰 사진과 작은 사진의 크기를 분명히 다르게 하고, 같은 모양 카드를 반복하지 않는다. 예외: 홈 ABOUT 카드 캐러셀은 같은 모양 카드를 옆으로 넘긴다(순서는 `AboutPreview`의 `homeOrder`, /about 순서와 따로). 홈 카드는 한눈에 보는 곳이라 짧은 한 줄(`getTraits`의 `short`, 첫 카드는 `chadol.gentlemanShort`)과 /about과 다른 사진(`lib/gallery.ts`의 `homeTraitPhotos`)을 쓰고, 긴 이야기(`text`)는 /about에만 둔다. 카드를 누르면 /about의 그 모습(`#trait-snack` 등, 신사 카드는 /about)으로 간다. 홈 MOMENTS는 캐러셀로 바꾸지 않고 한눈에 보이는 펼침면으로 둔다. 펼침면 아래에는 사진첩 주제(사진 수 함께)를 공용 칩 줄(ChipRow)로 한 줄에 두고(넘치면 옆으로 넘김, 홈에서는 고정하지 않음), 누르면 그 주제 페이지 맨 위로 간다.
 - 그림자·블러·과한 아이콘은 쓰지 않는다. 그라데이션은 사진 위에 얹은 글자를 읽기 쉽게 할 때만 쓴다.
 - 움직임은 포인트로만 쓴다. 마우스를 올렸을 때는 짧게만 반응한다: 더 보기 화살표(`MoreLink`), 누를 수 있는 사진 2% 확대(`PhotoButton`).
   - 등장 모션은 한 종류뿐이다: 화면에 들어오면 천천히 올라오며 나타나기(`components/ui/Reveal.tsx`, 700ms, 20px, 같은 묶음은 100ms 간격). 홈과 /about(모습·자란 모습 사진)에 쓴다.
