@@ -242,7 +242,6 @@ const scenes: GalleryScene[] = [
       photo("gallery-132", "햇살 드는 마른 잔디밭에 서서 옆을 바라보는 차돌이"),
       photo("gallery-133", "흙길에서 혀로 코를 핥으며 서 있는 차돌이"),
       photo("gallery-32", "초록 리본을 양쪽에 달고 웃는 차돌이 옆얼굴"),
-      photo("gallery-182", "빨간 꽃무늬 옷을 입고 카페 문 앞에 선 차돌이"),
       photo("gallery-183", "크리스마스트리 앞 방석에 엎드려 옆을 바라보는 차돌이"),
       photo("gallery-181", "솔잎이 깔린 마른 땅에서 리드줄을 하고 뒤돌아보는 차돌이"),
     ],
@@ -272,6 +271,7 @@ const scenes: GalleryScene[] = [
       photo("gallery-45", "우비를 입고 회색 보도 위를 걷다 돌아보는 차돌이"),
       photo("gallery-46", "우비를 입고 젖은 보도블록 위에서 올려다보는 차돌이"),
       photo("gallery-47", "비 오는 날 빨간 무늬 우비를 입고 산책하는 차돌이"),
+      photo("gallery-182", "여우 무늬 우비를 입고 카페 문 앞에서 들어가자는 듯 돌아보는 차돌이"),
     ],
   },
   {

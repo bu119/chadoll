@@ -27,7 +27,7 @@ const spreadOf: Record<SceneId, Spread> = {
   autumn: "lead",
   winter: "text",
   walk: "pair",
-  rain: "lead",
+  rain: "strip",
   picnic: "text",
   cafe: "lead",
   snack: "pair",
