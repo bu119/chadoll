@@ -42,3 +42,6 @@ next-env.d.ts
 
 # 사진 원본 (리사이즈한 파일만 public/images 에 올린다)
 /photos/
+
+# Claude Code 개인 설정
+.claude/settings.local.json
