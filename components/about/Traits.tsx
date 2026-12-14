@@ -24,11 +24,14 @@ const lead: Place = {
   sizes: "(min-width: 768px) 55vw, 100vw",
 };
 
-/** 2×2 의 한 칸. side 가 right 면 오른쪽 칸(8–12칸)에 두고 살짝 내린다. */
+/**
+ * 2×2 의 한 칸. side 가 right 면 오른쪽 칸(8–12칸)에 두고 살짝 내린다(mt-16).
+ * 바로가기로 올 때 오른쪽 칸은 내린 만큼 더 띄워, 같은 줄 왼쪽 사진이 헤더에 가리지 않게 한다.
+ */
 function cell(side: "left" | "right"): Place {
   return {
     wrap: `grid grid-cols-[2fr_3fr] items-center gap-5 md:col-span-5 md:block ${
-      side === "left" ? "md:col-start-1" : "md:col-start-8 md:mt-16"
+      side === "left" ? "md:col-start-1" : "md:col-start-8 md:mt-16 md:scroll-mt-[calc(var(--anchor-top)+1rem+4rem)]"
     }`,
     photo: "",
     text: "md:mt-5",
