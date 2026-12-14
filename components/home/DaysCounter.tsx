@@ -22,7 +22,7 @@ export function DaysCounter({ serverDays, serverAge }: { serverDays: number; ser
   const [line, setLine] = useState<"shown" | "hidden" | "draw">("shown");
 
   return (
-    <section id="days" aria-labelledby="days-title" className="scroll-mt-20 bg-honey px-5 py-section sm:px-8 md:py-section-lg">
+    <section id="days" aria-labelledby="days-title" className="scroll-mt-[var(--anchor-top)] bg-honey px-5 py-section sm:px-8 md:py-section-lg">
       <div className="mx-auto max-w-6xl">
         <Reveal>
           <SectionLabel no={3} className="mb-5">

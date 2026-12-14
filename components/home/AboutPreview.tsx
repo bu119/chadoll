@@ -35,7 +35,7 @@ export function AboutPreview() {
   ];
 
   return (
-    <section id="about" aria-labelledby="about-title" className="scroll-mt-20 px-5 py-section sm:px-8 md:py-section-lg">
+    <section id="about" aria-labelledby="about-title" className="scroll-mt-[var(--anchor-top)] px-5 py-section sm:px-8 md:py-section-lg">
       <div className="mx-auto max-w-6xl">
         <Reveal>
           <SectionLabel no={2} className="mb-5">
