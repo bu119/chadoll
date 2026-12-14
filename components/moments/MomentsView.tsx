@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CurrentScene } from "@/components/moments/CurrentScene";
 import { PhotoViewer } from "@/components/moments/PhotoViewer";
 import { SceneSpreads, type SpreadSection } from "@/components/moments/SceneSpreads";
 import { Chip } from "@/components/ui/Chip";
@@ -118,10 +119,13 @@ function ViewSwitch({ byAge, sub }: { byAge: boolean; sub: boolean }) {
  * 주제별은 장면, 나이별은 나이 묶음을 펼침면으로 놓는다. 제목 옆 찍은 해는 여기서 계산해 넘긴다.
  * 주제·나이 페이지 끝에는 다음 주제·나이로 가는 링크를 둔다(마지막 다음은 처음).
  * 칩 줄은 내려도 위에 붙어 있다(휴대폰은 화면 맨 위, 데스크톱은 헤더 아래). 바탕이 paper 라 뒤 사진이 비치지 않는다.
+ * 장면이 여럿인 주제별 보기는 칩 줄 아래에 지금 장면 줄(CurrentScene)을 붙인다.
  */
 export function MomentsView(props: MomentsViewProps) {
   const view = props.byAge ? ageView(props.ageGroup) : topicView(props.group);
   const sub = props.byAge ? Boolean(props.ageGroup) : Boolean(props.group);
+  // 장면이 여럿인 주제별 보기에만 "지금 장면" 줄을 둔다. 나이별은 칩이 곧 묶음 이름이라 두지 않는다.
+  const sceneBar = !props.byAge && view.sections.length > 1;
   const photos: MomentPhoto[] = view.sections.flatMap((section) =>
     section.photos.map((item) => ({ ...item, scene: section.title })),
   );
@@ -141,7 +145,7 @@ export function MomentsView(props: MomentsViewProps) {
 
       <nav
         aria-label={view.filterLabel}
-        className="sticky top-0 z-30 -mx-5 mt-3 border-b border-apricot bg-paper py-3 sm:-mx-8 md:mt-4 md:top-[var(--header-h)]"
+        className="sticky top-0 z-30 -mx-5 mt-3 border-b border-apricot bg-paper py-2 sm:-mx-8 md:py-3 md:mt-4 md:top-[var(--header-h)]"
       >
         <ChipRow current={view.currentHref} className="mx-auto max-w-6xl px-5 sm:px-8 md:box-content md:px-8">
           {view.filters.map((filter: Filter) => (
@@ -150,6 +154,11 @@ export function MomentsView(props: MomentsViewProps) {
             </li>
           ))}
         </ChipRow>
+        {sceneBar ? (
+          <CurrentScene
+            scenes={view.sections.map(({ id, title, years }) => ({ id, title, years }))}
+          />
+        ) : null}
       </nav>
 
       <div className="mx-auto max-w-6xl">
@@ -180,7 +189,7 @@ export function MomentsView(props: MomentsViewProps) {
 
         <div className="mt-6 sm:mt-16">
           <PhotoViewer photos={photos}>
-            <SceneSpreads scenes={view.sections} />
+            <SceneSpreads scenes={view.sections} sceneBar={sceneBar} />
           </PhotoViewer>
         </div>
 
