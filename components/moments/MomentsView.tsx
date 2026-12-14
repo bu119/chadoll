@@ -47,7 +47,7 @@ function topicView(group?: GroupId) {
     description: title
       ? `${title} 사진만 모아 봤어요. 사진을 누르면 크게 볼 수 있어요.`
       : "사진을 누르면 크게 볼 수 있어요. 주제를 고르면 그 사진만 모아 볼 수 있어요.",
-    shortDescription: title ? `${title} 사진만 모아 봤어요.` : "사진을 누르면 크게 볼 수 있어요.",
+    shortDescription: title ? `${title} 사진만 모아 봤어요.` : "누르면 크게 볼 수 있어요.",
     next: next ? { href: `/moments/${next.id}`, title: next.title } : null,
   };
 }
@@ -77,20 +77,23 @@ function ageView(ageGroup?: AgeGroup) {
     description: ageGroup
       ? `${ageGroup.title} 사진만 모아 봤어요. 사진을 누르면 크게 볼 수 있어요.`
       : "사진을 누르면 크게 볼 수 있어요. 나이를 고르면 그때 사진만 모아 볼 수 있어요.",
-    shortDescription: ageGroup ? `${ageGroup.title} 사진만 모아 봤어요.` : "사진을 누르면 크게 볼 수 있어요.",
+    shortDescription: ageGroup ? `${ageGroup.title} 사진만 모아 봤어요.` : "누르면 크게 볼 수 있어요.",
     next: next ? { href: ageHref(next), title: next.title } : null,
   };
 }
 
-/** "주제별 | 나이별" 보기 전환. 링크라서 JS 없이도 바뀐다. 보고 있는 쪽은 moss 밑줄. */
+/**
+ * "주제별 | 나이별" 보기 전환. 링크라서 JS 없이도 바뀐다. 보고 있는 쪽은 moss 밑줄.
+ * 휴대폰은 설명 줄 오른쪽 끝에 두고(안 들어가면 다음 줄 오른쪽), 데스크톱은 설명 아래 줄 왼쪽에 둔다.
+ */
 function ViewSwitch({ byAge, sub }: { byAge: boolean; sub: boolean }) {
   const items = [
     { href: "/moments", label: "주제별", current: !byAge },
     { href: "/moments/age", label: "나이별", current: byAge },
   ];
   return (
-    <nav aria-label="사진 보기 방식" className="mt-4 md:mt-5">
-      <ul className="-ml-3 flex items-center">
+    <nav aria-label="사진 보기 방식" className="-mr-3 ml-auto md:mr-0 md:mt-5">
+      <ul className="flex items-center md:-ml-3">
         {items.map((item, i) => (
           <li key={item.href} className="flex items-center">
             {i > 0 ? (
@@ -135,12 +138,15 @@ export function MomentsView(props: MomentsViewProps) {
       <div className="mx-auto max-w-6xl">
         <Kicker className="mb-4">MOMENTS</Kicker>
         <h1 className="text-4xl font-bold leading-tight tracking-[-0.02em] text-ink sm:text-5xl">차돌이의 하루하루</h1>
-        {/* 휴대폰은 사진이 빨리 보이게 설명을 한 줄로 줄인다. */}
-        <p className="mt-2 max-w-2xl break-keep text-shade md:mt-3">
-          <span className="md:hidden">{view.shortDescription}</span>
-          <span className="hidden md:inline">{view.description}</span>
-        </p>
-        <ViewSwitch byAge={Boolean(props.byAge)} sub={sub} />
+        {/* 휴대폰은 사진이 빨리 보이게 설명을 한 줄로 줄이고, 보기 전환을 같은 줄 오른쪽에 둔다.
+            한 줄에 안 들어가면 설명은 그대로 두고 보기 전환만 다음 줄로 내린다. 데스크톱은 설명 아래 줄. */}
+        <div className="flex flex-wrap items-center gap-x-4 md:mt-3 md:block">
+          <p className="max-w-2xl break-keep text-shade">
+            <span className="md:hidden">{view.shortDescription}</span>
+            <span className="hidden md:inline">{view.description}</span>
+          </p>
+          <ViewSwitch byAge={Boolean(props.byAge)} sub={sub} />
+        </div>
       </div>
 
       <nav
