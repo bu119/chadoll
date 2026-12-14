@@ -20,7 +20,7 @@ export type GrowthFrame = {
 
 /** 한 장 넘기는 시간. 사진은 0.25초 동안 겹쳐 바뀌어(한 장보다 짧게 해 매 장이 잠깐 또렷이 선다), 끝의 세 장은 천천히 넘겨 지금 사진에 내려앉는다. */
 const STEP_MS = 400;
-const LAST_STEPS_MS = [600, 800, 1000];
+const LAST_STEPS_MS = [600, 700, 800];
 
 const format = (value: number) => value.toLocaleString("ko-KR");
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
