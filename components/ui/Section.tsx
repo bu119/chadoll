@@ -19,17 +19,19 @@ type SectionProps = {
 
 const tones = {
   default: {
-    section: "py-16 sm:py-24",
+    section: "scroll-mt-[var(--anchor-top)] py-16 sm:py-24",
     title: "text-3xl sm:text-4xl",
     description: "mt-3 text-shade",
   },
   band: {
-    section: "bg-honey py-16 sm:py-24 [--photo-bg:var(--color-apricot)]",
+    section: "scroll-mt-[var(--anchor-top)] bg-honey py-16 sm:py-24 [--photo-bg:var(--color-apricot)]",
     title: "text-3xl sm:text-4xl",
     description: "mt-3 text-shade",
   },
   finale: {
-    section: "pt-24 pb-20 sm:pt-36 sm:pb-28",
+    // 바로가기로 올 때는 더 둔 위 여백만큼 건너뛰어, 제목이 다른 장과 같은 높이에서 보이게 한다.
+    section:
+      "scroll-mt-[calc(var(--anchor-top)-2rem)] pt-24 pb-20 sm:scroll-mt-[calc(var(--anchor-top)-3rem)] sm:pt-36 sm:pb-28",
     title: "text-4xl sm:text-5xl",
     description: "mt-5 text-xl leading-[1.75] text-ink",
   },
@@ -41,8 +43,8 @@ export function Section({ id, kicker, title, description, tone = "default", chil
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      // 주소 끝 #id 로 올 때 휴대폰 헤더(--header-h)에도 가리지 않게 띄운다.
-      className={`scroll-mt-[calc(var(--header-h)+1rem)] px-5 sm:px-8 ${style.section} ${className}`}
+      // 주소 끝 #id 로 올 때 장 맨 위가 위에 붙은 헤더(--anchor-top) 바로 아래에서 시작한다(scroll-mt 는 tones).
+      className={`px-5 sm:px-8 ${style.section} ${className}`}
     >
       <div className="mx-auto max-w-6xl">
         {kicker ? <Kicker className="mb-4">{kicker}</Kicker> : null}

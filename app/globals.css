@@ -80,11 +80,14 @@ html {
    휴대폰은 로고 줄 + 메뉴 줄, 데스크톱(md)은 한 줄(h-16). */
 :root {
   --header-h: 6.5625rem;
+  /* 바로가기(#id)로 왔을 때 위에 붙어 가리는 높이. 휴대폰 헤더는 같이 올라가서 0, 데스크톱은 헤더 높이. */
+  --anchor-top: 0px;
 }
 
 @media (min-width: 48rem) {
   :root {
     --header-h: 4rem;
+    --anchor-top: var(--header-h);
   }
 }
 

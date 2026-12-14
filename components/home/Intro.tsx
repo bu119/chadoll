@@ -18,7 +18,7 @@ export function Intro() {
     <section
       id="hello"
       aria-labelledby="hello-title"
-      className="scroll-mt-20 bg-honey px-5 py-section sm:px-8 md:py-section-lg [--photo-bg:var(--color-apricot)]"
+      className="scroll-mt-[var(--anchor-top)] bg-honey px-5 py-section sm:px-8 md:py-section-lg [--photo-bg:var(--color-apricot)]"
     >
       <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-12 md:gap-x-8 md:gap-y-8">
         <Reveal className="md:col-span-7 md:row-start-1">
