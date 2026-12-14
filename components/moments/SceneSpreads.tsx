@@ -133,7 +133,7 @@ export function SceneSpreads({ scenes }: { scenes: SpreadSection[] }) {
             aria-labelledby={`scene-${scene.id}`}
             className="grid scroll-mt-24 md:scroll-mt-40 grid-cols-2 gap-3 sm:gap-4 md:grid-cols-12 md:gap-6"
           >
-            <div className={`col-span-2 mb-2 md:mb-0 ${heading[spread]}`}>
+            <div className={`col-span-2 md:mb-0 ${heading[spread]}`}>
               <div className="flex flex-wrap items-baseline gap-x-3">
                 <h2 id={`scene-${scene.id}`} className="text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
                   {scene.title}
@@ -145,7 +145,7 @@ export function SceneSpreads({ scenes }: { scenes: SpreadSection[] }) {
                   </p>
                 ) : null}
               </div>
-              {scene.note ? <p className="mt-2 max-w-sm break-keep text-shade">{scene.note}</p> : null}
+              {scene.note ? <p className="mt-1 max-w-sm break-keep text-shade md:mt-2">{scene.note}</p> : null}
             </div>
 
             {scene.photos.map((item, i) => {
