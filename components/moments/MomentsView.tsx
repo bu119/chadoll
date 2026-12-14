@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CurrentScene } from "@/components/moments/CurrentScene";
 import { PhotoViewer } from "@/components/moments/PhotoViewer";
 import { SceneSpreads, type SpreadSection } from "@/components/moments/SceneSpreads";
 import { Chip } from "@/components/ui/Chip";
@@ -46,6 +47,7 @@ function topicView(group?: GroupId) {
     description: title
       ? `${title} 사진만 모아 봤어요. 사진을 누르면 크게 볼 수 있어요.`
       : "사진을 누르면 크게 볼 수 있어요. 주제를 고르면 그 사진만 모아 볼 수 있어요.",
+    shortDescription: title ? `${title} 사진만 모아 봤어요.` : "사진을 누르면 크게 볼 수 있어요.",
     next: next ? { href: `/moments/${next.id}`, title: next.title } : null,
   };
 }
@@ -75,6 +77,7 @@ function ageView(ageGroup?: AgeGroup) {
     description: ageGroup
       ? `${ageGroup.title} 사진만 모아 봤어요. 사진을 누르면 크게 볼 수 있어요.`
       : "사진을 누르면 크게 볼 수 있어요. 나이를 고르면 그때 사진만 모아 볼 수 있어요.",
+    shortDescription: ageGroup ? `${ageGroup.title} 사진만 모아 봤어요.` : "사진을 누르면 크게 볼 수 있어요.",
     next: next ? { href: ageHref(next), title: next.title } : null,
   };
 }
@@ -86,7 +89,7 @@ function ViewSwitch({ byAge, sub }: { byAge: boolean; sub: boolean }) {
     { href: "/moments/age", label: "나이별", current: byAge },
   ];
   return (
-    <nav aria-label="사진 보기 방식" className="mt-5">
+    <nav aria-label="사진 보기 방식" className="mt-4 md:mt-5">
       <ul className="-ml-3 flex items-center">
         {items.map((item, i) => (
           <li key={item.href} className="flex items-center">
@@ -116,26 +119,33 @@ function ViewSwitch({ byAge, sub }: { byAge: boolean; sub: boolean }) {
  * 주제별은 장면, 나이별은 나이 묶음을 펼침면으로 놓는다. 제목 옆 찍은 해는 여기서 계산해 넘긴다.
  * 주제·나이 페이지 끝에는 다음 주제·나이로 가는 링크를 둔다(마지막 다음은 처음).
  * 칩 줄은 내려도 위에 붙어 있다(휴대폰은 화면 맨 위, 데스크톱은 헤더 아래). 바탕이 paper 라 뒤 사진이 비치지 않는다.
+ * 장면이 여럿인 주제별 보기는 칩 줄 아래에 지금 장면 줄(CurrentScene)을 붙인다.
  */
 export function MomentsView(props: MomentsViewProps) {
   const view = props.byAge ? ageView(props.ageGroup) : topicView(props.group);
   const sub = props.byAge ? Boolean(props.ageGroup) : Boolean(props.group);
+  // 장면이 여럿인 주제별 보기에만 "지금 장면" 줄을 둔다. 나이별은 칩이 곧 묶음 이름이라 두지 않는다.
+  const sceneBar = !props.byAge && view.sections.length > 1;
   const photos: MomentPhoto[] = view.sections.flatMap((section) =>
     section.photos.map((item) => ({ ...item, scene: section.title })),
   );
 
   return (
-    <div className="px-5 pb-20 pt-12 sm:px-8 sm:pb-28 sm:pt-16">
+    <div className="px-5 pb-20 pt-10 sm:px-8 sm:pb-28 sm:pt-16">
       <div className="mx-auto max-w-6xl">
         <Kicker className="mb-4">MOMENTS</Kicker>
         <h1 className="text-4xl font-bold leading-tight tracking-[-0.02em] text-ink sm:text-5xl">차돌이의 하루하루</h1>
-        <p className="mt-3 max-w-2xl break-keep text-shade">{view.description}</p>
+        {/* 휴대폰은 사진이 빨리 보이게 설명을 한 줄로 줄인다. */}
+        <p className="mt-2 max-w-2xl break-keep text-shade md:mt-3">
+          <span className="md:hidden">{view.shortDescription}</span>
+          <span className="hidden md:inline">{view.description}</span>
+        </p>
         <ViewSwitch byAge={Boolean(props.byAge)} sub={sub} />
       </div>
 
       <nav
         aria-label={view.filterLabel}
-        className="sticky top-0 z-30 -mx-5 mt-4 border-b border-apricot bg-paper py-3 sm:-mx-8 md:top-[var(--header-h)]"
+        className="sticky top-0 z-30 -mx-5 mt-3 border-b border-apricot bg-paper py-2 sm:-mx-8 md:py-3 md:mt-4 md:top-[var(--header-h)]"
       >
         <ChipRow current={view.currentHref} className="mx-auto max-w-6xl px-5 sm:px-8 md:box-content md:px-8">
           {view.filters.map((filter: Filter) => (
@@ -144,6 +154,11 @@ export function MomentsView(props: MomentsViewProps) {
             </li>
           ))}
         </ChipRow>
+        {sceneBar ? (
+          <CurrentScene
+            scenes={view.sections.map(({ id, title, years }) => ({ id, title, years }))}
+          />
+        ) : null}
       </nav>
 
       <div className="mx-auto max-w-6xl">
@@ -154,10 +169,10 @@ export function MomentsView(props: MomentsViewProps) {
 
         {/* 보이는 장면으로 바로 가기. 장면이 하나뿐이면 두지 않는다.
             나이별은 묶음 이름이 칩과 같아 겹쳐 보이므로 두지 않는다.
-            휴대폰은 칩 줄처럼 한 줄로 두고 옆으로 넘긴다(화면 끝까지 이어져 끝 이름이 잘려 보인다). 데스크톱은 여러 줄. */}
+            휴대폰은 옆으로 넘기는 줄이 칩 줄 하나만 되게 두지 않는다(지금 장면 줄이 대신한다). 데스크톱은 여러 줄. */}
         {!props.byAge && view.sections.length > 1 ? (
-          <nav aria-label="장면 바로가기" className="mt-4">
-            <ul className="-mx-5 -my-1 flex overflow-x-auto px-2 py-1 [scrollbar-width:none] sm:-mx-8 sm:px-5 [&::-webkit-scrollbar]:hidden md:mx-0 md:-ml-3 md:my-0 md:flex-wrap md:overflow-visible md:p-0">
+          <nav aria-label="장면 바로가기" className="mt-4 hidden md:block">
+            <ul className="-ml-3 flex flex-wrap">
               {view.sections.map((section) => (
                 <li key={section.id} className="shrink-0">
                   <a
@@ -172,9 +187,9 @@ export function MomentsView(props: MomentsViewProps) {
           </nav>
         ) : null}
 
-        <div className="mt-12 sm:mt-16">
+        <div className="mt-6 sm:mt-16">
           <PhotoViewer photos={photos}>
-            <SceneSpreads scenes={view.sections} />
+            <SceneSpreads scenes={view.sections} sceneBar={sceneBar} />
           </PhotoViewer>
         </div>
 
