@@ -69,7 +69,7 @@ public/images/        home/ diary/ friends/
 
 ### 메뉴
 - 영문 메뉴 + 한글 보조(휴대폰에서만 보인다): HOME 홈 · ABOUT 소개 · MOMENTS 사진 · STORIES 이야기 (`lib/site.ts`의 navItems)
-- 준비된 페이지만 메뉴에 연다(`enabled`). STORIES는 일기 기록이 생기면 연다.
+- 준비된 페이지만 메뉴에 연다(`enabled`). STORIES는 일기 기록이 생기면 연다. 휴대폰은 메뉴가 화면 폭을 똑같이 나누고, 칸 전체가 누르는 곳이다.
 
 ### 사진첩 (`/moments`)
 - 보기는 두 가지다: 주제별(기본, `/moments`)과 나이별(`/moments/age`). 제목 설명 아래 "주제별 | 나이별" 글자 링크로 바꾸고, 보고 있는 쪽은 굵게 + moss 밑줄이다. 화면은 `components/moments/MomentsView.tsx` 하나가 두 보기를 모두 그린다.
