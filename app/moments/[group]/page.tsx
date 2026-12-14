@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MomentsView } from "@/components/moments/MomentsView";
-import { getSceneGroups, isGroupId } from "@/lib/gallery";
+import { getGroupShareImage, getSceneGroups, isGroupId } from "@/lib/gallery";
 import { pageMetadata } from "@/lib/metadata";
 
 // 주제마다 페이지를 미리 만들어 둔다.
@@ -17,6 +17,7 @@ export async function generateMetadata({ params }: PageProps<"/moments/[group]">
     title: `${info.title} 사진`,
     description: `차돌이의 하루하루 중 '${info.title}' 사진만 모아 봤어요.`,
     path: `/moments/${info.id}`,
+    image: getGroupShareImage(info.id),
   });
 }
 

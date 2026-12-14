@@ -1,3 +1,4 @@
+import ogImages from "@/content/og-images.json";
 import photoDates from "@/content/photo-dates.json";
 import { getTakenDate } from "@/lib/date";
 import type { TraitId } from "@/lib/site";
@@ -624,6 +625,33 @@ export function getNextAgeGroup(id: string): AgeGroup {
   const groups = getAgeGroups();
   const index = groups.findIndex((group) => group.id === id);
   return groups[(index + 1) % groups.length];
+}
+
+/**
+ * 주제·나이 묶음마다 카카오톡 등에 보이는 공유 미리보기 사진. content/og-images.json 에서 사진과 원본에서 자를 자리를 정하고,
+ * node scripts/og-images.mjs 가 photos/ 원본에서 잘라 public/images/og/<id>.jpg(1200×630)로 만든다.
+ * 묶음이 새로 생기거나 이름이 바뀌면(사진이 늘어 나이 묶음이 다시 나뉠 때 등) json 에 항목을 더하고 스크립트를 다시 돌린다.
+ */
+const ogFiles: Record<string, { file: string }> = ogImages;
+
+export type ShareImage = { src: string; alt: string };
+
+function shareImage(id: string): ShareImage {
+  const entry = ogFiles[id];
+  if (!entry) throw new Error(`공유 사진이 없는 묶음: ${id} (content/og-images.json 에 더하고 node scripts/og-images.mjs)`);
+  const found = scenes.flatMap((scene) => scene.photos).find((item) => item.id === entry.file);
+  if (!found) throw new Error(`사진첩에 없는 공유 사진: ${entry.file}`);
+  return { src: `/images/og/${id}.jpg`, alt: found.alt };
+}
+
+/** 주제 페이지(/moments/[group])의 공유 사진 */
+export function getGroupShareImage(group: GroupId): ShareImage {
+  return shareImage(group);
+}
+
+/** 나이 묶음 페이지(/moments/age/[age])의 공유 사진 */
+export function getAgeShareImage(group: AgeGroup): ShareImage {
+  return shareImage(group.id);
 }
 
 export function getFeaturedPhotos(): MomentPhoto[] {

@@ -1,0 +1,21 @@
+{
+  "baby": { "file": "gallery-82", "left": 0, "top": 0.04, "width": 1 },
+  "seasons": { "file": "gallery-62", "left": 0.02, "top": 0.43, "width": 0.91 },
+  "walks": { "file": "gallery-13", "left": 0.13, "top": 0.4, "width": 0.8 },
+  "picnic": { "file": "gallery-77", "left": 0.1, "top": 0.19, "width": 0.8 },
+  "cafe": { "file": "gallery-09", "left": 0, "top": 0.16, "width": 1 },
+  "snack": { "file": "gallery-90", "left": 0, "top": 0.3, "width": 1 },
+  "friends": { "file": "gallery-34", "left": 0, "top": 0.15, "width": 1 },
+  "closeup": { "file": "gallery-69", "left": 0, "top": 0.25, "width": 1 },
+  "age-0": { "file": "gallery-82", "left": 0, "top": 0.04, "width": 1 },
+  "age-1": { "file": "gallery-125", "left": 0.225, "top": 0.33, "width": 0.65 },
+  "age-2": { "file": "gallery-94", "left": 0, "top": 0.15, "width": 1 },
+  "age-3-5": { "file": "gallery-144", "left": 0, "top": 0.18, "width": 1 },
+  "age-6": { "file": "gallery-151", "left": 0.02, "top": 0.26, "width": 0.96 },
+  "age-7": { "file": "gallery-44", "left": 0, "top": 0.1, "width": 1 },
+  "age-8": { "file": "gallery-120", "left": 0, "top": 0.25, "width": 1 },
+  "age-9": { "file": "gallery-95", "left": 0, "top": 0.25, "width": 1 },
+  "age-10": { "file": "gallery-33", "left": 0, "top": 0.22, "width": 1 },
+  "age-11": { "file": "gallery-74", "left": 0, "top": 0.32, "width": 1 },
+  "age-12": { "file": "gallery-09", "left": 0, "top": 0.16, "width": 1 }
+}

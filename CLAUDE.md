@@ -56,7 +56,8 @@ content/
 lib/
   site.ts             브랜드, 차돌이 정보, 메뉴, SNS 링크
   gallery.ts          사진 데이터, 장면, 주제(sceneGroups), getMoments(group), getSceneGroups(), getFeaturedPhotos(),
-                      나이별 묶음 getAgeGroups(), getMomentsByAge(age), ageCoverFiles
+                      나이별 묶음 getAgeGroups(), getMomentsByAge(age), ageCoverFiles,
+                      공유 사진 getGroupShareImage(group), getAgeShareImage(group)
   metadata.ts         페이지 메타데이터(pageMetadata)
   date.ts             나이 · 함께한 일수 계산
   diary.ts            getDiaries(), getDiary(slug)  (DB에서 읽기)
@@ -202,6 +203,7 @@ public/images/        home/ diary/ friends/
 - 화면 문구는 한글, 귀엽고 다정한 말투. 영문은 브랜드·메뉴·라벨에만.
 - 이모지는 꼭 필요한 곳에만 쓴다. 제목·라벨·사진 메모에는 쓰지 않고, 메인 페이지는 이모지 없이 만든다.
 - 사진은 `photos/`(커밋하지 않음)에 원본을 두고 `node scripts/resize-photos.mjs`로 1200×1600으로 줄여 `public/images/home/`에 넣는다.
+- 사진첩 주제·나이 페이지(`/moments/[group]`, `/moments/age/[age]`)는 공유 미리보기 사진(1200×630, 200KB 이하)을 따로 둔다. 사진과 원본에서 자를 자리(left·top·width 비율)는 `content/og-images.json`에서 정하고, `node scripts/og-images.mjs`가 원본에서 잘라 `public/images/og/<id>.jpg`로 만든다. 카카오가 가운데 2:1(800×400)로 한 번 더 자르므로 얼굴이 가운데 오게 정한다. 나이 묶음이 다시 나뉘어 id가 바뀌면 항목을 더한다(빠지면 빌드 에러). `/moments`, `/moments/age`와 다른 페이지는 기본 사진(`og.jpg`)이다. 사진을 바꾼 뒤에는 카카오 공유 디버거에서 캐시를 비운다.
 - 새 사진은 `scripts/photo-sources.mjs`의 `PHOTOS`에 이어 붙이고, `node scripts/photo-dates.mjs`로 촬영일을 `content/photo-dates.json`에 기록한다. 원본에 날짜가 없으면 null로 남으니 "YYYY-MM"으로 손으로 채운다(다시 실행해도 채운 값은 지켜진다).
 - 이미지 파일명은 소문자와 하이픈, `alt`는 한글로 의미 있게 쓴다. 2MB가 넘으면 리사이즈한다.
 
