@@ -131,7 +131,7 @@ export const PHOTOS = {
   "gallery-92": { n: 147, crop: { left: 0.2, top: 0.28, size: 0.7 } },
   "gallery-93": { n: 148, crop: { left: 0.12, top: 0.2, size: 0.65 } },
   // 산책길
-  "gallery-94": { n: 149, crop: { left: 0.065, top: 0.15, size: 0.85 } }, // 흙길 배경을 조금 줄인다
+  "gallery-94": { n: 149, crop: { left: 0.132, top: 0.214, size: 0.7225 } }, // 흙길·나무 둥치를 줄이고 차돌이 위주로. 귀 끝·앞발은 남긴다
   // 겨울
   "gallery-95": 153,
   "gallery-96": 154,
