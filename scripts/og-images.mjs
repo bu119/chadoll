@@ -2,7 +2,7 @@
 // photos/ 원본에서 잘라 public/images/og/<id>.jpg 로 저장한다. 원본이 있어야 돌아간다(원본은 커밋하지 않고 결과만 커밋).
 // 어떤 사진을 어디서 자를지는 content/og-images.json 에서 정한다.
 // left·top·width: 바로 세운 원본 대비 비율. 높이는 1200:630 비율에 맞춰 계산하고, 원본 밖으로 나가면 안쪽으로 당긴다.
-// 카카오는 이 사진을 가운데 기준 2:1(800×400)로 한 번 더 자르므로, 얼굴이 가운데 오게 정한다.
+// 카카오는 이 사진을 2:1로 잘라(위아래 15px쯤) 800×400으로 줄이므로, 귀 끝~턱이 위아래 끝에 붙지 않게 정한다.
 // 실행: node scripts/og-images.mjs
 import { access, mkdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
