@@ -82,14 +82,17 @@ function ageView(ageGroup?: AgeGroup) {
   };
 }
 
-/** "주제별 | 나이별" 보기 전환. 링크라서 JS 없이도 바뀐다. 보고 있는 쪽은 moss 밑줄. */
+/**
+ * "주제별 | 나이별" 보기 전환. 링크라서 JS 없이도 바뀐다. 보고 있는 쪽은 moss 밑줄.
+ * 설명 아래 줄 왼쪽에 둔다. 휴대폰은 설명과 사이 여백 없이 붙인다(링크 높이 48px 안의 여백이 사이를 띄운다).
+ */
 function ViewSwitch({ byAge, sub }: { byAge: boolean; sub: boolean }) {
   const items = [
     { href: "/moments", label: "주제별", current: !byAge },
     { href: "/moments/age", label: "나이별", current: byAge },
   ];
   return (
-    <nav aria-label="사진 보기 방식" className="mt-4 md:mt-5">
+    <nav aria-label="사진 보기 방식" className="md:mt-5">
       <ul className="-ml-3 flex items-center">
         {items.map((item, i) => (
           <li key={item.href} className="flex items-center">
@@ -135,12 +138,14 @@ export function MomentsView(props: MomentsViewProps) {
       <div className="mx-auto max-w-6xl">
         <Kicker className="mb-4">MOMENTS</Kicker>
         <h1 className="text-4xl font-bold leading-tight tracking-[-0.02em] text-ink sm:text-5xl">차돌이의 하루하루</h1>
-        {/* 휴대폰은 사진이 빨리 보이게 설명을 한 줄로 줄인다. */}
-        <p className="mt-2 max-w-2xl break-keep text-shade md:mt-3">
-          <span className="md:hidden">{view.shortDescription}</span>
-          <span className="hidden md:inline">{view.description}</span>
-        </p>
-        <ViewSwitch byAge={Boolean(props.byAge)} sub={sub} />
+        {/* 휴대폰은 사진이 빨리 보이게 설명을 한 줄로 줄이고, 보기 전환을 설명 바로 아래에 붙인다. */}
+        <div className="md:mt-3">
+          <p className="max-w-2xl break-keep text-shade">
+            <span className="md:hidden">{view.shortDescription}</span>
+            <span className="hidden md:inline">{view.description}</span>
+          </p>
+          <ViewSwitch byAge={Boolean(props.byAge)} sub={sub} />
+        </div>
       </div>
 
       <nav
