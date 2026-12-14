@@ -57,7 +57,7 @@ export function DaysCounter({ serverDays, serverAge }: { serverDays: number; ser
             </p>
             {/* 그동안 자라 온 모습은 /about 의 마지막 장에 있다. */}
             <MoreLink href="/about#timeline" className="mt-6">
-              솜뭉치에서 신사로 보러 가기
+              한 살 한 살 자라 온 모습 보러 가기
             </MoreLink>
           </Reveal>
         </div>
