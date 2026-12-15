@@ -150,7 +150,7 @@ export function MomentsView(props: MomentsViewProps) {
 
       <nav
         aria-label={view.filterLabel}
-        className="sticky top-0 z-30 -mx-5 mt-0 border-b border-apricot bg-paper py-2 sm:-mx-8 md:py-3 md:mt-4 md:top-[var(--header-h)]"
+        className="sticky top-0 z-30 -mx-5 border-b border-apricot bg-paper py-2 sm:-mx-8 md:py-3 md:top-[var(--header-h)]"
       >
         <ChipRow current={view.currentHref} className="mx-auto max-w-6xl px-5 sm:px-8 md:box-content md:px-8">
           {view.filters.map((filter: Filter) => (
