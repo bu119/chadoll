@@ -47,7 +47,7 @@ function topicView(group?: GroupId) {
     description: title
       ? `${title} 사진만 모아 봤어요. 사진을 누르면 크게 볼 수 있어요.`
       : "사진을 누르면 크게 볼 수 있어요. 주제를 고르면 그 사진만 모아 볼 수 있어요.",
-    shortDescription: title ? `${title} 사진만 모아 봤어요.` : "사진을 누르면 크게 볼 수 있어요.",
+    shortDescription: title ? null : "사진을 누르면 크게 볼 수 있어요.",
     next: next ? { href: `/moments/${next.id}`, title: next.title } : null,
   };
 }
@@ -77,14 +77,14 @@ function ageView(ageGroup?: AgeGroup) {
     description: ageGroup
       ? `${ageGroup.title} 사진만 모아 봤어요. 사진을 누르면 크게 볼 수 있어요.`
       : "사진을 누르면 크게 볼 수 있어요. 나이를 고르면 그때 사진만 모아 볼 수 있어요.",
-    shortDescription: ageGroup ? `${ageGroup.title} 사진만 모아 봤어요.` : "사진을 누르면 크게 볼 수 있어요.",
+    shortDescription: ageGroup ? null : "사진을 누르면 크게 볼 수 있어요.",
     next: next ? { href: ageHref(next), title: next.title } : null,
   };
 }
 
 /**
  * "주제별 | 나이별" 보기 전환. 링크라서 JS 없이도 바뀐다. 보고 있는 쪽은 moss 밑줄.
- * 설명 아래 줄 왼쪽에 둔다. 휴대폰은 설명과 사이 여백 없이 붙인다(링크 높이 48px 안의 여백이 사이를 띄운다).
+ * 설명 아래 줄 왼쪽에 둔다. 휴대폰은 설명(없으면 제목) 바로 아래 붙인다(링크 높이 48px 안의 여백이 사이를 띄운다).
  */
 function ViewSwitch({ byAge, sub }: { byAge: boolean; sub: boolean }) {
   const items = [
@@ -138,19 +138,24 @@ export function MomentsView(props: MomentsViewProps) {
       <div className="mx-auto max-w-6xl">
         <Kicker className="mb-4">MOMENTS</Kicker>
         <h1 className="text-4xl font-bold leading-tight tracking-[-0.02em] text-ink sm:text-5xl">차돌이의 하루하루</h1>
-        {/* 휴대폰은 사진이 빨리 보이게 설명을 한 줄로 줄이고, 보기 전환을 설명 바로 아래에 붙인다. */}
-        <div className="md:mt-3">
-          <p className="max-w-2xl break-keep text-shade">
-            <span className="md:hidden">{view.shortDescription}</span>
-            <span className="hidden md:inline">{view.description}</span>
-          </p>
+        {/* 휴대폰은 사진이 빨리 보이게 주제·나이 페이지에는 설명을 두지 않고(고른 칩이 같은 말이다),
+            전체 보기에만 누르면 크게 볼 수 있다는 한 줄을 남긴다. 보기 전환은 그 바로 아래(없으면 제목 아래)에 붙인다. */}
+        <div className={`${view.shortDescription ? "" : "mt-1 "}md:mt-3`}>
+          {view.shortDescription ? (
+            <p className="max-w-2xl break-keep text-shade">
+              <span className="md:hidden">{view.shortDescription}</span>
+              <span className="hidden md:inline">{view.description}</span>
+            </p>
+          ) : (
+            <p className="hidden max-w-2xl break-keep text-shade md:block">{view.description}</p>
+          )}
           <ViewSwitch byAge={Boolean(props.byAge)} sub={sub} />
         </div>
       </div>
 
       <nav
         aria-label={view.filterLabel}
-        className="sticky top-0 z-30 -mx-5 mt-3 border-b border-apricot bg-paper py-2 sm:-mx-8 md:py-3 md:mt-4 md:top-[var(--header-h)]"
+        className="sticky top-0 z-30 -mx-5 mt-0 border-b border-apricot bg-paper py-2 sm:-mx-8 md:py-3 md:mt-4 md:top-[var(--header-h)]"
       >
         <ChipRow current={view.currentHref} className="mx-auto max-w-6xl px-5 sm:px-8 md:box-content md:px-8">
           {view.filters.map((filter: Filter) => (
