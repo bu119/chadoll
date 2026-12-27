@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PhotoButton, PhotoViewer } from "@/components/moments/PhotoViewer";
 import { ShareButton } from "@/components/stories/ShareButton";
-import { MoreLink } from "@/components/ui/MoreLink";
+import { BackLink } from "@/components/ui/BackLink";
 import { photoShape } from "@/components/ui/Photo";
 import { getAgeLabel, getMonthLabel } from "@/lib/date";
 import { getDiaries, getDiary, getNeighborDiaries, type Diary } from "@/lib/diary";
@@ -61,13 +61,13 @@ export default async function StoryPage({ params }: PageProps<"/stories/[slug]">
 
   return (
     <PhotoViewer photos={diary.photos.map((photo) => ({ ...photo, set: diary.title }))}>
+      <div className="wrap pt-2 md:pt-6">
+        <BackLink href="/stories">일기 목록</BackLink>
+      </div>
       {/* 휴대폰: 제목, 첫 사진, 글, 나머지 사진, 버튼. 사진이 많아도 글을 먼저 읽게 한다. 데스크톱: 왼쪽에 제목과 글이 따라 내려오고 오른쪽에 사진. */}
-      <article className="wrap grid gap-6 pt-6 md:grid-cols-[5fr_7fr] md:gap-[72px] md:pt-11">
+      <article className="wrap grid gap-6 pt-2 md:grid-cols-[5fr_7fr] md:gap-[72px] md:pt-5">
         <div className="max-md:contents md:sticky md:top-12 md:self-start">
           <div className="max-md:order-1 md:mb-7">
-            <MoreLink href="/stories" className="mb-2 md:mb-5">
-              일기 목록
-            </MoreLink>
             <p className="text-[17px] text-shade">
               {getMonthLabel(diary.date)} · {diary.category} · {getAgeLabel(diary.date)}
             </p>
@@ -81,7 +81,7 @@ export default async function StoryPage({ params }: PageProps<"/stories/[slug]">
             ))}
           </div>
           <div className="max-md:order-5">
-            <div className="flex md:mt-7 flex-wrap gap-2.5">
+            <div className="flex flex-wrap gap-2.5 md:mt-7">
               <ShareButton title={diary.title} />
               {instagram ? (
                 <a
