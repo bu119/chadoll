@@ -3,6 +3,7 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { chipClass } from "@/components/ui/Chip";
 import { YearNav, yearId } from "@/components/stories/YearNav";
+import { ToTop } from "@/components/ui/ToTop";
 import { diaryCategories, type DiaryCategory } from "@/content/diary";
 
 /** 일기 한 편. 맨 위에 크게 놓을 모습(lead)과 한 줄 모습(row)을 서버에서 그려 넘긴다. */
@@ -79,6 +80,7 @@ export function DiaryList({ items }: { items: DiaryListItem[] }) {
           </ul>
         </section>
       ))}
+      <ToTop />
     </>
   );
 }

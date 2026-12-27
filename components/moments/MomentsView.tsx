@@ -6,6 +6,7 @@ import { TopicPreview } from "@/components/moments/TopicPreview";
 import { Chip } from "@/components/ui/Chip";
 import { ChipRow } from "@/components/ui/ChipRow";
 import { PageTitle } from "@/components/ui/PageTitle";
+import { ToTop } from "@/components/ui/ToTop";
 import { getDiaryOfPhoto } from "@/lib/diary";
 import {
   ageHref,
@@ -130,6 +131,7 @@ export function MomentsView(props: MomentsViewProps) {
           다음은 {next.title} 사진
         </Link>
       ) : null}
+      <ToTop />
     </div>
   );
 }

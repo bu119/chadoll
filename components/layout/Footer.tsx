@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SocialLinks } from "@/components/layout/SocialLinks";
+import { ArrowUp } from "@/components/ui/ArrowUp";
 import { getNavItems, site } from "@/lib/site";
 import { getTodaySnapshot } from "@/lib/today";
 
@@ -42,18 +43,7 @@ export async function Footer() {
         </p>
         {/* 주소 끝이 #top 이면 브라우저가 화면 맨 위로 올린다. */}
         <a href="#top" className="inline-flex min-h-12 shrink-0 items-center gap-1.5 font-semibold text-ink hover:text-moss">
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            className="size-[18px]"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M12 19V5M6 11l6-6 6 6" />
-          </svg>
+          <ArrowUp className="size-[18px]" />
           맨 위로
         </a>
       </div>
