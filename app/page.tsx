@@ -17,7 +17,7 @@ export default function HomePage() {
       <Hero />
       <RecentDiaries />
       <SameMonth />
-      <section className="wrap mt-[104px] md:mt-44">
+      <section className="wrap mt-24 md:mt-44">
         <SectionHead title="사진첩">
           <MoreLink href="/moments">{`사진 ${getPhotoCount()}장 모두 보기`}</MoreLink>
         </SectionHead>
