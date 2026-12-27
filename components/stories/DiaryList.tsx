@@ -1,20 +1,27 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { chipClass } from "@/components/ui/Chip";
+import { YearNav, yearId } from "@/components/stories/YearNav";
 import { diaryCategories, type DiaryCategory } from "@/content/diary";
 
 /** 일기 한 편. 맨 위에 크게 놓을 모습(lead)과 한 줄 모습(row)을 서버에서 그려 넘긴다. */
 export type DiaryListItem = { slug: string; year: string; category: DiaryCategory; lead: ReactNode; row: ReactNode };
+
+/** 해가 이보다 적으면 금방 다 보이므로 연도 바로 가기를 두지 않는다. */
+const MIN_YEARS_FOR_NAV = 4;
 
 const filters = ["전체", ...diaryCategories] as const;
 
 /** 일기 목록. 가장 새 일기를 크게 펼치고, 나머지는 해마다 묶어 한 줄씩 놓는다. 분류를 고르면 그 일기만 같은 방식으로 놓는다. */
 export function DiaryList({ items }: { items: DiaryListItem[] }) {
   const [filter, setFilter] = useState<(typeof filters)[number]>("전체");
-  const shown = items.filter((item) => filter === "전체" || item.category === filter);
+  const shown = useMemo(
+    () => items.filter((item) => filter === "전체" || item.category === filter),
+    [items, filter],
+  );
   const [lead, ...others] = shown;
-  const years = [...new Set(others.map((item) => item.year))];
+  const years = useMemo(() => [...new Set(shown.slice(1).map((item) => item.year))], [shown]);
 
   return (
     <>
@@ -46,9 +53,18 @@ export function DiaryList({ items }: { items: DiaryListItem[] }) {
         </div>
       ) : null}
 
+      {years.length >= MIN_YEARS_FOR_NAV ? <YearNav years={years} /> : null}
+
       {years.map((year) => (
-        <section key={year} className="mt-14 md:mt-24 md:grid md:grid-cols-[3fr_9fr] md:gap-6">
-          <h2 className="mb-4 self-start font-serif text-[44px] font-light leading-none tracking-[-0.02em] lining-nums md:sticky md:top-8 md:text-[min(6vw,84px)]">
+        <section
+          key={year}
+          id={yearId(year)}
+          className="mt-10 scroll-mt-20 md:mt-20 md:scroll-mt-24 md:grid md:grid-cols-[3fr_9fr] md:gap-6"
+        >
+          <h2
+            tabIndex={-1}
+            className="mb-4 outline-none self-start font-serif text-[44px] font-light leading-none tracking-[-0.02em] lining-nums md:sticky md:top-24 md:text-[min(6vw,84px)]"
+          >
             {year}
           </h2>
           <ul className="border-b border-apricot">
