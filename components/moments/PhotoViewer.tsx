@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import {
   createContext,
   use,
@@ -12,8 +13,11 @@ import {
 } from "react";
 import { usePinchZoom } from "@/components/moments/usePinchZoom";
 import { photoShape } from "@/components/ui/Photo";
-import { getTakenDate } from "@/lib/date";
-import type { MomentPhoto } from "@/lib/gallery";
+import { getAgeLabel, getMonthLabel } from "@/lib/date";
+import type { Photo } from "@/lib/gallery";
+
+/** 크게 보는 사진. set 은 넘겨 보는 묶음 이름(주제·나이·일기)이고, diary 는 그 사진이 나온 일기다. */
+export type ViewerPhoto = Photo & { set: string; diary?: { slug: string; title: string } };
 
 type OpenPhoto = (id: string, button: HTMLElement) => void;
 const ViewerContext = createContext<OpenPhoto | null>(null);
@@ -24,8 +28,25 @@ const SWIPE_DISTANCE = 50;
 /** 주소에 붙는 이름: /moments?photo=gallery-44 */
 const PARAM = "photo";
 
-const barButton =
-  "flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-3xl leading-none text-paper transition-colors hover:bg-paper hover:text-ink";
+const roundButton =
+  "press flex size-[52px] shrink-0 items-center justify-center rounded-full border-[1.5px] border-apricot text-paper hover:bg-shade";
+
+function Icon({ d }: { d: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      className="size-6"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d={d} />
+    </svg>
+  );
+}
 
 /** 지금 주소의 ?photo= 값 */
 function photoInUrl(): string | null {
@@ -42,19 +63,21 @@ function urlWithPhoto(id: string | null): string {
 
 /**
  * 사진을 크게 보는 창. 안쪽의 PhotoButton 을 누르면 열린다.
- * 넘기기는 photos 순서를 따른다. (주제를 고르면 고른 사진 안에서만 넘어간다.)
+ * 넘기기는 photos 순서를 따르되 같은 묶음(set) 안에서만 돈다. 전체 보기에서 카페 사진을 열면 카페 사진만 넘어간다.
  *
  * 휴대폰에서는 두 손가락으로 사진만 확대하고, 두 번 톡톡 누르면 2.5배로 본다. (usePinchZoom)
  *
  * 열 때 방문 기록을 한 칸 남겨서 휴대폰 뒤로가기가 창만 닫게 한다.
  * 어떻게 닫히든(×, Esc, 뒤로가기) 닫힌 뒤 그 한 칸을 정리하므로 기록이 쌓이지 않는다.
  */
-export function PhotoViewer({ photos, children }: { photos: MomentPhoto[]; children: ReactNode }) {
+export function PhotoViewer({ photos, children }: { photos: ViewerPhoto[]; children: ReactNode }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState<number | null>(null);
   const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
   /** 닫은 뒤 포커스를 돌려줄 사진 버튼 */
   const opener = useRef<HTMLElement | null>(null);
+  /** 일기로 옮겨 가려고 닫는 중인지. 이때는 방문 기록을 되돌리지 않는다. */
+  const leaving = useRef(false);
   // 아래 effect 들은 처음 한 번만 걸어 두므로 photos 는 ref 로 본다.
   const photosRef = useRef(photos);
   useEffect(() => {
@@ -63,11 +86,15 @@ export function PhotoViewer({ photos, children }: { photos: MomentPhoto[]; child
 
   const current = index === null ? null : photos[index];
   const currentId = current?.id ?? null;
-  const at = (step: number) => (index === null ? null : photos[(index + step + photos.length) % photos.length]);
+  /** 지금 묶음의 사진들과 그 안의 자리 */
+  const peers = current ? photos.filter((item) => item.set === current.set) : [];
+  const place = current ? peers.indexOf(current) : -1;
+  const at = (step: number) => (place === -1 ? null : peers[(place + step + peers.length) % peers.length]);
 
   const move = (step: number) => {
     resetZoom();
-    setIndex((i) => (i === null ? i : (i + step + photos.length) % photos.length));
+    const target = at(step);
+    if (target) setIndex(photos.indexOf(target));
   };
 
   // 휴대폰에서 1배일 때 옆으로 밀어 넘기기 (확대 중에는 사진 이동으로만 쓴다)
@@ -149,6 +176,11 @@ export function PhotoViewer({ photos, children }: { photos: MomentPhoto[]; child
   const onClose = () => {
     resetZoom();
     setIndex(null);
+    // 일기로 옮겨 갈 때는 기록을 남겨서, 뒤로 가면 보던 사진이 다시 열린다.
+    if (leaving.current) {
+      leaving.current = false;
+      return;
+    }
     // ×·Esc 로 닫혔으면 열 때 남긴 한 칸이 그대로 있으니 정리한다.
     // 뒤로가기로 닫혔으면 이미 주소에 photo 가 없다.
     if (photoInUrl()) window.history.back();
@@ -179,12 +211,15 @@ export function PhotoViewer({ photos, children }: { photos: MomentPhoto[]; child
       >
         {current ? (
           <div className="flex h-full w-full flex-col">
-            <div className="flex items-center justify-between px-3 pt-3 sm:px-6 sm:pt-5">
-              <p className="pl-2 font-serif text-xl lining-nums tabular-nums">
-                {(index ?? 0) + 1} / {photos.length}
+            <div className="flex items-center justify-between px-4 pt-2 md:px-10 md:pt-4">
+              <p className="font-semibold">
+                {current.set}
+                <span className="ml-2 font-serif font-normal lining-nums tabular-nums text-apricot">
+                  {place + 1} / {peers.length}
+                </span>
               </p>
-              <button type="button" onClick={close} aria-label="닫기" className={barButton}>
-                ×
+              <button type="button" onClick={close} aria-label="닫기" className={roundButton}>
+                <Icon d="M6 6l12 12M18 6L6 18" />
               </button>
             </div>
 
@@ -215,19 +250,33 @@ export function PhotoViewer({ photos, children }: { photos: MomentPhoto[]; child
               </div>
             </div>
 
-            <div className="flex items-center gap-2 px-3 pb-4 sm:gap-6 sm:px-6 sm:pb-6">
-              <button type="button" onClick={() => move(-1)} aria-label="이전 사진" className={barButton}>
-                ‹
+            <div className="flex items-center justify-between gap-3 px-4 pb-4 md:justify-center md:gap-8 md:pb-6">
+              <button type="button" onClick={() => move(-1)} aria-label="이전 사진" className={roundButton}>
+                <Icon d="M15 5l-7 7 7 7" />
               </button>
-              <p className="min-w-0 flex-1 break-keep text-center text-lg leading-snug">
-                <span className="block text-base text-honey">
-                  {current.scene}
-                  {current.taken ? <TakenText taken={current.taken} /> : null}
-                </span>
-                {current.alt}
-              </p>
-              <button type="button" onClick={() => move(1)} aria-label="다음 사진" className={barButton}>
-                ›
+              <div className="min-w-0 text-center leading-snug md:w-72">
+                {current.taken ? (
+                  <p aria-live="polite">
+                    <span className="block font-semibold">{getMonthLabel(current.taken)}</span>
+                    <span className="text-apricot">{getAgeLabel(current.taken)}</span>
+                  </p>
+                ) : null}
+                {current.diary ? (
+                  <Link
+                    href={`/stories/${current.diary.slug}`}
+                    onClick={(event) => {
+                      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+                      leaving.current = true;
+                      close();
+                    }}
+                    className="inline-flex min-h-12 items-center underline decoration-apricot decoration-2 underline-offset-[7px]"
+                  >
+                    이날의 일기 보기
+                  </Link>
+                ) : null}
+              </div>
+              <button type="button" onClick={() => move(1)} aria-label="다음 사진" className={roundButton}>
+                <Icon d="M9 5l7 7-7 7" />
               </button>
             </div>
 
@@ -253,40 +302,17 @@ export function PhotoViewer({ photos, children }: { photos: MomentPhoto[]; child
   );
 }
 
-/** 숫자는 영문 글꼴(lining-nums)로 */
-function Num({ children }: { children: number }) {
-  return <span className="font-serif text-base lining-nums">{children}</span>;
-}
-
-/** 장면 이름 뒤에 붙는 " · 2021년 11월 · 차돌이 7살" (1살 전이면 "생후 8개월") */
-function TakenText({ taken }: { taken: string }) {
-  const { year, month, age, months } = getTakenDate(taken);
-  return (
-    <>
-      {" · "}
-      <Num>{year}</Num>년 <Num>{month}</Num>월 ·{" "}
-      {age >= 1 ? (
-        <>
-          차돌이 <Num>{age}</Num>살
-        </>
-      ) : (
-        <>
-          생후 <Num>{months}</Num>개월
-        </>
-      )}
-    </>
-  );
-}
-
 type PhotoButtonProps = {
-  photo: MomentPhoto;
+  photo: Photo;
   sizes: string;
+  /** 첫 화면에 보이는 사진만 true */
+  preload?: boolean;
   /** 비율·자리 (aspect-*, col-span-* 등) */
   className?: string;
 };
 
 /** 누르면 사진을 크게 보여주는 사진. PhotoViewer 안에서만 쓴다. */
-export function PhotoButton({ photo, sizes, className = "" }: PhotoButtonProps) {
+export function PhotoButton({ photo, sizes, preload = false, className = "" }: PhotoButtonProps) {
   const open = use(ViewerContext);
   return (
     <button
@@ -301,8 +327,9 @@ export function PhotoButton({ photo, sizes, className = "" }: PhotoButtonProps) 
         src={photo.src}
         alt={photo.alt}
         fill
+        preload={preload}
         sizes={sizes}
-        className={`${photo.focus === "top" ? "object-cover object-top" : "object-cover"} transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.02]`}
+        className={`${photo.focus === "top" ? "object-cover object-top" : "object-cover"} transition-transform duration-500 ease-soft motion-safe:group-hover:scale-[1.02]`}
       />
     </button>
   );

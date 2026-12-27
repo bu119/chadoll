@@ -1,6 +1,6 @@
 import ogImages from "@/content/og-images.json";
 import photoDates from "@/content/photo-dates.json";
-import { getTakenDate } from "@/lib/date";
+import { getTakenDate, koreanAge } from "@/lib/date";
 import type { TraitId } from "@/lib/site";
 
 /** 사진 찍은 달. scripts/photo-dates.mjs 가 원본에서 읽어 만들고, 없는 것은 손으로 채운다. */
@@ -23,28 +23,31 @@ export type SceneId =
   | "puppy"
   | "age-one"
   | "age-two"
-  | "autumn"
   | "spring"
-  | "sea"
-  | "closeup"
-  | "walk"
-  | "snack"
+  | "summer"
+  | "autumn"
   | "winter"
-  | "picnic"
-  | "cafe"
   | "rain"
+  | "sea"
+  | "cafe"
+  | "picnic"
+  | "dressed"
+  | "snack"
+  | "rest"
   | "friends";
 
-/** 크게 보기에서 쓰는 사진: 어느 장면의 사진인지 함께 담는다. */
+/** 장면 이름을 함께 담은 사진. 나이별 대표 사진에 메모가 없을 때 쓴다. */
 export type MomentPhoto = Photo & { scene: string };
 
-/** 사진첩의 한 장면. 첫 번째 사진을 가장 크게 보여준다. */
+/** 사진첩의 한 장면. 사진은 찍은 달 오래된 순이다. */
 export type GalleryScene = {
   id: SceneId;
   title: string;
-  note: string;
   photos: Photo[];
 };
+
+/** 전체 보기에서 주제를 놓는 방식 (components/moments/TopicPreview.tsx) */
+export type GroupLayout = "lead-left" | "lead-right" | "row";
 
 const size = { width: 1200, height: 1600 };
 
@@ -67,13 +70,6 @@ export const heroPhoto: Photo = photo("main", "복슬복슬한 털을 뽐내며 
 /** 프로필 옆에 두는 사진 */
 export const profilePhoto: Photo = photo("gallery-50", "단풍 든 공원 잔디밭에서 정면을 보며 활짝 웃는 차돌이");
 
-/** 첫 화면 인사(HELLO) 이름 옆 작은 사진. 방문자에게 활짝 웃으며 인사하는 얼굴. */
-export const helloPhoto: Photo = photo("gallery-71", "혀를 내밀고 활짝 웃는 차돌이 얼굴");
-
-/** 첫 화면 소개 첫 카드 "동네 신사" 사진. 친구들 사이에서도 의젓하게 선 모습. 사진첩 "소풍"에도 있다.
- * 소개 페이지 첫머리(profilePhoto)와 겹치지 않게 다른 사진을 쓴다. */
-export const aboutPreviewPhoto: Photo = photo("gallery-21", "소풍 나온 잔디밭에서 친구들 사이에 서 있는 차돌이");
-
 /** "차돌이는요" 소개 다섯 칸의 사진 */
 export const traitPhotos: Record<TraitId, Photo> = {
   snack: photo("gallery-104", "'차돌' 이름표 하네스를 하고 뼈 간식을 꼭 문 차돌이"),
@@ -83,14 +79,6 @@ export const traitPhotos: Record<TraitId, Photo> = {
   smart: photo("gallery-101", "식탁 의자에 앉아 고개를 갸우뚱하며 올려다보는 차돌이"),
 };
 
-/** 홈 소개 카드의 사진. /about(traitPhotos)과 같은 사진을 쓰지 않는다. 모두 사진첩에 있는 사진이다. */
-export const homeTraitPhotos: Record<TraitId, Photo> = {
-  snack: photo("gallery-90", "뼈 간식을 입에 물고 정면을 보는 차돌이"),
-  adventure: photo("gallery-80", "나무 데크 길에서 활짝 웃으며 다가오는 차돌이"),
-  cafe: photo("gallery-75", "빵이 담긴 접시 앞 의자에 앉아 웃는 차돌이"),
-  cat: photo("gallery-148", "솔잎 깔린 흙길에서 고개를 들어 이쪽을 올려다보는 차돌이"),
-  smart: photo("gallery-22", "카페 매트에 얌전히 앉아 간식 통을 든 손을 올려다보는 차돌이"),
-};
 /** 푸터의 인사 사진. 가로(3:2)로 따로 만든 사진이다. (scripts/resize-photos.mjs 의 FAREWELL) */
 export const farewellPhoto: Photo = {
   id: "farewell",
@@ -104,7 +92,6 @@ const scenes: GalleryScene[] = [
   {
     id: "puppy",
     title: "솜뭉치 시절",
-    note: "손바닥만 하던 때부터 늘 웃는 얼굴이었어요.",
     photos: [
       photo("gallery-82", "알록달록한 담요 위에서 혀를 내밀고 활짝 웃는 아기 차돌이"),
       photo("gallery-84", "손 아래에서 고개를 갸웃하며 올려다보는 아기 차돌이"),
@@ -133,13 +120,12 @@ const scenes: GalleryScene[] = [
   {
     id: "age-one",
     title: "한 살",
-    note: "첫 돌을 지나며 털도 웃음도 한층 풍성해졌어요.",
     photos: [
-      photo("gallery-140", "호숫가 데크 난간 앞에서 혀를 내밀고 웃는 차돌이"),
       photo("gallery-125", "벚꽃잎이 떨어진 보도블록에 앉아 입을 벌리고 웃는 차돌이"),
       photo("gallery-126", "벚꽃잎 깔린 길에 앉아 올려다보며 웃는 차돌이"),
       photo("gallery-127", "벚꽃잎 길에서 무릎 앞으로 다가와 활짝 웃는 차돌이"),
       photo("gallery-124", "하얀 털옷을 입고 귀를 쫑긋 세운 어린 차돌이"),
+      photo("gallery-140", "호숫가 데크 난간 앞에서 혀를 내밀고 웃는 차돌이"),
       photo("gallery-87", "땡땡이 가방 밖으로 얼굴만 내밀고 조는 차돌이"),
       photo("gallery-88", "흙바닥 위에서 입을 벌리고 올려다보는 차돌이 얼굴"),
       photo("gallery-91", "카페 테라스에서 바람에 귀가 날리며 옆을 보는 차돌이"),
@@ -150,9 +136,7 @@ const scenes: GalleryScene[] = [
   {
     id: "age-two",
     title: "두 살",
-    note: "바다도 눈길도 씩씩하게 걸었지만 아직 아기 티가 나요.",
     photos: [
-      photo("gallery-129", "파란 패딩을 입고 보호자 손에 앞발을 올린 차돌이"),
       photo("gallery-137", "나무 옆 흙길에서 활짝 웃는 차돌이"),
       photo("gallery-138", "보도블록 위에서 꼬리를 세우고 뒤돌아 웃는 차돌이"),
       photo("gallery-139", "복슬복슬한 꼬리를 세우고 고개를 돌려 웃는 차돌이"),
@@ -161,6 +145,7 @@ const scenes: GalleryScene[] = [
       photo("gallery-92", "빨간 하네스를 하고 모래사장에 앉아 바다 쪽을 보는 차돌이"),
       photo("gallery-93", "빨간 하네스를 하고 모래사장에 서서 바다를 바라보는 차돌이"),
       photo("gallery-94", "빨간 하네스를 하고 흙길에서 혀를 내밀며 올려다보는 차돌이", { focus: "top" }),
+      photo("gallery-129", "파란 패딩을 입고 보호자 손에 앞발을 올린 차돌이"),
       photo("gallery-130", "마른 잔디 돌길에 앉아 활짝 웃는 차돌이"),
       photo("gallery-131", "돌길 위에서 혀를 내밀고 올려다보는 차돌이 얼굴"),
       photo("gallery-145", "꽃무늬 이불 위에서 분홍 헤어롤을 앞발로 잡고 씹는 차돌이"),
@@ -169,55 +154,48 @@ const scenes: GalleryScene[] = [
   {
     id: "spring",
     title: "봄",
-    note: "연둣빛 잔디 위에서는 발걸음이 가벼워요.",
     photos: [
-      photo("gallery-62", "햇살 드는 초록 잔디밭 돌길 위에 선 차돌이"),
-      photo("gallery-160", "하얀 털옷에 '차돌' 이름표를 하고 잔디밭에 앉아 웃는 차돌이"),
-      photo("gallery-161", "하얀 털옷을 입고 잔디밭에 앉아 하늘을 올려다보는 차돌이"),
-      photo("gallery-162", "노을빛을 받으며 하얀 털옷을 입고 옆을 바라보는 차돌이 얼굴", { focus: "top" }),
       photo("gallery-170", "노란 하네스를 하고 공원 잔디밭에서 눈을 감고 활짝 웃는 차돌이"),
       photo("gallery-168", "노란 하네스를 하고 공원 돌길 옆에서 혀를 내밀며 활짝 웃는 차돌이 얼굴", { focus: "top" }),
       photo("gallery-64", "나무가 우거진 공원 잔디밭에 얌전히 앉은 차돌이"),
       photo("gallery-65", "노란 하네스에 손수건을 두르고 옆을 바라보는 차돌이"),
       photo("gallery-71", "혀를 내밀고 활짝 웃는 차돌이 얼굴"),
       photo("gallery-72", "초록 나무를 배경으로 옆을 바라보는 차돌이 얼굴"),
+      photo("gallery-113", "마른 잔디 돌길에서 혀를 내밀고 옆을 보는 차돌이"),
+      photo("gallery-114", "노을빛 흙길에 앉아 활짝 웃는 차돌이"),
+      photo("gallery-73", "햇살 아래 복슬복슬한 털로 앉아 웃는 차돌이"),
+      photo("gallery-62", "햇살 드는 초록 잔디밭 돌길 위에 선 차돌이"),
       photo("gallery-63", "초록 잔디에 앉아 노란 하네스를 하고 하늘을 올려다보는 차돌이"),
     ],
   },
   {
-    id: "sea",
+    id: "summer",
     title: "여름",
-    note: "뜨거운 햇살 아래서도, 파도 앞에서도 의젓해요.",
     photos: [
-      photo("gallery-67", "파도가 밀려오는 모래사장에 선 차돌이"),
       photo("gallery-163", "하늘색 하네스를 하고 초록 잔디 앞에서 활짝 웃는 차돌이", { focus: "top" }),
       photo("gallery-164", "분홍 줄을 매고 잔디밭 가장자리에 서서 웃는 차돌이", { focus: "top" }),
-      photo("gallery-165", "체크무늬 손수건에 빨간 리본을 매고 잔디밭에서 활짝 웃는 차돌이", { focus: "top" }),
       photo("gallery-66", "구름 낀 하늘 아래 잔디밭에서 웃는 차돌이"),
-      photo("gallery-68", "파란 파라솔 아래에서 물안경을 쓰고 눈을 감은 차돌이"),
-      photo("gallery-106", "품에 안겨 바다 쪽을 바라보는 차돌이 옆얼굴"),
-      photo("gallery-108", "노란 구명조끼를 입고 바다에 떠서 이쪽을 보는 차돌이"),
-      photo("gallery-107", "노란 구명조끼를 입고 바다에서 헤엄치는 차돌이"),
-      photo("gallery-109", "바닷가 평상에 엎드려 앞발에 얼굴을 묻고 자는 차돌이"),
-      photo("gallery-99", "노란 구명조끼 위로 얼굴을 내민 차돌이"),
-      photo("gallery-100", "분홍 수건을 두르고 바다 쪽을 바라보는 차돌이"),
       photo("gallery-31", "해 질 녘 공원에서 분홍 하네스를 하고 옆을 바라보는 차돌이"),
     ],
   },
   {
     id: "autumn",
     title: "가을",
-    note: "낙엽 밟는 소리를 제일 좋아해요.",
     photos: [
-      photo("gallery-03", "알록달록한 단풍을 배경으로 잔디밭에 서 있는 차돌이"),
       photo("gallery-158", "낙엽 떨어진 잔디밭에서 민트색 스카프를 하고 꼬리를 세운 채 서 있는 차돌이"),
       photo("gallery-159", "햇살 드는 잔디밭에서 민트색 스카프를 하고 걸어오는 차돌이"),
       photo("gallery-44", "숲속에서 정면을 보며 웃는 차돌이"),
       photo("gallery-42", "숲길에서 먼 곳을 바라보는 차돌이 옆얼굴"),
+      photo("gallery-43", "숲속 평상 위에서 활짝 웃는 차돌이"),
       photo("gallery-79", "주황빛 단풍잎이 수북이 쌓인 곳에 들어간 차돌이"),
+      photo("gallery-14", "초록 공원에서 분홍 하네스를 하고 뒤돌아보는 차돌이"),
       photo("gallery-04", "가로수길에서 혀를 내밀고 웃는 차돌이"),
       photo("gallery-54", "잔디밭을 가로질러 달려오는 차돌이"),
       photo("gallery-53", "잔디밭에서 이쪽으로 신나게 달려오는 차돌이"),
+      photo("gallery-13", "햇살 드는 푸른 풀밭에 서서 옆을 바라보는 차돌이"),
+      photo("gallery-12", "햇살이 드는 잔디밭에서 산책 중인 차돌이"),
+      photo("gallery-11", "넓은 잔디밭을 신나게 달려오는 차돌이"),
+      photo("gallery-03", "알록달록한 단풍을 배경으로 잔디밭에 서 있는 차돌이"),
       photo("gallery-48", "단풍 든 공원에서 활짝 웃으며 서 있는 차돌이"),
       photo("gallery-49", "단풍 든 공원 잔디밭에서 뒤돌아보는 차돌이"),
       photo("gallery-02", "단풍 든 공원 잔디밭을 걸어오며 이쪽을 보는 차돌이"),
@@ -226,48 +204,27 @@ const scenes: GalleryScene[] = [
       photo("gallery-148", "솔잎 깔린 흙길에서 고개를 들어 이쪽을 올려다보는 차돌이"),
       photo("gallery-150", "알록달록한 낙엽 위에 서서 옆을 바라보는 차돌이"),
       photo("gallery-149", "알록달록한 낙엽 위에 서서 이쪽을 바라보는 차돌이"),
+      photo("gallery-01", "공원 돌길을 따라 씩씩하게 걸어오는 차돌이"),
     ],
   },
   {
     id: "winter",
     title: "겨울",
-    note: "리본도 털모자도 차돌이가 하면 다 어울려요.",
     photos: [
-      photo("gallery-33", "초록 리본을 달고 초록 옷을 입은 채 웃는 차돌이"),
       photo("gallery-151", "파란 겨울 하늘 아래 무릎에 앉아 활짝 웃는 차돌이"),
+      photo("gallery-80", "나무 데크 길에서 활짝 웃으며 다가오는 차돌이"),
+      photo("gallery-97", "나무 데크 위에서 혀를 내밀고 활짝 웃는 차돌이"),
       photo("gallery-167", "햇살 드는 마른 잔디밭에 앉아 정면을 보며 웃는 차돌이"),
-      photo("gallery-37", "크리스마스트리 앞 하얀 러그에 앉은 차돌이"),
-      photo("gallery-95", "크리스마스트리 앞 하얀 털 러그에 엎드려 활짝 웃는 차돌이"),
-      photo("gallery-96", "크리스마스트리 옆 하얀 털 러그에 앉아 옆을 바라보는 차돌이"),
       photo("gallery-35", "분홍 털모자를 쓰고 잔디밭에 서 있는 차돌이"),
       photo("gallery-132", "햇살 드는 마른 잔디밭에 서서 옆을 바라보는 차돌이"),
       photo("gallery-133", "흙길에서 혀로 코를 핥으며 서 있는 차돌이"),
-      photo("gallery-32", "초록 리본을 양쪽에 달고 웃는 차돌이 옆얼굴"),
-      photo("gallery-183", "크리스마스트리 앞 방석에 엎드려 옆을 바라보는 차돌이"),
       photo("gallery-181", "솔잎이 깔린 마른 땅에서 리드줄을 하고 뒤돌아보는 차돌이"),
-    ],
-  },
-  {
-    id: "walk",
-    title: "산책길",
-    note: "매일 걷는 길도 차돌이랑 걸으면 새로워요.",
-    photos: [
-      photo("gallery-13", "햇살 드는 푸른 풀밭에 서서 옆을 바라보는 차돌이"),
-      photo("gallery-80", "나무 데크 길에서 활짝 웃으며 다가오는 차돌이"),
-      photo("gallery-97", "나무 데크 위에서 혀를 내밀고 활짝 웃는 차돌이"),
-      photo("gallery-113", "마른 잔디 돌길에서 혀를 내밀고 옆을 보는 차돌이"),
-      photo("gallery-114", "노을빛 흙길에 앉아 활짝 웃는 차돌이"),
-      photo("gallery-14", "초록 공원에서 분홍 하네스를 하고 뒤돌아보는 차돌이"),
-      photo("gallery-12", "햇살이 드는 잔디밭에서 산책 중인 차돌이"),
-      photo("gallery-11", "넓은 잔디밭을 신나게 달려오는 차돌이"),
-      photo("gallery-01", "공원 돌길을 따라 씩씩하게 걸어오는 차돌이"),
       photo("gallery-187", "노란 선 옆 보도블록 길을 걷는 차돌이"),
     ],
   },
   {
     id: "rain",
     title: "비 오는 날",
-    note: "우비만 입으면 비 오는 날 산책도 문제없어요.",
     photos: [
       photo("gallery-45", "우비를 입고 회색 보도 위를 걷다 돌아보는 차돌이"),
       photo("gallery-46", "우비를 입고 젖은 보도블록 위에서 올려다보는 차돌이"),
@@ -276,17 +233,57 @@ const scenes: GalleryScene[] = [
     ],
   },
   {
+    id: "sea",
+    title: "바다",
+    photos: [
+      photo("gallery-108", "노란 구명조끼를 입고 바다에 떠서 이쪽을 보는 차돌이"),
+      photo("gallery-68", "파란 파라솔 아래에서 물안경을 쓰고 눈을 감은 차돌이"),
+      photo("gallery-106", "품에 안겨 바다 쪽을 바라보는 차돌이 옆얼굴"),
+      photo("gallery-107", "노란 구명조끼를 입고 바다에서 헤엄치는 차돌이"),
+      photo("gallery-109", "바닷가 평상에 엎드려 앞발에 얼굴을 묻고 자는 차돌이"),
+      photo("gallery-67", "파도가 밀려오는 모래사장에 선 차돌이"),
+      photo("gallery-99", "노란 구명조끼 위로 얼굴을 내민 차돌이"),
+      photo("gallery-100", "분홍 수건을 두르고 바다 쪽을 바라보는 차돌이"),
+    ],
+  },
+  {
+    id: "cafe",
+    title: "카페",
+    photos: [
+      photo("gallery-38", "햇살 드는 나무 데크 위에 서서 올려다보는 차돌이"),
+      photo("gallery-39", "테라스 의자에 놓인 겉옷 옆에 앉은 차돌이"),
+      photo("gallery-40", "햇살 드는 테라스에서 혀로 코를 핥는 차돌이"),
+      photo("gallery-41", "햇살에 눈을 감고 혀를 내민 차돌이"),
+      photo("gallery-169", "카페 창가 의자 위 무릎에 앉아 활짝 웃는 차돌이", { focus: "top" }),
+      photo("gallery-103", "카페 의자 등받이에 턱을 괴고 꾸벅꾸벅 조는 차돌이"),
+      photo("gallery-75", "빵이 담긴 접시 앞 의자에 앉아 웃는 차돌이"),
+      photo("gallery-101", "식탁 의자에 앉아 고개를 갸우뚱하며 올려다보는 차돌이"),
+      photo("gallery-166", "노란 목도리를 하고 카페 바닥 매트 위에 서서 혀를 내밀고 활짝 웃는 차돌이"),
+      photo("gallery-74", "카페 소파 자리에서 고개를 내밀고 웃는 차돌이"),
+      photo("gallery-28", "깃 달린 옷을 입고 카페 의자 방석에 앉은 차돌이"),
+      photo("gallery-30", "카페 둥근 러그 위에서 웃으며 서 있는 차돌이"),
+      photo("gallery-57", "털을 짧게 다듬고 분홍 하네스를 한 채 카페 러그 위에 선 차돌이"),
+      photo("gallery-22", "카페 매트에 얌전히 앉아 간식 통을 든 손을 올려다보는 차돌이"),
+      photo("gallery-23", "카페에서 쓰다듬을 받으며 웃는 차돌이"),
+      photo("gallery-08", "카페 바닥에서 혀를 내밀고 신난 차돌이"),
+      photo("gallery-09", "카페 테이블 앞에 앉아 활짝 웃는 차돌이"),
+      photo("gallery-10", "카페에서 아이스커피 뒤로 얌전히 앉아 바라보는 차돌이"),
+      photo("gallery-188", "초록 옷을 입고 카페 나무 의자 옆에서 웃는 차돌이"),
+      photo("gallery-184", "카페 둥근 러그에 엎드려 보호자 손을 잡고 쉬는 차돌이"),
+      photo("gallery-183", "크리스마스트리 앞 방석에 엎드려 옆을 바라보는 차돌이"),
+    ],
+  },
+  {
     id: "picnic",
     title: "소풍",
-    note: "돗자리만 펴면 웃음이 나요.",
     photos: [
-      photo("gallery-21", "소풍 나온 잔디밭에서 친구들 사이에 서 있는 차돌이"),
       photo("gallery-155", "초록 텐트 안 담요 위에 엎드려 웃는 차돌이"),
       photo("gallery-157", "잔디밭에 편 돗자리 위에 앉아 혀를 내밀고 활짝 웃는 차돌이", { focus: "top" }),
       photo("gallery-77", "체크무늬 돗자리에 앉아 활짝 웃는 차돌이"),
       photo("gallery-102", "민트색 테두리 담요를 두르고 하늘을 올려다보는 차돌이"),
       photo("gallery-76", "꽃무늬 돗자리 위에서 옆을 바라보며 웃는 차돌이"),
       photo("gallery-17", "민트색 돗자리에 앉아 눈을 감고 활짝 웃는 차돌이"),
+      photo("gallery-21", "소풍 나온 잔디밭에서 친구들 사이에 서 있는 차돌이"),
       photo("gallery-20", "체크무늬 돗자리 위에 서서 활짝 웃는 차돌이"),
       photo("gallery-26", "소풍 돗자리 위에서 고개를 들어 올려다보는 차돌이"),
       photo("gallery-18", "풀밭에 편 돗자리 위에 엎드려 쉬는 차돌이"),
@@ -295,49 +292,61 @@ const scenes: GalleryScene[] = [
     ],
   },
   {
-    id: "cafe",
-    title: "카페",
-    note: "얌전히 앉아 기다리는 건 차돌이 특기예요.",
+    id: "dressed",
+    title: "멋 낸 날",
     photos: [
-      photo("gallery-08", "카페 바닥에서 혀를 내밀고 신난 차돌이"),
-      photo("gallery-38", "햇살 드는 나무 데크 위에 서서 올려다보는 차돌이"),
-      photo("gallery-39", "테라스 의자에 놓인 겉옷 옆에 앉은 차돌이"),
-      photo("gallery-40", "햇살 드는 테라스에서 혀로 코를 핥는 차돌이"),
-      photo("gallery-41", "햇살에 눈을 감고 혀를 내민 차돌이"),
-      photo("gallery-169", "카페 창가 의자 위 무릎에 앉아 활짝 웃는 차돌이", { focus: "top" }),
-      photo("gallery-103", "카페 의자 등받이에 턱을 괴고 꾸벅꾸벅 조는 차돌이"),
-      photo("gallery-75", "빵이 담긴 접시 앞 의자에 앉아 웃는 차돌이"),
-      photo("gallery-166", "노란 목도리를 하고 카페 바닥 매트 위에 서서 혀를 내밀고 활짝 웃는 차돌이"),
-      photo("gallery-74", "카페 소파 자리에서 고개를 내밀고 웃는 차돌이"),
-      photo("gallery-28", "깃 달린 옷을 입고 카페 의자 방석에 앉은 차돌이"),
-      photo("gallery-30", "카페 둥근 러그 위에서 웃으며 서 있는 차돌이"),
-      photo("gallery-57", "털을 짧게 다듬고 분홍 하네스를 한 채 카페 러그 위에 선 차돌이"),
-      photo("gallery-22", "카페 매트에 얌전히 앉아 간식 통을 든 손을 올려다보는 차돌이"),
-      photo("gallery-23", "카페에서 쓰다듬을 받으며 웃는 차돌이"),
-      photo("gallery-09", "카페 테이블 앞에 앉아 활짝 웃는 차돌이"),
-      photo("gallery-10", "카페에서 아이스커피 뒤로 얌전히 앉아 바라보는 차돌이"),
-      photo("gallery-188", "초록 옷을 입고 카페 나무 의자 옆에서 웃는 차돌이"),
-      photo("gallery-184", "카페 둥근 러그에 엎드려 보호자 손을 잡고 쉬는 차돌이"),
+      photo("gallery-144", "하늘색 나비넥타이를 하고 벤치에 앉아 웃는 차돌이"),
+      photo("gallery-180", "체크무늬 리본을 하고 무릎 위에서 활짝 웃는 차돌이", { focus: "top" }),
+      photo("gallery-152", "주황 배경 앞 하얀 털 방석에 앉아 나비 리본 칼라를 하고 옆을 보며 웃는 차돌이"),
+      photo("gallery-153", "주황 배경 앞에서 나비 리본 칼라를 하고 고개를 갸웃하며 웃는 차돌이"),
+      photo("gallery-154", "주황 배경 앞에서 나비 리본 칼라를 하고 정면을 보며 웃는 차돌이"),
+      photo("gallery-156", "하늘색 배경 앞 나무 의자에 앉아 빨간 리본 세일러 칼라를 하고 활짝 웃는 차돌이", { focus: "top" }),
+      photo("gallery-160", "하얀 털옷에 '차돌' 이름표를 하고 잔디밭에 앉아 웃는 차돌이"),
+      photo("gallery-161", "하얀 털옷을 입고 잔디밭에 앉아 하늘을 올려다보는 차돌이"),
+      photo("gallery-162", "노을빛을 받으며 하얀 털옷을 입고 옆을 바라보는 차돌이 얼굴", { focus: "top" }),
+      photo("gallery-165", "체크무늬 손수건에 빨간 리본을 매고 잔디밭에서 활짝 웃는 차돌이", { focus: "top" }),
+      photo("gallery-70", "단풍잎 장식 사이에서 고개를 갸웃하며 웃는 차돌이"),
+      photo("gallery-37", "크리스마스트리 앞 하얀 러그에 앉은 차돌이"),
+      photo("gallery-95", "크리스마스트리 앞 하얀 털 러그에 엎드려 활짝 웃는 차돌이"),
+      photo("gallery-96", "크리스마스트리 옆 하얀 털 러그에 앉아 옆을 바라보는 차돌이"),
+      photo("gallery-116", "반짝이는 하늘색 배경 앞에 앉아 옆을 보며 웃는 차돌이"),
+      photo("gallery-69", "반짝이는 배경 앞 하얀 털 방석에 앉아 웃는 차돌이"),
+      photo("gallery-110", "동그란 안경을 쓰고 의자에 앉은 선비 차돌이"),
+      photo("gallery-105", "분홍 꽃벽 앞에서 노란 하네스를 하고 정면을 보는 차돌이"),
+      photo("gallery-33", "초록 리본을 달고 초록 옷을 입은 채 웃는 차돌이"),
+      photo("gallery-32", "초록 리본을 양쪽에 달고 웃는 차돌이 옆얼굴"),
     ],
   },
   {
     id: "snack",
     title: "간식 사냥꾼",
-    note: "간식 앞에서는 누구보다 진지해요.",
     photos: [
-      photo("gallery-104", "'차돌' 이름표 하네스를 하고 뼈 간식을 꼭 문 차돌이"),
       photo("gallery-89", "뼈 간식을 물고 옆을 바라보는 차돌이"),
       photo("gallery-90", "뼈 간식을 입에 물고 정면을 보는 차돌이"),
+      photo("gallery-104", "'차돌' 이름표 하네스를 하고 뼈 간식을 꼭 문 차돌이"),
       photo("gallery-15", "주황 조끼를 입고 산책하다 뼈 간식을 물고 올려다보는 차돌이"),
+    ],
+  },
+  {
+    id: "rest",
+    title: "쉬는 시간",
+    photos: [
+      photo("gallery-179", "털을 짧게 다듬고 갈색 인형을 앞발로 꼭 안은 차돌이", { focus: "top" }),
+      photo("gallery-146", "하늘색 담요 위에서 햇살을 받으며 조는 차돌이"),
+      photo("gallery-120", "혀를 살짝 내밀고 활짝 웃는 차돌이 얼굴"),
+      photo("gallery-111", "노란 하네스를 하고 앞발을 베고 곤히 자는 차돌이"),
+      photo("gallery-118", "체크무늬 포대기 밖으로 얼굴만 내밀고 꾸벅꾸벅 조는 차돌이"),
+      photo("gallery-119", "보호자 품의 포대기 안에서 눈을 반쯤 감고 조는 차돌이"),
+      photo("gallery-115", "창가 소파의 가방 위에 엎드려 활짝 웃는 차돌이"),
+      photo("gallery-189", "하얀 마스크를 쓰고 품에 안긴 차돌이 얼굴"),
     ],
   },
   {
     id: "friends",
     title: "친구들",
-    note: "같이 걸으면 산책이 두 배로 즐거워요.",
     photos: [
-      photo("gallery-34", "유모차에 하얀 친구 토리와 나란히 탄 차돌이"),
       photo("gallery-61", "잔디밭에서 호두와 나란히 앉은 차돌이"),
+      photo("gallery-34", "유모차에 하얀 친구 토리와 나란히 탄 차돌이"),
       photo("gallery-60", "소나무 아래에서 초록 옷을 맞춰 입은 소담이와 나란히 앉은 차돌이"),
       photo("gallery-59", "햇살 드는 흙길에서 소담이, 호두와 나란히 선 차돌이"),
       photo("gallery-58", "카페 의자 위에서 노란 패딩을 입은 호두와 함께 창밖을 보는 차돌이"),
@@ -346,56 +355,111 @@ const scenes: GalleryScene[] = [
       photo("gallery-185", "카페 의자 위에서 하얀 친구 소진이와 함께 앉은 차돌이"),
     ],
   },
-  {
-    id: "closeup",
-    title: "더 가까이",
-    note: "가까이 보면 더 복슬복슬해요.",
-    photos: [
-      photo("gallery-69", "반짝이는 배경 앞 하얀 털 방석에 앉아 웃는 차돌이"),
-      photo("gallery-144", "하늘색 나비넥타이를 하고 벤치에 앉아 웃는 차돌이"),
-      photo("gallery-179", "털을 짧게 다듬고 갈색 인형을 앞발로 꼭 안은 차돌이", { focus: "top" }),
-      photo("gallery-180", "체크무늬 리본을 하고 무릎 위에서 활짝 웃는 차돌이", { focus: "top" }),
-      photo("gallery-146", "하늘색 담요 위에서 햇살을 받으며 조는 차돌이"),
-      photo("gallery-152", "주황 배경 앞 하얀 털 방석에 앉아 나비 리본 칼라를 하고 옆을 보며 웃는 차돌이"),
-      photo("gallery-153", "주황 배경 앞에서 나비 리본 칼라를 하고 고개를 갸웃하며 웃는 차돌이"),
-      photo("gallery-154", "주황 배경 앞에서 나비 리본 칼라를 하고 정면을 보며 웃는 차돌이"),
-      photo("gallery-156", "하늘색 배경 앞 나무 의자에 앉아 빨간 리본 세일러 칼라를 하고 활짝 웃는 차돌이", { focus: "top" }),
-      photo("gallery-43", "숲속 평상 위에서 활짝 웃는 차돌이"),
-      photo("gallery-120", "혀를 살짝 내밀고 활짝 웃는 차돌이 얼굴"),
-      photo("gallery-73", "햇살 아래 복슬복슬한 털로 앉아 웃는 차돌이"),
-      photo("gallery-111", "노란 하네스를 하고 앞발을 베고 곤히 자는 차돌이"),
-      photo("gallery-70", "단풍잎 장식 사이에서 고개를 갸웃하며 웃는 차돌이"),
-      photo("gallery-118", "체크무늬 포대기 밖으로 얼굴만 내밀고 꾸벅꾸벅 조는 차돌이"),
-      photo("gallery-119", "보호자 품의 포대기 안에서 눈을 반쯤 감고 조는 차돌이"),
-      photo("gallery-116", "반짝이는 하늘색 배경 앞에 앉아 옆을 보며 웃는 차돌이"),
-      photo("gallery-115", "창가 소파의 가방 위에 엎드려 활짝 웃는 차돌이"),
-      photo("gallery-110", "동그란 안경을 쓰고 의자에 앉은 선비 차돌이"),
-      photo("gallery-105", "분홍 꽃벽 앞에서 노란 하네스를 하고 정면을 보는 차돌이"),
-      photo("gallery-101", "식탁 의자에 앉아 고개를 갸우뚱하며 올려다보는 차돌이"),
-      photo("gallery-189", "하얀 마스크를 쓰고 품에 안긴 차돌이 얼굴"),
-    ],
-  },
 ];
 
 /**
- * 사진첩 주제. 장면을 묶고, 주제 버튼에 이 순서대로 보이며 장면도 이 순서대로 놓는다.
+ * 사진첩 주제. "차돌이가 어디서 무엇을 하고 있나" 한 가지 기준으로 나눈다. 주제 버튼과 사진첩, 홈에 이 순서대로 놓는다.
  * 사진은 장면 하나에, 장면은 주제 하나에만 속한다. 장면이 하나뿐인 주제는 장면 이름을 주제 이름과 같게 한다.
  * id 는 주제별 페이지 주소(/moments/[id])로 쓴다. "age" 는 나이별 보기 주소(/moments/age)라서 id 로 쓰지 않는다.
+ * cover: 홈 사진첩 사진. preview: 전체 보기에 먼저 보이는 사진(그 주제에 있는 사진만, 어기면 빌드 에러).
+ * layout: 전체 보기에서 놓는 방식. lead-* 는 다섯 장(첫 사진을 왼쪽·오른쪽에 크게), row 는 넉 장을 나란히.
  */
 const sceneGroups = [
-  { id: "baby", title: "아기 차돌", scenes: ["puppy", "age-one", "age-two"] },
-  { id: "seasons", title: "사계절", scenes: ["spring", "sea", "autumn", "winter"] },
-  { id: "walks", title: "산책", scenes: ["walk", "rain"] },
-  { id: "picnic", title: "소풍", scenes: ["picnic"] },
-  { id: "cafe", title: "카페", scenes: ["cafe"] },
-  { id: "snack", title: "간식 사냥꾼", scenes: ["snack"] },
-  { id: "friends", title: "친구들", scenes: ["friends"] },
-  { id: "closeup", title: "더 가까이", scenes: ["closeup"] },
-] as const satisfies readonly { id: string; title: string; scenes: readonly SceneId[] }[];
+  {
+    id: "baby",
+    title: "아기 차돌",
+    scenes: ["puppy", "age-one", "age-two"],
+    cover: "gallery-84",
+    layout: "lead-left",
+    preview: ["gallery-82", "gallery-84", "gallery-81", "gallery-127", "gallery-94"],
+  },
+  {
+    id: "walks",
+    title: "산책",
+    scenes: ["spring", "summer", "autumn", "winter", "rain"],
+    cover: "gallery-78",
+    layout: "lead-right",
+    preview: ["gallery-78", "gallery-62", "gallery-163", "gallery-97", "gallery-45"],
+  },
+  {
+    id: "sea",
+    title: "바다",
+    scenes: ["sea"],
+    cover: "gallery-108",
+    layout: "row",
+    preview: ["gallery-108", "gallery-68", "gallery-67", "gallery-100"],
+  },
+  {
+    id: "cafe",
+    title: "카페",
+    scenes: ["cafe"],
+    cover: "gallery-75",
+    layout: "lead-left",
+    preview: ["gallery-75", "gallery-103", "gallery-22", "gallery-09", "gallery-184"],
+  },
+  {
+    id: "picnic",
+    title: "소풍",
+    scenes: ["picnic"],
+    cover: "gallery-21",
+    layout: "row",
+    preview: ["gallery-157", "gallery-21", "gallery-76", "gallery-117"],
+  },
+  {
+    id: "dressed",
+    title: "멋 낸 날",
+    scenes: ["dressed"],
+    cover: "gallery-110",
+    layout: "lead-right",
+    preview: ["gallery-156", "gallery-110", "gallery-33", "gallery-162", "gallery-153"],
+  },
+  {
+    id: "snack",
+    title: "간식 사냥꾼",
+    scenes: ["snack"],
+    cover: "gallery-104",
+    layout: "row",
+    preview: ["gallery-104", "gallery-90", "gallery-15", "gallery-89"],
+  },
+  {
+    id: "rest",
+    title: "쉬는 시간",
+    scenes: ["rest"],
+    cover: "gallery-118",
+    layout: "lead-left",
+    preview: ["gallery-111", "gallery-118", "gallery-115", "gallery-146", "gallery-120"],
+  },
+  {
+    id: "friends",
+    title: "친구들",
+    scenes: ["friends"],
+    cover: "gallery-34",
+    layout: "row",
+    preview: ["gallery-34", "gallery-60", "gallery-186", "gallery-185"],
+  },
+] as const satisfies readonly {
+  id: string;
+  title: string;
+  scenes: readonly SceneId[];
+  cover: string;
+  layout: GroupLayout;
+  preview: readonly string[];
+}[];
 
 export type GroupId = (typeof sceneGroups)[number]["id"];
 
-export type SceneGroup = { id: GroupId; title: string; scenes: GalleryScene[] };
+export type SceneGroup = {
+  id: GroupId;
+  title: string;
+  layout: GroupLayout;
+  scenes: GalleryScene[];
+  /** 주제의 사진 모두 (장면 순서대로) */
+  photos: Photo[];
+  /** 전체 보기에 먼저 보이는 사진 */
+  preview: Photo[];
+  /** 홈 사진첩 사진 */
+  cover: Photo;
+};
 
 function findScene(id: SceneId): GalleryScene {
   const scene = scenes.find((item) => item.id === id);
@@ -403,18 +467,37 @@ function findScene(id: SceneId): GalleryScene {
   return scene;
 }
 
+/** 그 주제에 있는 사진을 파일 이름으로 찾는다. 다른 주제 사진을 고르면 빌드 에러로 알린다. */
+function pick(photos: Photo[], file: string, title: string): Photo {
+  const found = photos.find((item) => item.id === file);
+  if (!found) throw new Error(`"${title}" 주제에 없는 사진: ${file}`);
+  return found;
+}
+
 export function getSceneGroups(): SceneGroup[] {
-  return sceneGroups.map((group) => ({ id: group.id, title: group.title, scenes: group.scenes.map(findScene) }));
+  return sceneGroups.map(({ id, title, layout, scenes: sceneIds, preview, cover }) => {
+    const list = sceneIds.map(findScene);
+    const photos = list.flatMap((scene) => scene.photos);
+    return {
+      id,
+      title,
+      layout,
+      scenes: list,
+      photos,
+      preview: preview.map((file) => pick(photos, file, title)),
+      cover: pick(photos, cover, title),
+    };
+  });
 }
 
-export function isGroupId(value: string): value is GroupId {
-  return sceneGroups.some((group) => group.id === value);
+/** 사진첩 사진 수 */
+export function getPhotoCount(): number {
+  return scenes.reduce((sum, scene) => sum + scene.photos.length, 0);
 }
 
-/** 사진첩 장면. 주제를 주면 그 주제의 장면만 돌려준다. */
-export function getMoments(group?: GroupId): GalleryScene[] {
-  if (!group) return scenes;
-  return getSceneGroups().find((item) => item.id === group)?.scenes ?? [];
+/** 주제 하나. 없는 주제면 undefined. */
+export function getSceneGroup(id: string): SceneGroup | undefined {
+  return getSceneGroups().find((group) => group.id === id);
 }
 
 /** 주제 순서에서 다음 주제. 마지막 주제 다음은 첫 주제로 돌아간다. */
@@ -424,33 +507,38 @@ export function getNextGroup(group: GroupId): SceneGroup {
   return groups[(index + 1) % groups.length];
 }
 
-/** 사진들을 찍은 해의 범위("2015–2016", 한 해뿐이면 "2026"). 찍은 날이 없는 사진은 빼고, 하나도 없으면 null. */
-function yearRange(photos: Photo[]): string | null {
-  const years = photos.flatMap((item) => (item.taken ? [Number(item.taken.slice(0, 4))] : []));
-  if (years.length === 0) return null;
-  const from = Math.min(...years);
-  const to = Math.max(...years);
-  return from === to ? `${from}` : `${from}–${to}`;
+/** 파일 이름으로 사진 찾기. 사진첩에 없으면 빌드 에러로 알린다. */
+export function getPhoto(file: string): Photo {
+  const found = scenes.flatMap((scene) => scene.photos).find((item) => item.id === file);
+  if (!found) throw new Error(`사진첩에 없는 사진: ${file}`);
+  return found;
 }
 
-/** 장면 사진을 찍은 해의 범위. */
-export function getSceneYears(scene: GalleryScene): string | null {
-  return yearRange(scene.photos);
+/**
+ * 홈 "해마다 N월의 차돌이"에서 먼저 고를 사진. 한 해에 한 장씩이고, 고르지 않은 해는 그달 첫 사진을 쓴다.
+ * 찍은 달은 사진에서 읽으므로 파일 이름만 적는다.
+ */
+const monthPicks = new Set(["gallery-81", "gallery-90", "gallery-60", "gallery-58", "gallery-181"]);
+
+/** 홈에 나란히 놓는 이맘때 사진 수 */
+const MONTH_PHOTOS = 5;
+
+export type MonthPhoto = Photo & { taken: string };
+
+/** 지난 해들의 같은 달 사진, 오래된 순. 가까운 해부터 한 장씩 고르고, 해가 모자라는 달은 같은 해 사진으로 채운다. */
+export function getPhotosOfMonth(month: number): MonthPhoto[] {
+  const photos = scenes
+    .flatMap((scene) => scene.photos)
+    .flatMap<MonthPhoto>((item) => (item.taken && Number(item.taken.slice(5, 7)) === month ? [{ ...item, taken: item.taken }] : []))
+    .sort((a, b) => Number(monthPicks.has(b.id)) - Number(monthPicks.has(a.id)));
+  const years = [...new Set(photos.map((item) => item.taken.slice(0, 4)))].sort().reverse();
+  const first = years.flatMap((year) => photos.find((item) => item.taken.startsWith(year)) ?? []);
+  const rest = photos.filter((item) => !first.includes(item));
+  return [...first, ...rest].slice(0, MONTH_PHOTOS).sort((a, b) => a.taken.localeCompare(b.taken));
 }
 
-/** 첫 화면에 먼저 보여주는 사진. 장면이 고르게 섞이도록 골라 이 순서대로 놓는다. */
-const featuredFiles = [
-  "gallery-43", // 더 가까이 (2021 숲속 평상). 같은 날 44번은 ABOUT 7살 대표 사진이라 겹치지 않게
-  "gallery-41", // 카페 (테라스)
-  "gallery-34", // 친구들
-  "gallery-03", // 가을
-  "gallery-165", // 여름 (2020 잔디밭, 체크 손수건에 빨간 리본)
-  "gallery-09", // 카페
-  "gallery-47", // 비 오는 날
-];
-
-/** 장면들을 크게 보기 순서대로 한 줄로 편다. */
-export function toMomentPhotos(list: GalleryScene[]): MomentPhoto[] {
+/** 장면들을 순서대로 한 줄로 편다. */
+function toMomentPhotos(list: GalleryScene[]): MomentPhoto[] {
   return list.flatMap((scene) => scene.photos.map((item) => ({ ...item, scene: scene.title })));
 }
 
@@ -519,27 +607,11 @@ export type AgeGroup = {
   ages: number[];
   /** "솜뭉치 시절" · "한 살" · "세~다섯 살" */
   title: string;
-  /** 찍은 해 범위 ("2017–2019") */
-  years: string | null;
   /** 첫 사진은 묶음의 대표 사진, 나머지는 찍은 달 오래된 순(같은 달은 사진첩 순서) */
   photos: Photo[];
 };
 
-const ones = ["", "한", "두", "세", "네", "다섯", "여섯", "일곱", "여덟", "아홉"];
-
-/** 나이를 우리말 숫자로 (1 → "한", 12 → "열두", 20 → "스무"). 30 이상은 숫자 그대로. */
-function koreanAge(n: number): string {
-  if (n < 10) return ones[n];
-  if (n < 20) return `열${ones[n - 10]}`;
-  if (n === 20) return "스무";
-  if (n < 30) return `스물${ones[n - 20]}`;
-  return String(n);
-}
-
-/**
- * 나이 묶음 이름. 장면 이름("한 살", "두 살")처럼 우리말 숫자로 쓴다.
- * 연도와 함께 쓰는 나이(ABOUT "2018 · 4살", 크게 보기 "차돌이 3살")는 숫자 그대로다.
- */
+/** 나이 묶음 이름. 우리말 숫자로 쓴다("한 살", "세~다섯 살"). */
 function ageTitle(ages: number[]): string {
   const name = (age: number) => (age === 0 ? "솜뭉치 시절" : `${koreanAge(age)} 살`);
   if (ages.length === 1) return name(ages[0]);
@@ -598,7 +670,6 @@ export function getAgeGroups(): AgeGroup[] {
       id: `age-${ages[0]}${ages.length > 1 ? `-${ages.at(-1)}` : ""}`,
       ages,
       title: ageTitle(ages),
-      years: yearRange(photos),
       photos: [cover, ...photos.filter((item) => item !== cover)],
     };
   });
@@ -644,6 +715,11 @@ function shareImage(id: string): ShareImage {
   return { src: `/images/og/${id}.jpg`, alt: found.alt };
 }
 
+/** 일기 한 편(/stories/[slug])의 공유 사진 */
+export function getDiaryShareImage(slug: string): ShareImage {
+  return shareImage(`diary-${slug}`);
+}
+
 /** 주제 페이지(/moments/[group])의 공유 사진 */
 export function getGroupShareImage(group: GroupId): ShareImage {
   return shareImage(group);
@@ -652,13 +728,4 @@ export function getGroupShareImage(group: GroupId): ShareImage {
 /** 나이 묶음 페이지(/moments/age/[age])의 공유 사진 */
 export function getAgeShareImage(group: AgeGroup): ShareImage {
   return shareImage(group.id);
-}
-
-export function getFeaturedPhotos(): MomentPhoto[] {
-  const all = toMomentPhotos(scenes);
-  return featuredFiles.map((file) => {
-    const found = all.find((item) => item.id === file);
-    if (!found) throw new Error(`사진첩에 없는 대표 사진: ${file}`);
-    return found;
-  });
 }

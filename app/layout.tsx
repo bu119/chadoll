@@ -3,7 +3,6 @@ import { Jost } from "next/font/google";
 import localFont from "next/font/local";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
-import { BackToTop } from "@/components/ui/BackToTop";
 import { pageMetadata } from "@/lib/metadata";
 import { getSiteUrl, site } from "@/lib/site";
 import "./globals.css";
@@ -43,11 +42,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ko" className={`${suit.variable} ${jost.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col font-sans text-lg leading-[1.75]">
+      <body className="flex min-h-full flex-col font-sans text-lg leading-[1.7] md:text-[19px]">
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
-        <BackToTop />
       </body>
     </html>
   );

@@ -53,10 +53,27 @@ export function getTakenDate(taken: string): TakenDate {
   return { year, month, age: ageIn(year, month), months };
 }
 
-/** 우리 집에 온 날과 그때 나이(생후 N개월). chadol.adoptedOn 에서 계산한다. */
-export function getAdoption(): { year: number; month: number; day: number; months: number } {
-  const { year, month, day } = parseDate(chadol.adoptedOn);
-  return { year, month, day, months: getTakenDate(chadol.adoptedOn).months };
+const ones = ["", "한", "두", "세", "네", "다섯", "여섯", "일곱", "여덟", "아홉"];
+
+/** 나이를 우리말 숫자로 (1 → "한", 12 → "열두", 20 → "스무"). 30 이상은 숫자 그대로. */
+export function koreanAge(n: number): string {
+  if (n < 10) return ones[n];
+  if (n < 20) return `열${ones[n - 10]}`;
+  if (n === 20) return "스무";
+  if (n < 30) return `스물${ones[n - 20]}`;
+  return String(n);
+}
+
+/** 사진 찍은 달의 나이를 말로 ("생후 8개월", "열두 살") */
+export function getAgeLabel(taken: string): string {
+  const { age, months } = getTakenDate(taken);
+  return age === 0 ? `생후 ${months}개월` : `${koreanAge(age)} 살`;
+}
+
+/** 찍은 달을 말로 ("2026년 12월") */
+export function getMonthLabel(taken: string): string {
+  const { year, month } = getTakenDate(taken);
+  return `${year}년 ${month}월`;
 }
 
 /** 겨울(한국 날짜로 12월 1일 ~ 2월 말일)인지. 표지에 눈을 내릴 때 쓴다. */
@@ -70,11 +87,4 @@ export function getDaysTogether(now: Date = new Date()): number {
   const today = toDayNumber(getSeoulDate(now));
   const start = toDayNumber(parseDate(chadol.adoptedOn));
   return today - start + 1;
-}
-
-/** 사진 찍은 달("2021-11")에 함께한 일수. 날짜를 몰라 그 달 15일로 보고, 우리 집에 오기 전이면 1일째로 둔다. */
-export function getDaysTogetherAt(taken: string): number {
-  const [year, month] = taken.split("-").map(Number);
-  const start = toDayNumber(parseDate(chadol.adoptedOn));
-  return Math.max(1, toDayNumber({ year, month, day: 15 }) - start + 1);
 }

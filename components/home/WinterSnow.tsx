@@ -59,7 +59,7 @@ const piles = [
 /**
  * 겨울에만 표지 사진 칸 안에 눈이 한 번 내리고, 차돌이 머리 위에 눈이 쌓인 채 남는다.
  * 정적 페이지라 서버에서는 아무것도 그리지 않고, 브라우저에서 오늘 날짜로 겨울인지 판단한다.
- * 사진 칸(object-cover 로 채운 사진)과 같은 크기의 relative 부모 안에 넣는다. 칸 비율이 무엇이든 위치가 맞는다.
+ * 사진 칸(object-cover object-top 으로 채운 사진)과 같은 크기의 relative 부모 안에 넣는다. 칸 비율이 무엇이든 위치가 맞는다.
  */
 export function WinterSnow() {
   const winter = useSyncExternalStore(subscribe, () => isWinterSeason(), () => false);
@@ -100,8 +100,8 @@ export function WinterSnow() {
         </div>
       ))}
 
-      {/* 원본 사진(1200×1600)과 같은 좌표의 레이어. slice 는 사진의 object-cover 와 같은 방식으로 잘려서 칸 비율이 달라도 위치가 맞는다. */}
-      <svg viewBox="0 0 1200 1600" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full">
+      {/* 원본 사진(1200×1600)과 같은 좌표의 레이어. slice 는 사진의 object-cover object-top 과 같은 방식으로 잘려서 칸 비율이 달라도 위치가 맞는다. */}
+      <svg viewBox="0 0 1200 1600" preserveAspectRatio="xMidYMin slice" className="absolute inset-0 h-full w-full">
         <defs>
           {/* 쌓인 눈의 테두리를 잘게 흐트러뜨려 눈 알갱이처럼 보이게 한다. 가로로 더 촘촘해서 털 결과 어울린다. */}
           <filter id="snow-rough" x="-10%" y="-30%" width="120%" height="160%">
