@@ -8,16 +8,18 @@ import { getPhoto, getSceneGroup } from "@/lib/gallery";
 export function Friends() {
   const count = getSceneGroup("friends")?.photos.length ?? 0;
   return (
-    <section className="wrap mt-28 md:mt-44">
+    <section className="wrap mt-24 md:mt-44">
       <SectionHead title="차돌이의 친구들">
         <MoreLink href="/moments/friends">{`친구들 사진 ${count}장 보기`}</MoreLink>
       </SectionHead>
-      <ul className="grid gap-8 md:grid-cols-3 md:gap-6">
+      <ul className="grid gap-5 md:grid-cols-3 md:gap-6">
         {friends.map((friend) => (
-          <li key={friend.name}>
-            <Photo photo={getPhoto(friend.photo)} ratio="1/1" sizes="(min-width: 860px) 32vw, 100vw" />
-            <h3 className="mt-3 text-[22px] font-semibold leading-snug tracking-[-0.02em] md:text-[25px]">{friend.name}</h3>
-            <p>{friend.text}</p>
+          <li key={friend.name} className="max-md:grid max-md:grid-cols-[2fr_3fr] max-md:items-center max-md:gap-4">
+            <Photo photo={getPhoto(friend.photo)} ratio="1/1" sizes="(min-width: 860px) 32vw, 40vw" />
+            <div>
+              <h3 className="text-[22px] font-semibold leading-snug tracking-[-0.02em] md:mt-3 md:text-[25px]">{friend.name}</h3>
+              <p className="mt-1">{friend.text}</p>
+            </div>
           </li>
         ))}
       </ul>
