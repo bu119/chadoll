@@ -49,6 +49,9 @@ export function DiaryList({ items }: { items: DiaryListItem[] }) {
 
       {lead ? (
         <div key={lead.slug} className="mt-7 md:mt-10">
+          <p className="mb-3 text-[22px] font-semibold leading-snug tracking-[-0.02em] md:mb-5 md:text-[28px]">
+            {filter === "전체" ? "가장 최근 일기" : `가장 최근 ${filter} 일기`}
+          </p>
           {lead.lead}
         </div>
       ) : null}
