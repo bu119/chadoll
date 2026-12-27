@@ -49,8 +49,6 @@ export type Trait = {
   title: string;
   /** /about 에 쓰는 이야기 */
   text: string;
-  /** 이 모습이 잘 드러난 일기(slug) */
-  diary: string;
 };
 
 /** "차돌이는요"에서 사진과 짝지어 보여주는 소개 다섯 가지. 대표 별명인 간식 사냥꾼을 맨 앞에 둔다.
@@ -61,31 +59,26 @@ export function getTraits(): Trait[] {
       id: "snack",
       title: "간식 사냥꾼",
       text: "큰 간식을 받으면 그 자리에서 먹지 않고, 집까지 물고 가서 안전하게 먹어요.",
-      diary: "bone-on-the-road",
     },
     {
       id: "adventure",
       title: "씩씩한 모험가",
       text: "처음 가 보는 길일수록 발걸음이 가벼워져요.",
-      diary: "life-vest-swim",
     },
     {
       id: "cafe",
       title: "카페 단골 손님",
       text: "모험만큼 카페에서 느긋하게 쉬는 시간도 좋아해요.",
-      diary: "counter-nap",
     },
     {
       id: "cat",
       title: "고양이 같은 도도함",
       text: "낯선 사람에겐 눈길도 잘 안 줘요. 그래도 간식 앞에선 금방 마음을 열어요.",
-      diary: "red-ribbon",
     },
     {
       id: "smart",
       title: "척하면 척",
       text: "말을 걸면 눈을 빤히 보며 고개를 갸우뚱해요. \"다음에 간식 줄게\"라는 말은 절대 잊지 않아요.",
-      diary: "sit-under-trees",
     },
   ];
 }
