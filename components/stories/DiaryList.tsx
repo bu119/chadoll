@@ -4,27 +4,25 @@ import { useState, type ReactNode } from "react";
 import { chipClass } from "@/components/ui/Chip";
 import { diaryCategories, type DiaryCategory } from "@/content/diary";
 
-type DiaryListProps = {
-  /** 해마다 묶은 일기. 카드는 서버에서 그려 넘긴다. */
-  years: { year: string; items: { slug: string; category: DiaryCategory; wide: boolean; card: ReactNode }[] }[];
-};
+/** 일기 한 편. 맨 위에 크게 놓을 모습(lead)과 한 줄 모습(row)을 서버에서 그려 넘긴다. */
+export type DiaryListItem = { slug: string; year: string; category: DiaryCategory; lead: ReactNode; row: ReactNode };
 
 const filters = ["전체", ...diaryCategories] as const;
 
-/** 일기 목록과 분류 고르기. 처음에는 모두 보이고, 분류를 고르면 그 일기만 남긴다. */
-export function DiaryList({ years }: DiaryListProps) {
+/** 일기 목록. 가장 새 일기를 크게 펼치고, 나머지는 해마다 묶어 한 줄씩 놓는다. 분류를 고르면 그 일기만 같은 방식으로 놓는다. */
+export function DiaryList({ items }: { items: DiaryListItem[] }) {
   const [filter, setFilter] = useState<(typeof filters)[number]>("전체");
-  const shown = years
-    .map(({ year, items }) => ({ year, items: items.filter((item) => filter === "전체" || item.category === filter) }))
-    .filter(({ items }) => items.length > 0);
-  const count = shown.reduce((sum, { items }) => sum + items.length, 0);
+  const shown = items.filter((item) => filter === "전체" || item.category === filter);
+  const [lead, ...others] = shown;
+  const years = [...new Set(others.map((item) => item.year))];
 
   return (
     <>
+      {/* 휴대폰에서도 다섯 개가 한눈에 보이게 폭을 나눠 갖는다. */}
       <div
         role="group"
         aria-label="일기 분류"
-        className="-mx-5 flex gap-2 overflow-x-auto px-5 py-1 [scrollbar-width:none] md:mx-0 md:px-0"
+        className="-mx-5 flex gap-1.5 overflow-x-auto px-5 py-1 [scrollbar-width:none] md:mx-0 md:gap-2 md:px-0"
       >
         {filters.map((name) => (
           <button
@@ -32,27 +30,33 @@ export function DiaryList({ years }: DiaryListProps) {
             type="button"
             aria-pressed={filter === name}
             onClick={() => setFilter(name)}
-            className={chipClass(filter === name)}
+            className={`${chipClass(filter === name)} max-md:flex-1 max-md:justify-center max-md:px-2.5`}
           >
             {name}
           </button>
         ))}
       </div>
       <p className="sr-only" aria-live="polite">
-        일기 {count}편
+        일기 {shown.length}편
       </p>
 
-      {shown.map(({ year, items }) => (
-        <section key={year} className="mt-5 pt-11 md:mt-10 md:grid md:grid-cols-[3fr_9fr] md:gap-6 md:pt-14">
-          <h2 className="mb-5 self-start font-serif text-[64px] font-light leading-none tracking-[-0.03em] lining-nums md:sticky md:top-8 md:text-[min(7.4vw,104px)]">
+      {lead ? (
+        <div key={lead.slug} className="mt-7 md:mt-10">
+          {lead.lead}
+        </div>
+      ) : null}
+
+      {years.map((year) => (
+        <section key={year} className="mt-14 md:mt-24 md:grid md:grid-cols-[3fr_9fr] md:gap-6">
+          <h2 className="mb-4 self-start font-serif text-[44px] font-light leading-none tracking-[-0.02em] lining-nums md:sticky md:top-8 md:text-[min(6vw,84px)]">
             {year}
           </h2>
-          <ul className="grid grid-flow-dense gap-12 md:grid-cols-2 md:gap-x-6 md:gap-y-[72px]">
-            {items.map((item) => (
-              <li key={item.slug} className={item.wide ? "md:col-span-2" : ""}>
-                {item.card}
-              </li>
-            ))}
+          <ul className="border-b border-apricot">
+            {others
+              .filter((item) => item.year === year)
+              .map((item) => (
+                <li key={item.slug}>{item.row}</li>
+              ))}
           </ul>
         </section>
       ))}

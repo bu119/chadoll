@@ -15,11 +15,11 @@ export function RecentDiaries() {
       </SectionHead>
       <div className="grid gap-11 md:grid-cols-12 md:gap-6">
         <div className="md:col-span-8">
-          <DiaryCard diary={latest} wide />
+          <DiaryCard diary={latest} lead />
         </div>
         <div className="grid content-between gap-11 md:col-span-3 md:col-start-10 md:gap-9">
           {others.map((diary) => (
-            <DiaryCard key={diary.slug} diary={diary} square />
+            <DiaryCard key={diary.slug} diary={diary} />
           ))}
         </div>
       </div>

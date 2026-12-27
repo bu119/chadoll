@@ -1,5 +1,6 @@
-import { DiaryCard } from "@/components/stories/DiaryCard";
+import { DiaryLead } from "@/components/stories/DiaryLead";
 import { DiaryList } from "@/components/stories/DiaryList";
+import { DiaryRow } from "@/components/stories/DiaryRow";
 import { PageTitle } from "@/components/ui/PageTitle";
 import { getDiaries } from "@/lib/diary";
 import { pageMetadata } from "@/lib/metadata";
@@ -11,19 +12,18 @@ export const metadata = pageMetadata({
 });
 
 export default function StoriesPage() {
-  const byYear = Map.groupBy(getDiaries(), (diary) => diary.date.slice(0, 4));
-  const years = [...byYear].map(([year, diaries]) => ({
-    year,
-    items: diaries.map((diary) => {
-      const wide = diary.photos.length > 1;
-      return { slug: diary.slug, category: diary.category, wide, card: <DiaryCard diary={diary} wide={wide} /> };
-    }),
+  const items = getDiaries().map((diary) => ({
+    slug: diary.slug,
+    year: diary.date.slice(0, 4),
+    category: diary.category,
+    lead: <DiaryLead diary={diary} />,
+    row: <DiaryRow diary={diary} />,
   }));
 
   return (
     <div className="wrap">
       <PageTitle title="차돌이의 일기장">간식 사냥꾼 차돌이가 직접 쓰는 하루예요.</PageTitle>
-      <DiaryList years={years} />
+      <DiaryList items={items} />
     </div>
   );
 }

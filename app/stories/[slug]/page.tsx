@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PhotoButton, PhotoViewer } from "@/components/moments/PhotoViewer";
 import { ShareButton } from "@/components/stories/ShareButton";
+import { MoreLink } from "@/components/ui/MoreLink";
 import { photoShape } from "@/components/ui/Photo";
 import { getAgeLabel, getMonthLabel } from "@/lib/date";
 import { getDiaries, getDiary, getNeighborDiaries, type Diary } from "@/lib/diary";
@@ -25,12 +26,6 @@ export async function generateMetadata({ params }: PageProps<"/stories/[slug]">)
     path: `/stories/${slug}`,
     image: getDiaryShareImage(slug),
   });
-}
-
-/** 사진 수에 따라 한 줄을 다 쓰는 사진: 첫 사진과, 넉 장처럼 끝에 한 장이 남을 때 마지막 사진 */
-function spansRow(index: number, count: number): boolean {
-  if (count === 2) return false;
-  return index === 0 || (count % 2 === 0 && index === count - 1);
 }
 
 function NeighborLink({ diary, label }: { diary: Diary; label: string }) {
@@ -60,15 +55,19 @@ export default async function StoryPage({ params }: PageProps<"/stories/[slug]">
   const diary = getDiary(slug);
   if (!diary) notFound();
 
+  const [cover, ...others] = diary.photos;
   const { older, newer } = getNeighborDiaries(slug);
   const instagram = getInstagramFor(diary.category);
 
   return (
     <PhotoViewer photos={diary.photos.map((photo) => ({ ...photo, set: diary.title }))}>
-      {/* 휴대폰: 제목, 사진, 글. 데스크톱: 왼쪽에 제목과 글이 따라 내려오고 오른쪽에 사진. */}
+      {/* 휴대폰: 제목, 첫 사진, 글, 나머지 사진, 버튼. 사진이 많아도 글을 먼저 읽게 한다. 데스크톱: 왼쪽에 제목과 글이 따라 내려오고 오른쪽에 사진. */}
       <article className="wrap grid gap-6 pt-6 md:grid-cols-[5fr_7fr] md:gap-[72px] md:pt-11">
         <div className="max-md:contents md:sticky md:top-12 md:self-start">
           <div className="max-md:order-1 md:mb-7">
+            <MoreLink href="/stories" className="mb-2 md:mb-5">
+              일기 목록
+            </MoreLink>
             <p className="text-[17px] text-shade">
               {getMonthLabel(diary.date)} · {diary.category} · {getAgeLabel(diary.date)}
             </p>
@@ -76,13 +75,13 @@ export default async function StoryPage({ params }: PageProps<"/stories/[slug]">
               {diary.title}
             </h1>
           </div>
-          <div className="max-md:order-3">
-            <div className="max-w-[23em] space-y-4 text-xl leading-[1.85] md:text-[22px]">
-              {diary.body.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-            <div className="mt-7 flex flex-wrap gap-2.5">
+          <div className="max-w-[23em] space-y-4 text-xl leading-[1.85] max-md:order-3 md:text-[22px]">
+            {diary.body.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+          <div className="max-md:order-5">
+            <div className="flex md:mt-7 flex-wrap gap-2.5">
               <ShareButton title={diary.title} />
               {instagram ? (
                 <a
@@ -98,17 +97,30 @@ export default async function StoryPage({ params }: PageProps<"/stories/[slug]">
             </div>
           </div>
         </div>
-          <div className="grid grid-cols-2 content-start gap-2 max-md:order-2 md:gap-3.5">
-            {diary.photos.map((photo, i) => (
-              <PhotoButton
-                key={photo.id}
-                photo={photo}
-                preload={i === 0}
-                sizes={spansRow(i, diary.photos.length) ? "(min-width: 860px) 54vw, 100vw" : "(min-width: 860px) 27vw, 50vw"}
-                className={`aspect-[3/4] ${spansRow(i, diary.photos.length) ? "col-span-2" : ""}`}
-              />
-            ))}
-          </div>
+        <div className="grid content-start gap-3.5 max-md:contents">
+          <PhotoButton
+            photo={cover}
+            preload
+            sizes="(min-width: 860px) 54vw, 100vw"
+            className="aspect-[3/4] max-md:order-2"
+          />
+          {others.length > 0 ? (
+            <div className="grid grid-cols-2 gap-2 max-md:order-4 md:gap-3.5">
+              {others.map((photo, i) => {
+                // 홀수로 남는 마지막 사진은 한 줄을 다 쓴다.
+                const wide = others.length % 2 === 1 && i === others.length - 1;
+                return (
+                  <PhotoButton
+                    key={photo.id}
+                    photo={photo}
+                    sizes={wide ? "(min-width: 860px) 54vw, 100vw" : "(min-width: 860px) 27vw, 50vw"}
+                    className={`aspect-[3/4] ${wide ? "col-span-2" : ""}`}
+                  />
+                );
+              })}
+            </div>
+          ) : null}
+        </div>
       </article>
 
       <nav aria-label="다른 일기" className="wrap mt-20 grid md:mt-32 md:grid-cols-2 md:gap-6">
