@@ -12,7 +12,7 @@ export type GrowthFrame = { photo: Photo; year: number; age: string; note: strin
 
 type StepButtonProps = { label: string; direction: "back" | "forward"; disabled: boolean; onClick: () => void };
 
-/** 한 장씩 넘기는 둥근 버튼. 끝에서도 초점을 잃지 않게 disabled 대신 aria-disabled 를 쓴다. */
+/** 한 장씩 넘기는 버튼. 손잡이보다 눈에 띄지 않게 꺾쇠만 두고, 누르는 자리는 48px 로 넓힌다. 끝에서도 초점을 잃지 않게 disabled 대신 aria-disabled 를 쓴다. */
 function StepButton({ label, direction, disabled, onClick }: StepButtonProps) {
   return (
     <button
@@ -20,7 +20,7 @@ function StepButton({ label, direction, disabled, onClick }: StepButtonProps) {
       aria-label={label}
       aria-disabled={disabled}
       onClick={disabled ? undefined : onClick}
-      className="press inline-flex size-12 items-center justify-center rounded-full border-[1.5px] border-moss hover:bg-honey aria-disabled:cursor-default aria-disabled:border-apricot aria-disabled:text-apricot aria-disabled:hover:bg-transparent"
+      className="press inline-flex size-12 items-center justify-center rounded-full text-shade hover:text-ink aria-disabled:cursor-default aria-disabled:text-apricot"
     >
       <svg
         viewBox="0 0 24 24"
@@ -70,7 +70,7 @@ export function GrowingUp({ frames }: { frames: GrowthFrame[] }) {
         <p className="font-serif text-[72px] font-light leading-none lining-nums tabular-nums md:text-[150px]">{frame.year}</p>
         <p className="text-[38px] font-bold leading-tight tracking-[-0.03em] md:text-[52px]">{frame.age}</p>
         <p>{frame.note}</p>
-        <div className="mt-5 grid grid-cols-[auto_1fr_auto] items-center gap-x-3 md:mt-14 md:gap-x-4">
+        <div className="mt-5 grid grid-cols-[auto_1fr_auto] items-center gap-x-1 max-md:-mx-3 md:-ml-3 md:mt-14">
           <StepButton label="더 어릴 때" direction="back" disabled={index === 0} onClick={() => setIndex(index - 1)} />
           <div className="relative h-14">
             <LeashLine className="absolute top-[19px]" />
