@@ -4,12 +4,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PhotoButton, PhotoViewer } from "@/components/moments/PhotoViewer";
 import { ShareButton } from "@/components/stories/ShareButton";
-import { MoreLink } from "@/components/ui/MoreLink";
 import { photoShape } from "@/components/ui/Photo";
-import { SectionHead } from "@/components/ui/SectionHead";
-import { getAgeLabel, getMonthLabel, getTakenDate } from "@/lib/date";
+import { getAgeLabel, getMonthLabel } from "@/lib/date";
 import { getDiaries, getDiary, getNeighborDiaries, type Diary } from "@/lib/diary";
-import { ageHref, getDiaryShareImage, getMomentsByAge } from "@/lib/gallery";
+import { getDiaryShareImage } from "@/lib/gallery";
 import { pageMetadata } from "@/lib/metadata";
 import { getInstagramFor } from "@/lib/site";
 
@@ -64,18 +62,9 @@ export default async function StoryPage({ params }: PageProps<"/stories/[slug]">
 
   const { older, newer } = getNeighborDiaries(slug);
   const instagram = getInstagramFor(diary.category);
-  const ageGroup = getMomentsByAge(getTakenDate(diary.date).age);
-  const inDiary = new Set(diary.photos.map((photo) => photo.id));
-  const near = ageGroup?.photos.filter((photo) => !inDiary.has(photo.id)).slice(0, 4) ?? [];
 
   return (
-    // 크게 보기 창은 한 페이지에 하나만 둔다(주소의 ?photo= 를 창 하나가 맡는다). 묶음이 달라 일기 사진과 무렵 사진은 따로 넘어간다.
-    <PhotoViewer
-      photos={[
-        ...diary.photos.map((photo) => ({ ...photo, set: diary.title })),
-        ...near.map((photo) => ({ ...photo, set: `${ageGroup?.title} 무렵` })),
-      ]}
-    >
+    <PhotoViewer photos={diary.photos.map((photo) => ({ ...photo, set: diary.title }))}>
       {/* 휴대폰: 제목, 사진, 글. 데스크톱: 왼쪽에 제목과 글이 따라 내려오고 오른쪽에 사진. */}
       <article className="wrap grid gap-6 pt-6 md:grid-cols-[5fr_7fr] md:gap-[72px] md:pt-11">
         <div className="max-md:contents md:sticky md:top-12 md:self-start">
@@ -121,24 +110,6 @@ export default async function StoryPage({ params }: PageProps<"/stories/[slug]">
             ))}
           </div>
       </article>
-
-      {ageGroup && near.length > 0 ? (
-        <section className="wrap mt-24 md:mt-44">
-          <SectionHead title={`${ageGroup.title} 무렵의 차돌이`}>
-            <MoreLink href={ageHref(ageGroup)}>{`${ageGroup.title} 사진 ${ageGroup.photos.length}장 보기`}</MoreLink>
-          </SectionHead>
-            <div className="grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-3.5">
-              {near.map((photo) => (
-                <PhotoButton
-                  key={photo.id}
-                  photo={photo}
-                  sizes="(min-width: 860px) 25vw, 50vw"
-                  className="aspect-[3/4]"
-                />
-              ))}
-            </div>
-        </section>
-      ) : null}
 
       <nav aria-label="다른 일기" className="wrap mt-20 grid md:mt-32 md:grid-cols-2 md:gap-6">
         {older ? <NeighborLink diary={older} label="이전 일기" /> : null}
