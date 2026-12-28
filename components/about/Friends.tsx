@@ -12,10 +12,10 @@ export function Friends() {
       <SectionHead title="차돌이의 친구들">
         <MoreLink href="/moments/friends">{`친구들 사진 ${count}장 보기`}</MoreLink>
       </SectionHead>
-      <ul className="grid gap-5 md:grid-cols-3 md:gap-6">
+      <ul className="grid gap-5 md:grid-cols-4 md:gap-6">
         {friends.map((friend) => (
           <li key={friend.name} className="max-md:grid max-md:grid-cols-[2fr_3fr] max-md:items-center max-md:gap-4">
-            <Photo photo={getPhoto(friend.photo)} ratio="1/1" sizes="(min-width: 860px) 32vw, 40vw" />
+            <Photo photo={getPhoto(friend.photo)} ratio="1/1" sizes="(min-width: 860px) 24vw, 40vw" />
             <div>
               <h3 className="text-[22px] font-semibold leading-snug tracking-[-0.02em] md:mt-3 md:text-[25px]">{friend.name}</h3>
               <p className="mt-1">{friend.text}</p>
