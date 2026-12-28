@@ -88,10 +88,9 @@ export default async function StoryPage({ params }: PageProps<"/stories/[slug]">
                   href={instagram.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`차돌이 ${instagram.label} (새 탭에서 열림)`}
                   className="btn-line max-md:flex-1 max-md:px-2.5"
                 >
-                  {instagram.label} 보기
+                  {instagram.label} 보기<span className="sr-only"> (새 탭에서 열림)</span>
                 </a>
               ) : null}
             </div>

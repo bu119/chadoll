@@ -44,6 +44,8 @@ export function TopicPreview({ group, first = false }: { group: SceneGroup; firs
           <PhotoButton
             key={photo.id}
             photo={photo}
+            // 첫 주제의 큰 사진은 첫 화면에 보인다.
+            preload={first && i === 0}
             sizes={
               i === 0 && lead ? "(min-width: 1376px) 640px, (min-width: 860px) 50vw, 100vw" : "(min-width: 1376px) 318px, (min-width: 860px) 25vw, 50vw"
             }

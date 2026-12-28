@@ -35,7 +35,8 @@ export function Photo({ photo, sizes, ratio = "3/4", caption, preload = false, c
           src={photo.src}
           alt={photo.alt}
           fill
-          preload={preload}
+          loading={preload ? "eager" : undefined}
+        fetchPriority={preload ? "high" : undefined}
           sizes={sizes}
           className={photo.focus === "top" ? "object-cover object-top" : "object-cover"}
         />

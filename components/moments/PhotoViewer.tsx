@@ -327,7 +327,8 @@ export function PhotoButton({ photo, sizes, preload = false, className = "" }: P
         src={photo.src}
         alt={photo.alt}
         fill
-        preload={preload}
+        loading={preload ? "eager" : undefined}
+        fetchPriority={preload ? "high" : undefined}
         sizes={sizes}
         className={`${photo.focus === "top" ? "object-cover object-top" : "object-cover"} transition-transform duration-500 ease-soft motion-safe:group-hover:scale-[1.02]`}
       />
