@@ -32,14 +32,14 @@ export const chadol = {
   birth: { year: 2014, month: 4 },
   /** 우리 집에 온 날 (YYYY-MM-DD) */
   adoptedOn: "2014-07-24",
-  nicknames: ["간식 사냥꾼", "선비", "신사"],
-  personality: "늘 의젓하고 점잖아서 동네에서는 '신사'로 통해요.",
+  nicknames: ["간식 사냥꾼", "신사"],
+  personality: "의젓하고 점잖아서 동네에서는 '신사'로 통해요.",
   /** 성격 밑에 붙는 한 줄 */
   temper: "조용히, 천천히 다가오는 친구를 좋아해요.",
   likes: ["간식", "산책", "새로운 곳 탐험", "카페에서 쉬기"],
-  dislikes: ["눈앞에서 뛰어다니는 강아지"],
+  dislikes: ["우당탕탕 뛰면서 까부는 강아지"],
   /** 싫어하는 것 옆에 작게 붙는 말. 강아지 대신 견주에게 따지는 신사다. */
-  dislikesNote: "시끄럽게 굴면 견주에게 한마디 해요",
+  dislikesNote: "그럴 땐 견주에게 한마디 해요.",
 } as const;
 
 export type TraitId = "snack" | "adventure" | "cafe" | "cat" | "smart";
@@ -63,17 +63,17 @@ export function getTraits(): Trait[] {
     {
       id: "adventure",
       title: "씩씩한 모험가",
-      text: "처음 가 보는 길일수록 발걸음이 가벼워져요.",
+      text: "새로운 길에 들어서면 신이 나서 엉덩이를 실룩실룩, 뚱땅뚱땅 잘도 걸어요.",
     },
     {
       id: "cafe",
       title: "카페 단골 손님",
-      text: "모험만큼 카페에서 느긋하게 쉬는 시간도 좋아해요.",
+      text: "열심히 걷다 힘들면 한 번이라도 가 본 카페 앞에 멈춰 서요. 푹 쉬고 나면 다시 산책을 시작해요.",
     },
     {
       id: "cat",
       title: "고양이 같은 도도함",
-      text: "낯선 사람에겐 눈길도 잘 안 줘요. 그래도 간식 앞에선 금방 마음을 열어요.",
+      text: "낯선 사람은 본체만체하지만, 간식을 꺼내면 마음의 문이 스르르 열려요.",
     },
     {
       id: "smart",
