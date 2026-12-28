@@ -52,7 +52,7 @@ export function GrowingUp({ frames }: { frames: GrowthFrame[] }) {
   if (!frame || !first || !last) return null;
 
   return (
-    <div className="mt-7 grid gap-5 md:grid-cols-[5fr_6fr] md:items-center md:gap-[72px]">
+    <div className="mt-5 grid gap-3 md:mt-7 md:grid-cols-[5fr_6fr] md:items-center md:gap-[72px]">
       <div className={`relative aspect-[3/4] ${photoShape}`}>
         {frames.map((item, i) => (
           <Image
@@ -66,11 +66,16 @@ export function GrowingUp({ frames }: { frames: GrowthFrame[] }) {
           />
         ))}
       </div>
-      <div>
-        <p className="font-serif text-[72px] font-light leading-none lining-nums tabular-nums md:text-[150px]">{frame.year}</p>
-        <p className="text-[38px] font-bold leading-tight tracking-[-0.03em] md:text-[52px]">{frame.age}</p>
-        <p>{frame.note}</p>
-        <div className="mt-5 grid grid-cols-[auto_1fr_auto] items-center gap-x-1 max-md:-mx-3 md:-ml-3 md:mt-14">
+      {/* 휴대폰은 사진 바로 아래에 손잡이를 두어 사진과 한 화면에 들어오게 하고, 해와 나이는 그 아래 한 줄로 적는다. */}
+      <div className="flex flex-col md:block">
+        <div className="max-md:order-2 max-md:mt-4">
+          <div className="flex items-baseline gap-x-3 md:block">
+            <p className="font-serif text-[44px] font-light leading-none lining-nums tabular-nums md:text-[150px]">{frame.year}</p>
+            <p className="text-[30px] font-bold leading-tight tracking-[-0.03em] md:text-[52px]">{frame.age}</p>
+          </div>
+          <p className="max-md:mt-1">{frame.note}</p>
+        </div>
+        <div className="grid grid-cols-[auto_1fr_auto] items-center gap-x-1 max-md:-mx-3 max-md:order-1 md:-ml-3 md:mt-14">
           <StepButton label="더 어릴 때" direction="back" disabled={index === 0} onClick={() => setIndex(index - 1)} />
           <div className="relative h-14">
             <LeashLine className="absolute top-[19px]" />
@@ -96,7 +101,7 @@ export function GrowingUp({ frames }: { frames: GrowthFrame[] }) {
             <span>{last.year}</span>
           </div>
         </div>
-        <MoreLink href={frame.href} className="mt-3.5">
+        <MoreLink href={frame.href} className="mt-3.5 self-start max-md:order-3">
           이 무렵 사진 보기
         </MoreLink>
       </div>
