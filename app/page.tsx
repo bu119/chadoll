@@ -18,7 +18,7 @@ export default function HomePage() {
       <RecentDiaries />
       <SameMonth />
       <section className="wrap mt-24 md:mt-44">
-        <SectionHead title="사진 속 차돌이">
+        <SectionHead title="사진에 담은 차돌이">
           <MoreLink href="/moments">사진 모두 보기</MoreLink>
         </SectionHead>
         <AlbumIndex
