@@ -394,9 +394,9 @@ export const diaryEntries: DiaryEntry[] = [
   },
   {
     slug: "sea-in-red-harness",
-    title: "빨간 하네스를 하고 간 바다",
+    title: "바다는 신기하다",
     category: "여행",
-    body: ["모래밭에 앉아 바다를 봤다. 아주 큰 물그릇이었다."],
+    body: ["모래밭에 앉아 바다를 봤다. 아주 큰 물그릇이었다. 바다는 신기하다."],
     photos: ["gallery-92", "gallery-93"],
   },
   {
@@ -408,23 +408,23 @@ export const diaryEntries: DiaryEntry[] = [
   },
   {
     slug: "lakeside-deck",
-    title: "호숫가 데크",
+    title: "호숫길 한 바퀴",
     category: "산책",
-    body: ["물이 보이는 길을 걸었다. 바람이 시원해서 눈을 감고 한참 맡았다."],
+    body: ["호수를 따라 빙 둘러 걸었다. 물 냄새, 풀 냄새, 바람 냄새까지 다 맡았다. 혀가 쏙 나올 만큼 신난다!"],
     photos: ["gallery-140", "gallery-141", "gallery-142"],
   },
   {
     slug: "terrace-wind",
-    title: "테라스에 분 바람",
+    title: "분위기 있는 옆모습",
     category: "일상",
-    body: ["카페 테라스에 앉았더니 바람이 귀를 넘겨 주었다. 가만히 있어도 멋이 났다."],
+    body: ["카페 테라스에 앉아 먼 곳을 바라봤다. 바람에 귀털이 살랑살랑. 오늘 나, 좀 분위기 있는데?"],
     photos: ["gallery-91"],
   },
   {
     slug: "dotted-bag",
-    title: "땡땡이 가방 안에서",
+    title: "아늑한 가방",
     category: "일상",
-    body: ["가방 밖으로 얼굴만 내밀었다. 어디로 가는지 보려고 했는데 가방이 너무 아늑했다."],
+    body: ["가방에 뭐가 들었는지 보려고 했는데 가방이 너무 아늑했다. 눈이 스르르 감긴다."],
     photos: ["gallery-87"],
   },
   {
