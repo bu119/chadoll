@@ -47,13 +47,19 @@ export function GrowingUp({ frames }: { frames: GrowthFrame[] }) {
   const lastIndex = frames.length - 1;
   const [index, setIndex] = useState(0);
   const frame = frames[index];
-  const first = frames[0];
-  const last = frames[lastIndex];
-  if (!frame || !first || !last) return null;
+  if (!frame) return null;
 
   return (
-    <div className="mt-5 grid gap-3 md:mt-7 md:grid-cols-[5fr_6fr] md:items-center md:gap-[72px]">
-      <div className={`relative aspect-[3/4] ${photoShape}`}>
+    <div className="mt-6 grid md:mt-7 md:grid-cols-[5fr_6fr] md:gap-x-[72px]">
+      {/* 휴대폰은 해 · 나이 → 사진 → 손잡이 순서라 사진과 손잡이가 한 화면에 들어오고, 손잡이 아래에는 설명을 두지 않는다. 메모는 자리가 넉넉한 데스크톱에만 둔다. */}
+      <div className="mb-3 md:col-start-2 md:row-start-1 md:mb-0 md:self-end">
+        <div className="flex items-baseline gap-x-2.5 md:block">
+          <p className="font-serif text-[36px] font-light leading-none lining-nums tabular-nums md:text-[150px]">{frame.year}</p>
+          <p className="text-2xl font-bold leading-tight tracking-[-0.03em] md:text-[52px]">{frame.age}</p>
+        </div>
+        <p className="max-md:hidden">{frame.note}</p>
+      </div>
+      <div className={`relative aspect-[3/4] md:col-start-1 md:row-span-2 md:row-start-1 ${photoShape}`}>
         {frames.map((item, i) => (
           <Image
             key={item.photo.id}
@@ -66,16 +72,8 @@ export function GrowingUp({ frames }: { frames: GrowthFrame[] }) {
           />
         ))}
       </div>
-      {/* 휴대폰은 사진 바로 아래에 손잡이를 두어 사진과 한 화면에 들어오게 하고, 해와 나이는 그 아래 한 줄로 적는다. */}
-      <div className="flex flex-col md:block">
-        <div className="max-md:order-2 max-md:mt-4">
-          <div className="flex items-baseline gap-x-3 md:block">
-            <p className="font-serif text-[44px] font-light leading-none lining-nums tabular-nums md:text-[150px]">{frame.year}</p>
-            <p className="text-[30px] font-bold leading-tight tracking-[-0.03em] md:text-[52px]">{frame.age}</p>
-          </div>
-          <p className="max-md:mt-1">{frame.note}</p>
-        </div>
-        <div className="grid grid-cols-[auto_1fr_auto] items-center gap-x-1 max-md:-mx-3 max-md:order-1 md:-ml-3 md:mt-14">
+      <div className="mt-2 md:col-start-2 md:row-start-2 md:mt-12">
+        <div className="-mx-3 grid grid-cols-[auto_1fr_auto] items-center gap-x-1 md:mr-0">
           <StepButton label="더 어릴 때" direction="back" disabled={index === 0} onClick={() => setIndex(index - 1)} />
           <div className="relative h-14">
             <LeashLine className="absolute top-[19px]" />
@@ -96,12 +94,8 @@ export function GrowingUp({ frames }: { frames: GrowthFrame[] }) {
             disabled={index === lastIndex}
             onClick={() => setIndex(index + 1)}
           />
-          <div aria-hidden="true" className="col-start-2 flex justify-between font-serif text-lg text-shade lining-nums">
-            <span>{first.year}</span>
-            <span>{last.year}</span>
-          </div>
         </div>
-        <MoreLink href={frame.href} className="mt-3.5 self-start max-md:order-3">
+        <MoreLink href={frame.href} className="mt-2 md:mt-3.5">
           이 무렵 사진 보기
         </MoreLink>
       </div>
