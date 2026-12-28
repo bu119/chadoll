@@ -200,7 +200,7 @@ export const diaryEntries: DiaryEntry[] = [
     slug: "pink-hat",
     title: "선물 받은 분홍 모자",
     category: "산책",
-    body: ["누나 친구가 모자를 만들어 선물로 줬다. 손재주가 엄청나다. 얼굴을 감싸는 건 답답하지만 선물이니까 예쁘게 썼다. 써 보니 너무 따뜻하다."],
+    body: ["직접 만든 모자를 선물로 받았다. 나한테 딱 맞는다. 역시 수제는 다르다. 다들 귀엽다고 난리다. 훗, 알고 있다."],
     photos: ["gallery-35"],
   },
   {
