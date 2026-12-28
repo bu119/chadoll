@@ -43,7 +43,7 @@ export const diaryEntries: DiaryEntry[] = [
     slug: "maple-walk",
     title: "단풍길을 걸은 날",
     category: "산책",
-    body: ["빨간 단풍나무와 함께 가을이 왔다. 낙엽은 냄새도 많이 나고, 밟으면 바스락바스락 재밌다. 낙엽 아래에 어떤 보물(떨어진 간식)이 있을지 꼼꼼히 맡아 봐야겠다."],
+    body: ["빨간 단풍나무와 함께 가을이 왔다. 낙엽은 냄새도 많이 나고, 밟으면 바스락바스락 재밌다. 낙엽 아래에 떨어진 간식이 있을지도 모르니 꼼꼼히 맡아 봐야겠다."],
     photos: ["gallery-78", "gallery-148", "gallery-150"],
   },
   {
@@ -85,7 +85,7 @@ export const diaryEntries: DiaryEntry[] = [
     slug: "bone-on-the-road",
     title: "선물 받은 개껌",
     category: "산책",
-    body: ["오늘 개껌을 선물 받았다. 이렇게 큰 건 얼른 집에 가서 천천히 먹어야 한다."],
+    body: ["오늘 개껌을 선물 받았다. 내 입에 딱 맞는 크기다. 누가 골랐는지 센스가 있다."],
     photos: ["gallery-15"],
   },
   {
@@ -219,9 +219,9 @@ export const diaryEntries: DiaryEntry[] = [
   },
   {
     slug: "plaid-mat",
-    title: "돗자리에서 친구 기다리기",
+    title: "기분 최고",
     category: "산책",
-    body: ["돗자리 위에서 친구들을 기다려야지. 누가 맛있는 간식을 들고 올까? 설렌다."],
+    body: ["입이 저절로 벌어진다. 돗자리, 풀밭, 간식 냄새. 이 셋이면 끝이다."],
     photos: ["gallery-77"],
   },
   {
@@ -233,9 +233,9 @@ export const diaryEntries: DiaryEntry[] = [
   },
   {
     slug: "sunset-path",
-    title: "오늘도 기분이 좋다",
+    title: "행복한 하루",
     category: "산책",
-    body: ["햇볕이 따뜻해서 가만히 앉아 있었다. 누나가 부르길래 활짝 웃어 줬다. 오늘도 기분이 너무 좋았다."],
+    body: ["햇볕이 따뜻해서 가만히 앉아 있었다. 누나가 부르길래 활짝 웃어 줬다. 참 행복한 하루다."],
     photos: ["gallery-114", "gallery-73"],
   },
   {
@@ -366,9 +366,9 @@ export const diaryEntries: DiaryEntry[] = [
   },
   {
     slug: "bow-tie",
-    title: "나비넥타이를 한 날",
+    title: "내가 봐도 귀여워",
     category: "일상",
-    body: ["하늘색 나비넥타이를 하고 벤치에 앉았다. 신사는 앉는 자리도 고른다."],
+    body: ["하늘색 나비넥타이가 잘 어울린다. 다들 쳐다보는 게 느껴진다. 역시 귀여움은 숨길 수가 없다."],
     photos: ["gallery-144"],
   },
   {
