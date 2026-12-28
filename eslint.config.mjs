@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // 외부에서 받은 Claude Code 스킬
+    ".claude/**",
   ]),
 ]);
 
