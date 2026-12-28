@@ -63,7 +63,7 @@ export function getTraits(): Trait[] {
     {
       id: "adventure",
       title: "씩씩한 모험가",
-      text: "새로운 길에 들어서면 신이 나서 엉덩이를 실룩실룩, 뚱땅뚱땅 잘도 걸어요.",
+      text: "새로운 길에 들어서면 신이 나서 엉덩이를 씰룩씰룩, 뚱땅뚱땅 잘도 걸어요.",
     },
     {
       id: "cafe",
