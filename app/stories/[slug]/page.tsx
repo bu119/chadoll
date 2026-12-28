@@ -3,8 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PhotoButton, PhotoViewer } from "@/components/moments/PhotoViewer";
+import { BackToList } from "@/components/stories/BackToList";
 import { ShareButton } from "@/components/stories/ShareButton";
-import { BackLink } from "@/components/ui/BackLink";
 import { photoShape } from "@/components/ui/Photo";
 import { getAgeLabel, getMonthLabel } from "@/lib/date";
 import { getDiaries, getDiary, getNeighborDiaries, type Diary } from "@/lib/diary";
@@ -62,7 +62,7 @@ export default async function StoryPage({ params }: PageProps<"/stories/[slug]">
   return (
     <PhotoViewer photos={diary.photos.map((photo) => ({ ...photo, set: diary.title }))}>
       <div className="wrap pt-2 md:pt-6">
-        <BackLink href="/stories">일기 목록</BackLink>
+        <BackToList />
       </div>
       {/* 휴대폰: 제목, 첫 사진, 글, 나머지 사진, 버튼. 사진이 많아도 글을 먼저 읽게 한다. 데스크톱: 왼쪽에 제목과 글이 따라 내려오고 오른쪽에 사진. */}
       <article className="wrap grid gap-6 pt-2 md:grid-cols-[5fr_7fr] md:gap-[72px] md:pt-5">

@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type MouseEvent, type ReactNode } from "react";
 import { chipClass } from "@/components/ui/Chip";
+import { rememberListPosition, takeListPosition } from "@/components/stories/listPosition";
 import { YearNav, yearId } from "@/components/stories/YearNav";
 import { ToTop } from "@/components/ui/ToTop";
 import { diaryCategories, type DiaryCategory } from "@/content/diary";
@@ -24,8 +25,21 @@ export function DiaryList({ items }: { items: DiaryListItem[] }) {
   const [lead, ...others] = shown;
   const years = useMemo(() => [...new Set(shown.slice(1).map((item) => item.year))], [shown]);
 
+  // 다른 화면에서 돌아와 다시 보일 때마다 실행된다. Next.js 가 맨 위로 옮긴 다음에 옮기도록 한 박자 늦춘다.
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      const position = takeListPosition();
+      if (position !== null) window.scrollTo({ top: position, behavior: "instant" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  function onClickCapture(event: MouseEvent<HTMLDivElement>) {
+    if ((event.target as HTMLElement).closest('a[href^="/stories/"]')) rememberListPosition();
+  }
+
   return (
-    <>
+    <div onClickCapture={onClickCapture}>
       {/* 휴대폰에서도 다섯 개가 한눈에 보이게 폭을 나눠 갖는다. */}
       <div
         role="group"
@@ -81,6 +95,6 @@ export function DiaryList({ items }: { items: DiaryListItem[] }) {
         </section>
       ))}
       <ToTop />
-    </>
+    </div>
   );
 }

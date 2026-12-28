@@ -4,6 +4,7 @@ import { RecentDiaries } from "@/components/home/RecentDiaries";
 import { SameMonth } from "@/components/home/SameMonth";
 import { MoreLink } from "@/components/ui/MoreLink";
 import { SectionHead } from "@/components/ui/SectionHead";
+import { ToTop } from "@/components/ui/ToTop";
 import { getSceneGroups } from "@/lib/gallery";
 import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
@@ -25,6 +26,7 @@ export default function HomePage() {
           topics={getSceneGroups().map(({ id, title, photos, cover }) => ({ id, title, count: photos.length, cover }))}
         />
       </section>
+      <ToTop />
     </>
   );
 }

@@ -5,6 +5,7 @@ import { Profile } from "@/components/about/Profile";
 import { Traits } from "@/components/about/Traits";
 import { Photo } from "@/components/ui/Photo";
 import { SectionHead } from "@/components/ui/SectionHead";
+import { ToTop } from "@/components/ui/ToTop";
 import { getTakenDate } from "@/lib/date";
 import { ageHref, farewellPhoto, getGrowthPhotos, getMomentsByAge } from "@/lib/gallery";
 import { pageMetadata } from "@/lib/metadata";
@@ -57,6 +58,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+      <ToTop />
     </>
   );
 }
