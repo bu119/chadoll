@@ -17,7 +17,12 @@ export function Friends() {
           <li key={friend.name} className="max-md:grid max-md:grid-cols-[2fr_3fr] max-md:items-center max-md:gap-4">
             <Photo photo={getPhoto(friend.photo)} ratio="1/1" sizes="(min-width: 860px) 24vw, 40vw" />
             <div>
-              <h3 className="text-[22px] font-semibold leading-snug tracking-[-0.02em] md:mt-3 md:text-[25px]">{friend.name}</h3>
+              <h3 className="text-[22px] font-semibold leading-snug tracking-[-0.02em] md:mt-3 md:text-[25px]">
+                {friend.name}
+                <span className="ml-2 text-[17px] font-normal tracking-normal text-shade">
+                  <span className="font-serif lining-nums">{friend.birthYear}</span>년생
+                </span>
+              </h3>
               <p className="mt-1">{friend.text}</p>
             </div>
           </li>
