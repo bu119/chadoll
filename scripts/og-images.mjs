@@ -1,9 +1,10 @@
-// 사진첩 주제·나이 묶음마다 카카오톡 등 공유 미리보기 사진(1200×630)을 만든다.
-// photos/ 원본에서 잘라 public/images/og/<id>.jpg 로 저장한다. 원본이 있어야 돌아간다(원본은 커밋하지 않고 결과만 커밋).
+// 사진첩 주제·나이 묶음과 일기마다 카카오톡 등 공유 미리보기 사진(1200×630)을 만든다.
+// photos/ 원본에서 잘라 public/images/og/<id>.jpg 로 저장한다. 원본이 없는 곳에서는 줄여 둔
+// public/images/home/ 사진(1200×1600)에서 자른다.
 // 어떤 사진을 어디서 자를지는 content/og-images.json 에서 정한다.
 // left·top·width: 바로 세운 원본 대비 비율. 높이는 1200:630 비율에 맞춰 계산하고, 원본 밖으로 나가면 안쪽으로 당긴다.
 // 카카오는 이 사진을 2:1로 잘라(위아래 15px쯤) 800×400으로 줄이므로, 귀 끝~턱이 위아래 끝에 붙지 않게 정한다.
-// 실행: node scripts/og-images.mjs
+// 실행: node scripts/og-images.mjs [id ...]
 import { access, mkdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
@@ -14,23 +15,28 @@ const WIDTH = 1200;
 const HEIGHT = 630;
 const MAX_KB = 200;
 
-try {
-  await access(SRC_DIR);
-} catch {
-  console.log(`원본이 없어요: ${SRC_DIR}/ 에 원본을 두고 다시 실행하세요.`);
-  process.exit(1);
-}
+const HOME_DIR = path.join("public", "images", "home");
+const hasOriginals = await access(SRC_DIR).then(
+  () => true,
+  () => false,
+);
+if (!hasOriginals) console.log(`원본이 없어서 ${HOME_DIR}/ 의 줄인 사진에서 잘라요.`);
 
+// 실행할 때 id 를 적으면 그것만 만든다: node scripts/og-images.mjs sea rest
+const only = process.argv.slice(2);
 const entries = JSON.parse(await readFile(path.join("content", "og-images.json"), "utf8"));
 
 await mkdir(OUT_DIR, { recursive: true });
 for (const [id, { file, left, top, width }] of Object.entries(entries)) {
+  if (only.length > 0 && !only.includes(id)) continue;
   const photo = PHOTOS[file];
   if (photo === undefined) throw new Error(`photo-sources.mjs 에 없는 사진: ${file}`);
   const { n, ext, turn } = typeof photo === "number" ? { n: photo } : photo;
-  const meta = await sharp(source(n, ext)).metadata();
+  const input = hasOriginals ? source(n, ext) : path.join(HOME_DIR, `${file}.jpg`);
+  const rotate = hasOriginals ? turn : undefined;
+  const meta = await sharp(input).metadata();
   // 옆으로 누운 원본(EXIF)이나 90·270도 돌린 원본은 가로·세로가 바뀐다
-  const turned = turn ? turn % 180 !== 0 : (meta.orientation ?? 1) >= 5;
+  const turned = rotate ? rotate % 180 !== 0 : (meta.orientation ?? 1) >= 5;
   const W = turned ? meta.height : meta.width;
   const H = turned ? meta.width : meta.height;
 
@@ -49,8 +55,8 @@ for (const [id, { file, left, top, width }] of Object.entries(entries)) {
   let kb = Infinity;
   while (quality > 60 && kb > MAX_KB) {
     quality -= 5;
-    await sharp(source(n, ext))
-      .rotate(turn) // 각도가 없으면 EXIF 방향 보정
+    await sharp(input)
+      .rotate(rotate) // 각도가 없으면 EXIF 방향 보정
       .extract({ left: x, top: y, width: w, height: h })
       .resize(WIDTH, HEIGHT)
       .jpeg({ quality, mozjpeg: true })
