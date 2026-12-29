@@ -11,7 +11,7 @@ export function NavLinks({ items }: { items: NavItem[] }) {
 
   return (
     <nav aria-label="주요 메뉴" className="-mx-2 border-t border-apricot md:mx-0 md:border-t-0">
-      {/* 휴대폰은 메뉴가 화면 폭을 똑같이 나누고, 칸 전체가 누르는 곳이다. */}
+      {/* 휴대폰은 메뉴가 화면 폭을 똑같이 나누고, 칸 전체가 누르는 곳이다. 데스크톱은 링크(48px) 위아래로 8px씩 투명하게(before) 넓혀 헤더 높이(64px) 전체가 눌린다. */}
       <ul className="flex items-center md:justify-start">
         {items.map((item) => {
           const current = isCurrent(item.href);
@@ -21,7 +21,7 @@ export function NavLinks({ items }: { items: NavItem[] }) {
                 href={item.href}
                 aria-current={current ? "page" : undefined}
                 aria-label={`${item.label} ${item.hint}`}
-                className="group flex min-h-12 w-full flex-col items-center justify-center px-2 sm:px-3 md:w-auto"
+                className="group flex min-h-12 w-full flex-col items-center justify-center px-2 sm:px-3 md:relative md:w-auto md:before:absolute md:before:inset-x-0 md:before:-inset-y-2"
               >
                 {/* 자간이 글자 뒤에도 붙어 왼쪽으로 쏠려 보이므로, 휴대폰은 그만큼 오른쪽을 당겨 가운데를 맞춘다. */}
                 <span
