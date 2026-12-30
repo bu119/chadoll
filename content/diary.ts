@@ -450,7 +450,7 @@ export const diaryEntries: DiaryEntry[] = [
   },
   {
     slug: "zebra-blanket",
-    title: "눈이 왕방울",
+    title: "나의 필살기",
     category: "일상",
     body: ["눈을 동그랗게 뜨고 누나를 올려다봤다. 이러면 다들 꼼짝 못 한다."],
     photos: ["gallery-123"],
