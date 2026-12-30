@@ -445,7 +445,7 @@ export const diaryEntries: DiaryEntry[] = [
     slug: "running-spring",
     title: "여기로 갈까, 저기로 갈까",
     category: "산책",
-    body: ["태어나서 처음 맞는 봄이다. 온통 처음 맡는 냄새라 어디부터 가야 할지 모르겠다. 짧은 다리가 바쁘다, 바빠!"],
+    body: ["조금 있으면 나도 한 살이다. 온통 궁금한 냄새라 어디부터 가야 할지 모르겠다. 긴 다리가 바쁘다, 바빠!"],
     photos: ["gallery-134", "gallery-136", "gallery-135"],
   },
   {
@@ -480,7 +480,7 @@ export const diaryEntries: DiaryEntry[] = [
     slug: "cardboard-box",
     title: "여긴 어디, 나는 누구",
     category: "일상",
-    body: ["세상은 아직 모르는 것투성이다. 상자 밖으로 얼굴만 빼꼼 내밀었다. 저 커다란 사람들은 누구지?"],
+    body: ["세상은 아직 모르는 것투성이다. 상자 밖으로 얼굴만 빼꼼 내밀었다. 여긴 어디지?"],
     photos: ["gallery-121"],
   },
   {
