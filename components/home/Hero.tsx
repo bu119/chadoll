@@ -15,7 +15,7 @@ import { getTodaySnapshot } from "@/lib/today";
  *   화면이 낮아도 102vw 를 지켜 글자가 얼굴을 덮지 않게 하고, 길어도 140vw 까지만 키워 귀가 잘리지 않게 한다.
  *   폭이 343px 이하면 소개가 세 줄이라 한 줄(27px)을 더 빼고, 펼친 폴드처럼 넓은 화면은 이름을 100px 까지만 키우고 사진을 그만큼 낮춘다.
  *   svh 를 모르는 옛 브라우저에서는 aspect 비율이 높이를 대신한다.
- *   사진은 칸보다 조금 크게(128%) 넣어 얼굴을 키운다. 눈도 같은 칸에 있어 자리가 맞는다.
+ *   사진은 칸보다 조금 크게(120%) 넣어 얼굴을 키우되, 귀 옆과 턱 아래에 숨 쉴 자리를 남긴다. 눈도 같은 칸에 있어 자리가 맞는다.
  *   소개(18~20px)와 함께한 날 숫자(42px)는 두 배쯤 차이를 두어 섞여 보이지 않게 한다. 화면이 아주 낮은 폰(570px 이하)은 숫자가 반만 걸리지 않게 더 내린다.
  * 데스크톱은 왼쪽 사진 옆에서 글이 위아래 끝을 맞춘다.
  * 겨울에는 사진에 눈을 얹는다(WinterSnow). 사진도 눈도 위쪽부터 보이게 잘라 자리가 맞는다.
@@ -29,7 +29,7 @@ export async function Hero() {
       className="pb-4 md:wrap md:grid md:pb-0 md:grid-cols-[minmax(0,46fr)_minmax(0,54fr)] md:gap-14"
     >
       <div className="relative aspect-[1/1.18] w-full h-[max(min(102vw,64vw_+_172px),min(100svh_-_196px,140vw))] max-[343px]:h-[max(102vw,min(100svh_-_223px,140vw))] md:aspect-auto overflow-hidden bg-honey md:h-[min(780px,62vw)] md:rounded-[3px]">
-        <div className="absolute inset-x-0 -top-[4vw] h-[128%] md:top-0 md:h-full">
+        <div className="absolute inset-x-0 -top-[4vw] h-[120%] md:top-0 md:h-full">
           <Image
             src={heroPhoto.src}
             alt={heroPhoto.alt}
