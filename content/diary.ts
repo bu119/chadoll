@@ -466,7 +466,7 @@ export const diaryEntries: DiaryEntry[] = [
     slug: "dotted-cushion",
     title: "이거 가지고 놀자",
     category: "일상",
-    body: ["이건 내 장난감이다. 아무나 안 빌려주는데 누나는 특별히 끼워 줄게."],
+    body: ["이건 내 장난감이다. 아무나 안 빌려주는데 누나는 특별히 끼워 줄게. 놀다가 힘들면 담요 덮고 벌러덩, 잠깐만 쉬자."],
     photos: ["gallery-173", "gallery-174"],
   },
   {
