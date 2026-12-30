@@ -438,14 +438,14 @@ export const diaryEntries: DiaryEntry[] = [
     slug: "cherry-petals",
     title: "처음 본 벚꽃",
     category: "산책",
-    body: ["이게 벚꽃이라는 거구나. 간식은 아닌 것 같은데, 너무 예뻐서 웃음이 절로 났다."],
+    body: ["길에 꽃잎이 잔뜩 떨어져 있었다. 태어나서 처음 보는 벚꽃이다. 너무 예뻐서 웃음이 절로 났다."],
     photos: ["gallery-125", "gallery-127"],
   },
   {
     slug: "running-spring",
     title: "여기로 갈까, 저기로 갈까",
     category: "산책",
-    body: ["산책만 나오면 마음이 급하다. 가고 싶은 데가 너무 많아서 일단 달린다."],
+    body: ["태어나서 처음 맞는 봄이다. 온통 처음 맡는 냄새라 어디부터 가야 할지 모르겠다. 짧은 다리가 바쁘다, 바빠!"],
     photos: ["gallery-134", "gallery-136", "gallery-135"],
   },
   {
@@ -480,7 +480,7 @@ export const diaryEntries: DiaryEntry[] = [
     slug: "cardboard-box",
     title: "여긴 어디, 나는 누구",
     category: "일상",
-    body: ["상자 밖으로 얼굴만 쏙 내밀었다. 들어올 때는 분명 이유가 있었는데 생각이 안 난다."],
+    body: ["세상은 아직 모르는 것투성이다. 상자 밖으로 얼굴만 빼꼼 내밀었다. 저 커다란 사람들은 누구지?"],
     photos: ["gallery-121"],
   },
   {
