@@ -34,7 +34,7 @@ export const diaryEntries: DiaryEntry[] = [
   },
   {
     slug: "chair-with-sojin",
-    title: "소진이 옆자리",
+    title: "빨리 내려 줘",
     category: "일상",
     body: ["왜 나를 여기에 두는지 이해할 수 없다. 빨리 다른 곳에 내려 줘."],
     photos: ["gallery-185"],
@@ -55,7 +55,7 @@ export const diaryEntries: DiaryEntry[] = [
   },
   {
     slug: "mask-day",
-    title: "마스크를 쓴 날",
+    title: "이것 좀 치워라",
     category: "일상",
     body: ["공기가 안 좋다고 누나들이 마스크를 씌웠다. 답답해서 미간을 찌푸렸다. 치워라."],
     photos: ["gallery-189"],
@@ -83,7 +83,7 @@ export const diaryEntries: DiaryEntry[] = [
   },
   {
     slug: "bone-on-the-road",
-    title: "선물 받은 개껌",
+    title: "누가 골랐는지 센스 있네",
     category: "산책",
     body: ["오늘 개껌을 선물 받았다. 내 입에 딱 맞는 크기다. 누가 골랐는지 센스가 있다."],
     photos: ["gallery-15"],
@@ -118,7 +118,7 @@ export const diaryEntries: DiaryEntry[] = [
   },
   {
     slug: "flower-mat",
-    title: "꽃무늬 돗자리",
+    title: "내 취향 돗자리",
     category: "산책",
     body: ["돗자리에 꽃이 잔뜩 피어 있었다. 나도 꽃을 좋아하는데 취향이 비슷하다. 돗자리가 깨끗해서 더 마음에 든다."],
     photos: ["gallery-76"],
@@ -177,7 +177,7 @@ export const diaryEntries: DiaryEntry[] = [
   },
   {
     slug: "scholar-glasses",
-    title: "안경 쓴 모범생",
+    title: "난 사람인데?",
     category: "일상",
     body: ["누나가 안경을 씌우고 너무 귀엽다고 한다. 사람이었으면 맨 앞에 앉아 선생님 말씀을 잘 듣는 모범생이었을 거라고 한다. 난 사람인데?"],
     photos: ["gallery-110"],
@@ -198,7 +198,7 @@ export const diaryEntries: DiaryEntry[] = [
   },
   {
     slug: "pink-hat",
-    title: "선물 받은 분홍 모자",
+    title: "역시 수제는 다르다",
     category: "산책",
     body: ["직접 만든 모자를 선물로 받았다. 나한테 딱 맞는다. 역시 수제는 다르다. 다들 귀엽다고 난리다. 훗, 알고 있다."],
     photos: ["gallery-35"],
@@ -219,7 +219,7 @@ export const diaryEntries: DiaryEntry[] = [
   },
   {
     slug: "plaid-mat",
-    title: "기분 최고",
+    title: "이 셋이면 끝",
     category: "산책",
     body: ["입이 저절로 벌어진다. 돗자리, 풀밭, 간식 냄새. 이 셋이면 끝이다."],
     photos: ["gallery-77"],
@@ -401,7 +401,7 @@ export const diaryEntries: DiaryEntry[] = [
   },
   {
     slug: "tree-side",
-    title: "나무 옆에서 잠깐",
+    title: "나무에서 소식 읽기",
     category: "산책",
     body: ["큰 나무 옆에 멈춰 섰다. 이 나무에는 읽을 소식이 아주 많다."],
     photos: ["gallery-137", "gallery-138", "gallery-139"],
