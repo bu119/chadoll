@@ -691,11 +691,11 @@ export function ageHref(group: AgeGroup): string {
   return `/moments/age/${group.ages[0]}`;
 }
 
-/** 나이 순서에서 다음 묶음. 마지막 묶음 다음은 첫 묶음으로 돌아간다. */
+/** 나이별 화면에 놓인 순서(지금 → 아기 때)에서 다음 묶음. 가장 어린 묶음 다음은 지금 나이로 돌아간다. */
 export function getNextAgeGroup(id: string): AgeGroup {
   const groups = getAgeGroups();
   const index = groups.findIndex((group) => group.id === id);
-  return groups[(index + 1) % groups.length];
+  return groups[(index - 1 + groups.length) % groups.length];
 }
 
 /**
