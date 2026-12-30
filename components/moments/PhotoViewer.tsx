@@ -197,6 +197,8 @@ export function PhotoViewer({ photos, children }: { photos: ViewerPhoto[]; child
 
   const prev = at(-1);
   const next = at(1);
+  /** 일기로 이어지는 사진이 하나라도 있는지. 없으면(일기 한 편 등) 링크 자리를 두지 않는다. */
+  const hasDiary = photos.some((item) => item.diary);
 
   return (
     <ViewerContext value={open}>
@@ -250,7 +252,7 @@ export function PhotoViewer({ photos, children }: { photos: ViewerPhoto[]; child
               </div>
             </div>
 
-            <div className="flex items-center justify-between gap-3 px-4 pb-4 md:justify-center md:gap-8 md:pb-6">
+            <div className="flex items-center justify-between gap-3 px-4 md:justify-center md:gap-8">
               <button type="button" onClick={() => move(-1)} aria-label="이전 사진" className={roundButton}>
                 <Icon d="M15 5l-7 7 7 7" />
               </button>
@@ -261,23 +263,27 @@ export function PhotoViewer({ photos, children }: { photos: ViewerPhoto[]; child
                     <span className="text-apricot">{getAgeLabel(current.taken)}</span>
                   </p>
                 ) : null}
-                {current.diary ? (
-                  <Link
-                    href={`/stories/${current.diary.slug}`}
-                    onClick={(event) => {
-                      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
-                      leaving.current = true;
-                      close();
-                    }}
-                    className="inline-flex min-h-12 items-center underline decoration-apricot decoration-2 underline-offset-[7px]"
-                  >
-                    이날의 일기 보기
-                  </Link>
-                ) : null}
               </div>
               <button type="button" onClick={() => move(1)} aria-label="다음 사진" className={roundButton}>
                 <Icon d="M9 5l7 7-7 7" />
               </button>
+            </div>
+
+            {/* 일기가 없는 사진에서도 자리를 비워 두어서, 넘길 때 사진과 버튼이 움직이지 않는다. */}
+            <div className={`flex justify-center pb-4 md:pb-6 ${hasDiary ? "h-16 md:h-[72px]" : ""}`}>
+              {current.diary ? (
+                <Link
+                  href={`/stories/${current.diary.slug}`}
+                  onClick={(event) => {
+                    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+                    leaving.current = true;
+                    close();
+                  }}
+                  className="inline-flex min-h-12 items-center underline decoration-apricot decoration-2 underline-offset-[7px]"
+                >
+                  이날의 일기 보기
+                </Link>
+              ) : null}
             </div>
 
             {/* 앞뒤 사진을 미리 받아 두면 넘길 때 바로 보인다. */}
