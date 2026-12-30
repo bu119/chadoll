@@ -445,7 +445,7 @@ export const diaryEntries: DiaryEntry[] = [
     slug: "running-spring",
     title: "여기로 갈까, 저기로 갈까",
     category: "산책",
-    body: ["조금 있으면 나도 한 살이다. 온통 궁금한 냄새라 어디부터 가야 할지 모르겠다. 긴 다리가 바쁘다, 바빠!"],
+    body: ["저기 뭐가 있지? 어, 여기도 뭐가 있네? 누나, 나 지금 엄청 바빠!"],
     photos: ["gallery-134", "gallery-136", "gallery-135"],
   },
   {
