@@ -18,7 +18,7 @@ export function NavLinks({ items }: { items: NavItem[] }) {
               <Link
                 href={item.href}
                 aria-current={current ? "page" : undefined}
-                className={`inline-flex min-h-12 min-w-12 items-center justify-center px-2 text-[17px] font-semibold hover:underline-moss md:text-lg ${
+                className={`relative inline-flex min-h-12 min-w-12 items-center justify-center px-2 text-[17px] font-semibold hover:underline-moss md:text-lg md:before:absolute md:before:inset-x-0 md:before:-inset-y-3.5 ${
                   current ? "underline-moss" : ""
                 }`}
               >
