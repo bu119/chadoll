@@ -114,7 +114,7 @@ const scenes: GalleryScene[] = [
       photo("gallery-123", "얼룩말 무늬 담요 앞에서 올려다보는 어린 차돌이"),
       photo("gallery-134", "아파트 단지 산책길을 신나게 달려오는 차돌이"),
       photo("gallery-135", "보도블록 위를 혀를 내밀고 달려오는 차돌이"),
-      photo("gallery-136", "햇살 아래 보도블록을 달려오는 차돌이"),
+      photo("gallery-136", "햇살 아래 보도블록에 엎드려 혀를 내민 차돌이"),
     ],
   },
   {
