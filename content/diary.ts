@@ -417,7 +417,7 @@ export const diaryEntries: DiaryEntry[] = [
     slug: "terrace-wind",
     title: "분위기 있는 옆모습",
     category: "일상",
-    body: ["카페 테라스에 앉아 먼 곳을 바라봤다. 바람에 귀털이 살랑살랑. 오늘 나, 좀 분위기 있는데?"],
+    body: ["카페 테라스에 앉아 호수를 바라봤다. 바람에 귀털이 살랑살랑. 오늘 나, 좀 분위기 있는데?"],
     photos: ["gallery-91"],
   },
   {
