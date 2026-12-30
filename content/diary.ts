@@ -34,9 +34,9 @@ export const diaryEntries: DiaryEntry[] = [
   },
   {
     slug: "chair-with-sojin",
-    title: "빨리 내려 줘",
+    title: "조심조심 소진이",
     category: "일상",
-    body: ["왜 나를 여기에 두는지 이해할 수 없다. 빨리 다른 곳에 내려 줘."],
+    body: ["내가 먼저 앉아 있었는데 소진이가 옆으로 왔다. 덩치는 나보다 훨씬 크면서, 나한테 안 닿으려고 조심조심 눕는다. 나를 너무 잘 안다."],
     photos: ["gallery-185"],
   },
   {
@@ -78,7 +78,7 @@ export const diaryEntries: DiaryEntry[] = [
     slug: "mint-mat",
     title: "나무 그늘 돗자리",
     category: "산책",
-    body: ["캬, 날씨도 좋고 바람도 좋아서 기분이 너무 좋다. 날씨가 좋으면 돗자리는 필수다."],
+    body: ["캬, 날씨도 좋고 바람도 솔솔 분다. 이런 날 돗자리는 필수다."],
     photos: ["gallery-17"],
   },
   {
@@ -242,7 +242,7 @@ export const diaryEntries: DiaryEntry[] = [
     slug: "sit-under-trees",
     title: "푸릇푸릇한 봄 공원",
     category: "산책",
-    body: ["봄에는 푸릇푸릇한 공원이 너무 예쁘다. 풀 내음을 맡으니 나도 기분이 좋아진다."],
+    body: ["봄이 오니 공원이 온통 초록이다. 풀 내음을 킁킁 맡으니 나도 기분이 좋아진다."],
     photos: ["gallery-64"],
   },
   {
@@ -340,7 +340,7 @@ export const diaryEntries: DiaryEntry[] = [
     slug: "green-tent",
     title: "수영하고 텐트에서",
     category: "여행",
-    body: ["바다 수영을 하고 텐트에서 쉬니까 너무 좋다. 담요까지 있으니 여기가 명당이다."],
+    body: ["바다 수영은 힘들었지만 텐트에서 쉬니까 너무 좋다. 담요까지 있으니 여기가 명당이다."],
     photos: ["gallery-155"],
   },
   {
@@ -438,14 +438,14 @@ export const diaryEntries: DiaryEntry[] = [
     slug: "cherry-petals",
     title: "처음 본 벚꽃",
     category: "산책",
-    body: ["벚꽃을 처음 봤다. 너무 예뻐서 웃음이 절로 났다."],
+    body: ["이게 벚꽃이라는 거구나. 간식은 아닌 것 같은데, 너무 예뻐서 웃음이 절로 났다."],
     photos: ["gallery-125", "gallery-127"],
   },
   {
     slug: "running-spring",
     title: "여기로 갈까, 저기로 갈까",
     category: "산책",
-    body: ["산책은 너무 좋다. 여기로 갈까, 저기로 갈까? 너무 신나서 달리기 바쁘다."],
+    body: ["산책만 나오면 마음이 급하다. 가고 싶은 데가 너무 많아서 일단 달린다."],
     photos: ["gallery-134", "gallery-136", "gallery-135"],
   },
   {
@@ -466,7 +466,7 @@ export const diaryEntries: DiaryEntry[] = [
     slug: "dotted-cushion",
     title: "이거 가지고 놀자",
     category: "일상",
-    body: ["이건 내 장난감이다. 누나, 이거 가지고 놀자!"],
+    body: ["이건 내 장난감이다. 아무나 안 빌려주는데 누나는 특별히 끼워 줄게."],
     photos: ["gallery-173", "gallery-174"],
   },
   {
@@ -480,7 +480,7 @@ export const diaryEntries: DiaryEntry[] = [
     slug: "cardboard-box",
     title: "여긴 어디, 나는 누구",
     category: "일상",
-    body: ["여긴 어디? 나는 누구? 상자 밖으로 얼굴만 쏙 내밀었다."],
+    body: ["상자 밖으로 얼굴만 쏙 내밀었다. 들어올 때는 분명 이유가 있었는데 생각이 안 난다."],
     photos: ["gallery-121"],
   },
   {
