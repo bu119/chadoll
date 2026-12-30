@@ -114,7 +114,7 @@ const scenes: GalleryScene[] = [
       photo("gallery-123", "얼룩말 무늬 담요 앞에서 올려다보는 어린 차돌이"),
       photo("gallery-134", "아파트 단지 산책길을 신나게 달려오는 차돌이"),
       photo("gallery-135", "보도블록 위를 혀를 내밀고 달려오는 차돌이"),
-      photo("gallery-136", "햇살 아래 보도블록을 달려오는 차돌이"),
+      photo("gallery-136", "햇살 아래 보도블록에 엎드려 혀를 내민 차돌이"),
     ],
   },
   {
@@ -128,7 +128,7 @@ const scenes: GalleryScene[] = [
       photo("gallery-140", "호숫가 데크 난간 앞에서 혀를 내밀고 웃는 차돌이"),
       photo("gallery-87", "땡땡이 가방 밖으로 얼굴만 내밀고 조는 차돌이"),
       photo("gallery-88", "흙바닥 위에서 입을 벌리고 올려다보는 차돌이 얼굴"),
-      photo("gallery-91", "카페 테라스에서 바람에 귀가 날리며 옆을 보는 차돌이"),
+      photo("gallery-91", "카페 테라스에서 바람에 귀털을 날리며 호수를 바라보는 차돌이"),
       photo("gallery-141", "호숫가 데크에서 눈을 감고 바람을 맞는 차돌이"),
       photo("gallery-142", "호숫가 데크에서 꼬리를 세우고 올려다보며 웃는 차돌이"),
     ],

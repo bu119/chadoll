@@ -22,7 +22,7 @@ export const diaryEntries: DiaryEntry[] = [
     slug: "tree-cushion",
     title: "여기 내 자린데",
     category: "일상",
-    body: ["여기는 원래 내 자리였다. 트리가 들어오더니 내 자리가 없어졌다. 누나가 트리 앞에 작은 방석을 깔아 줬다. 여기 내 자린데."],
+    body: ["카페에 하얀 러그가 생겼다. 부드럽고 푹신해서 내 마음에 쏙 들었다. 사장님이 써도 된다고 해서 며칠 동안 거기에만 엎드려 있었다. 그런데 오늘 와 보니 트리가 떡하니 서 있다. 원래 트리 자리였다고? 할 수 없이 누나가 깔아 준 방석에 엎드렸다. 나는 러그가 좋던데..."],
     photos: ["gallery-183", "gallery-184", "gallery-188"],
   },
   {
@@ -34,9 +34,9 @@ export const diaryEntries: DiaryEntry[] = [
   },
   {
     slug: "chair-with-sojin",
-    title: "소진이 옆자리",
+    title: "나는 이만 내려갈게",
     category: "일상",
-    body: ["왜 나를 여기에 두는지 이해할 수 없다. 빨리 다른 곳에 내려 줘."],
+    body: ["내가 먼저 앉아 있었는데 소진이가 옆으로 왔다. 덩치는 나보다 훨씬 크면서, 나한테 안 닿으려고 조심조심 눕는다. 나를 너무 잘 안다. 그래도 나는 이만 내려가고 싶다."],
     photos: ["gallery-185"],
   },
   {
@@ -55,7 +55,7 @@ export const diaryEntries: DiaryEntry[] = [
   },
   {
     slug: "mask-day",
-    title: "마스크를 쓴 날",
+    title: "이것 좀 치워라",
     category: "일상",
     body: ["공기가 안 좋다고 누나들이 마스크를 씌웠다. 답답해서 미간을 찌푸렸다. 치워라."],
     photos: ["gallery-189"],
@@ -78,12 +78,12 @@ export const diaryEntries: DiaryEntry[] = [
     slug: "mint-mat",
     title: "나무 그늘 돗자리",
     category: "산책",
-    body: ["캬, 날씨도 좋고 바람도 좋아서 기분이 너무 좋다. 날씨가 좋으면 돗자리는 필수다."],
+    body: ["캬, 날씨도 좋고 바람도 솔솔 분다. 이런 날 돗자리는 필수다."],
     photos: ["gallery-17"],
   },
   {
     slug: "bone-on-the-road",
-    title: "선물 받은 개껌",
+    title: "누가 골랐는지 센스 있네",
     category: "산책",
     body: ["오늘 개껌을 선물 받았다. 내 입에 딱 맞는 크기다. 누가 골랐는지 센스가 있다."],
     photos: ["gallery-15"],
@@ -118,7 +118,7 @@ export const diaryEntries: DiaryEntry[] = [
   },
   {
     slug: "flower-mat",
-    title: "꽃무늬 돗자리",
+    title: "내 취향 돗자리",
     category: "산책",
     body: ["돗자리에 꽃이 잔뜩 피어 있었다. 나도 꽃을 좋아하는데 취향이 비슷하다. 돗자리가 깨끗해서 더 마음에 든다."],
     photos: ["gallery-76"],
@@ -177,7 +177,7 @@ export const diaryEntries: DiaryEntry[] = [
   },
   {
     slug: "scholar-glasses",
-    title: "안경 쓴 모범생",
+    title: "난 사람인데?",
     category: "일상",
     body: ["누나가 안경을 씌우고 너무 귀엽다고 한다. 사람이었으면 맨 앞에 앉아 선생님 말씀을 잘 듣는 모범생이었을 거라고 한다. 난 사람인데?"],
     photos: ["gallery-110"],
@@ -191,14 +191,14 @@ export const diaryEntries: DiaryEntry[] = [
   },
   {
     slug: "bone-snack",
-    title: "의자에서 어떻게 내려가지",
+    title: "이거 내 거다",
     category: "일상",
-    body: ["카페 사장님이 개껌을 선물로 줬다. 여기서 먹기는 위험하다. 얼른 집에 가서 고기만 쏙 빼 먹어야지. 가기 전에 자랑 좀 할까? 그런데 의자에서 어떻게 내려가지?"],
+    body: ["카페 사장님한테 개껌을 선물 받았다. 누가 뺏어 갈까 봐 입에 꽉 물고 옆을 힐끔 살폈다. 얼른 집에 가서 고기부터 쏙 빼 먹어야지. 누나, 우리 이제 집에 가자!"],
     photos: ["gallery-90", "gallery-89"],
   },
   {
     slug: "pink-hat",
-    title: "선물 받은 분홍 모자",
+    title: "역시 수제는 다르다",
     category: "산책",
     body: ["직접 만든 모자를 선물로 받았다. 나한테 딱 맞는다. 역시 수제는 다르다. 다들 귀엽다고 난리다. 훗, 알고 있다."],
     photos: ["gallery-35"],
@@ -219,7 +219,7 @@ export const diaryEntries: DiaryEntry[] = [
   },
   {
     slug: "plaid-mat",
-    title: "기분 최고",
+    title: "이 셋이면 끝",
     category: "산책",
     body: ["입이 저절로 벌어진다. 돗자리, 풀밭, 간식 냄새. 이 셋이면 끝이다."],
     photos: ["gallery-77"],
@@ -242,7 +242,7 @@ export const diaryEntries: DiaryEntry[] = [
     slug: "sit-under-trees",
     title: "푸릇푸릇한 봄 공원",
     category: "산책",
-    body: ["봄에는 푸릇푸릇한 공원이 너무 예쁘다. 풀 내음을 맡으니 나도 기분이 좋아진다."],
+    body: ["봄이 오니 공원이 온통 초록이다. 풀 내음을 킁킁 맡으니 나도 기분이 좋아진다."],
     photos: ["gallery-64"],
   },
   {
@@ -340,7 +340,7 @@ export const diaryEntries: DiaryEntry[] = [
     slug: "green-tent",
     title: "수영하고 텐트에서",
     category: "여행",
-    body: ["바다 수영을 하고 텐트에서 쉬니까 너무 좋다. 담요까지 있으니 여기가 명당이다."],
+    body: ["바다 수영은 힘들었지만 텐트에서 쉬니까 너무 좋다. 담요까지 있으니 여기가 명당이다."],
     photos: ["gallery-155"],
   },
   {
@@ -401,7 +401,7 @@ export const diaryEntries: DiaryEntry[] = [
   },
   {
     slug: "tree-side",
-    title: "나무 옆에서 잠깐",
+    title: "나무에서 소식 읽기",
     category: "산책",
     body: ["큰 나무 옆에 멈춰 섰다. 이 나무에는 읽을 소식이 아주 많다."],
     photos: ["gallery-137", "gallery-138", "gallery-139"],
@@ -417,7 +417,7 @@ export const diaryEntries: DiaryEntry[] = [
     slug: "terrace-wind",
     title: "분위기 있는 옆모습",
     category: "일상",
-    body: ["카페 테라스에 앉아 먼 곳을 바라봤다. 바람에 귀털이 살랑살랑. 오늘 나, 좀 분위기 있는데?"],
+    body: ["카페 테라스에 앉아 호수를 바라봤다. 바람에 귀털이 살랑살랑. 오늘 나, 좀 분위기 있는데?"],
     photos: ["gallery-91"],
   },
   {
@@ -438,19 +438,19 @@ export const diaryEntries: DiaryEntry[] = [
     slug: "cherry-petals",
     title: "처음 본 벚꽃",
     category: "산책",
-    body: ["벚꽃을 처음 봤다. 너무 예뻐서 웃음이 절로 났다."],
+    body: ["길에 꽃잎이 잔뜩 떨어져 있었다. 태어나서 처음 보는 벚꽃이다. 너무 예뻐서 웃음이 절로 났다."],
     photos: ["gallery-125", "gallery-127"],
   },
   {
     slug: "running-spring",
     title: "여기로 갈까, 저기로 갈까",
     category: "산책",
-    body: ["산책은 너무 좋다. 여기로 갈까, 저기로 갈까? 너무 신나서 달리기 바쁘다."],
+    body: ["우아, 여기는 뭐지? 저기는 또 뭐지? 신나서 너무 많이 달렸나 봐. 잠깐만 엎드려 있을래. 헤헤, 이제 다 쉬었다! 누나, 같이 가!"],
     photos: ["gallery-134", "gallery-136", "gallery-135"],
   },
   {
     slug: "zebra-blanket",
-    title: "눈이 왕방울",
+    title: "나의 필살기",
     category: "일상",
     body: ["눈을 동그랗게 뜨고 누나를 올려다봤다. 이러면 다들 꼼짝 못 한다."],
     photos: ["gallery-123"],
@@ -466,7 +466,7 @@ export const diaryEntries: DiaryEntry[] = [
     slug: "dotted-cushion",
     title: "이거 가지고 놀자",
     category: "일상",
-    body: ["이건 내 장난감이다. 누나, 이거 가지고 놀자!"],
+    body: ["이건 내 장난감이다. 아무나 안 빌려주는데 누나는 특별히 끼워 줄게. 놀다가 힘들면 담요 덮고 벌러덩, 잠깐만 쉬자."],
     photos: ["gallery-173", "gallery-174"],
   },
   {
@@ -480,7 +480,7 @@ export const diaryEntries: DiaryEntry[] = [
     slug: "cardboard-box",
     title: "여긴 어디, 나는 누구",
     category: "일상",
-    body: ["여긴 어디? 나는 누구? 상자 밖으로 얼굴만 쏙 내밀었다."],
+    body: ["세상은 아직 모르는 것투성이다. 상자 밖으로 얼굴만 빼꼼 내밀었다. 여긴 어디지?"],
     photos: ["gallery-121"],
   },
   {
