@@ -36,7 +36,7 @@ export const diaryEntries: DiaryEntry[] = [
     slug: "chair-with-sojin",
     title: "조심조심 소진이",
     category: "일상",
-    body: ["내가 먼저 앉아 있었는데 소진이가 옆으로 왔다. 덩치는 나보다 훨씬 크면서, 나한테 안 닿으려고 조심조심 눕는다. 나를 너무 잘 안다."],
+    body: ["내가 먼저 앉아 있었는데 소진이가 옆으로 왔다. 덩치는 나보다 훨씬 크면서, 나한테 안 닿으려고 조심조심 눕는다. 나를 너무 잘 안다. 그래도 나는 이만 내려가고 싶다."],
     photos: ["gallery-185"],
   },
   {
