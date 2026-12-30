@@ -2,12 +2,14 @@ import { AlbumIndex } from "@/components/home/AlbumIndex";
 import { Hero } from "@/components/home/Hero";
 import { RecentDiaries } from "@/components/home/RecentDiaries";
 import { SameMonth } from "@/components/home/SameMonth";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { MoreLink } from "@/components/ui/MoreLink";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { ToTop } from "@/components/ui/ToTop";
 import { getSceneGroups } from "@/lib/gallery";
 import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
+import { getWebSiteData } from "@/lib/structured-data";
 
 export const metadata = pageMetadata({ description: site.description, path: "/" });
 
@@ -15,6 +17,7 @@ export const metadata = pageMetadata({ description: site.description, path: "/" 
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={getWebSiteData()} />
       <Hero />
       <RecentDiaries />
       <SameMonth />
