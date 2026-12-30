@@ -40,10 +40,10 @@ export async function Hero() {
           />
           <WinterSnow />
         </div>
-        {/* 휴대폰: 밝은 가슴 털 위에서도 글자가 읽히게 턱 아래만 어둡게 한다. */}
+        {/* 휴대폰: 밝은 가슴 털 위에서도 글자가 읽히게 턱 아래만 어둡게 한다. 털빛이 비치도록 이름 대비 3:1, 서브타이틀 4.5:1을 넉넉히 넘는 선까지만 어둡게 둔다. */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-[calc(min(19.2vw,100px)_+_120px)] bg-gradient-to-t from-ink/85 via-ink/60 via-60% to-transparent md:hidden"
+          className="absolute inset-x-0 bottom-0 h-[calc(min(19.2vw,100px)_+_120px)] bg-gradient-to-t from-ink/72 via-ink/50 via-60% to-transparent md:hidden"
         />
       </div>
 
