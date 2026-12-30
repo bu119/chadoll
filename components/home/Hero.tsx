@@ -59,7 +59,7 @@ export async function Hero() {
           간식과 산책을 사랑하는 <AgeText serverAge={age} />살 {chadol.breedName}, {chadol.fullName}이에요. 동네에서는 신사로
           통해요.
         </p>
-        <Link href="/about#timeline" className="mt-8 block max-w-[460px]">
+        <Link href="/about#timeline" className="press mt-8 block max-w-[460px]">
           <span className="font-serif text-[46px] font-light leading-tight lining-nums md:text-[76px]">
             <DaysText serverDays={daysTogether} />
           </span>{" "}
