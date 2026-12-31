@@ -15,8 +15,21 @@ jobs:
     if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
-      - uses: neondatabase/delete-branch-action@v3
-        with:
-          project_id: ${{ vars.NEON_PROJECT_ID }}
-          branch: preview/${{ github.event.pull_request.head.ref }}
-          api_key: ${{ secrets.NEON_API_KEY }}
+      # 키가 운영 저장소까지 다룰 수 있어 남이 만든 액션에 넘기지 않고 Neon API 를 직접 부른다.
+      - name: 미리보기 복사본 지우기
+        env:
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+          NEON_PROJECT_ID: ${{ vars.NEON_PROJECT_ID }}
+          BRANCH: preview/${{ github.event.pull_request.head.ref }}
+        run: |
+          set -euo pipefail
+          api="https://console.neon.tech/api/v2/projects/$NEON_PROJECT_ID/branches"
+          list=$(curl -fsS -G "$api" -H "Authorization: Bearer $NEON_API_KEY" --data-urlencode "search=$BRANCH" --data-urlencode "limit=100")
+          # 이름이 똑같고, 기본도 보호 대상도 아닌 것만 고른다.
+          id=$(jq -r --arg name "$BRANCH" '.branches[] | select(.name == $name and .default != true and .protected != true) | .id' <<<"$list")
+          if [ -z "$id" ]; then
+            echo "지울 복사본이 없어요: $BRANCH"
+            exit 0
+          fi
+          curl -fsS -X DELETE "$api/$id" -H "Authorization: Bearer $NEON_API_KEY" >/dev/null
+          echo "지웠어요: $BRANCH"
