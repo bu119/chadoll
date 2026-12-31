@@ -51,7 +51,7 @@ export async function Hero() {
       <div className="relative px-5 pt-3.5 md:flex md:flex-col md:justify-center md:p-0 min-[75rem]:justify-start">
         {/* 휴대폰은 이 칸 바로 위, 곧 사진 아래쪽에 얹힌다. 데스크톱은 묶음이 없는 것처럼 글 칸에 그대로 놓인다. */}
         <div className="absolute inset-x-0 bottom-full px-5 pb-4 text-paper md:contents md:text-ink">
-          <h1 className="font-serif text-[min((100vw_-_40px)/4.49,100px)] font-normal leading-none tracking-[0.01em] md:-ml-[0.05em] md:-mt-[0.042em] min-[75rem]:mt-[0.03em] md:text-[min(10.1vw,144px)] md:font-light md:leading-[0.8]">
+          <h1 className="font-serif text-[min((100vw_-_40px)/4.49,100px)] font-normal leading-none tracking-[0.01em] md:-ml-[0.05em] md:-mt-[0.042em] min-[75rem]:-mt-[0.026em] md:text-[min(10.1vw,144px)] md:font-light md:leading-[0.8]">
             {site.name}
           </h1>
         </div>
@@ -71,7 +71,7 @@ export async function Hero() {
             <span className="md:text-[clamp(22px,2vw,28px)]">일째 함께하는 중</span>
           </span>
           <LeashLine className="-mt-1.5 shrink-0 md:mt-0" />
-          <WalkScene className="-mb-[9px] mr-3 hidden w-[min(23.6vw,340px)] self-end min-[75rem]:block" />
+          <WalkScene className="-mb-[9px] mr-3 hidden w-[min(29vw,410px)] self-end min-[75rem]:block" />
         </Link>
       </div>
     </section>

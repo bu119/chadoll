@@ -32,7 +32,7 @@
 
   @keyframes walk-in {
     from {
-      transform: translateX(-100%);
+      transform: translateX(-58%);
       opacity: 0;
     }
     12% {
