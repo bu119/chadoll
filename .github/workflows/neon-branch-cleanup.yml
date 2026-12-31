@@ -1,0 +1,22 @@
+# PR 을 합치거나 닫으면 그 미리보기가 쓰던 저장소 복사본(Neon branch preview/<브랜치>)을 지운다.
+# 무료 저장소는 복사본을 포함해 10개까지라, 쌓이면 다음 미리보기 배포가 실패한다.
+# 필요한 값: 저장소 설정의 secret NEON_API_KEY(이 프로젝트 전용 키), variable NEON_PROJECT_ID
+name: 미리보기 저장소 정리
+
+on:
+  pull_request:
+    types: [closed]
+
+permissions: {}
+
+jobs:
+  delete-branch:
+    # 다른 사람 저장소(fork)에서 온 PR 에는 실행하지 않는다. 지우는 이름은 늘 preview/ 로 시작해 실제 저장소는 닿지 않는다.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: neondatabase/delete-branch-action@v3
+        with:
+          project_id: ${{ vars.NEON_PROJECT_ID }}
+          branch: preview/${{ github.event.pull_request.head.ref }}
+          api_key: ${{ secrets.NEON_API_KEY }}
