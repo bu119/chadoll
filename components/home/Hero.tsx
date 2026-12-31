@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AgeText } from "@/components/home/AgeText";
 import { DaysText } from "@/components/home/DaysText";
+import { WalkScene } from "@/components/home/WalkScene";
 import { WinterSnow } from "@/components/home/WinterSnow";
 import { LeashLine } from "@/components/ui/LeashLine";
 import { heroPhoto } from "@/lib/gallery";
@@ -58,12 +59,14 @@ export async function Hero() {
           간식과 산책을 사랑하는 <AgeText serverAge={age} />살 {chadol.breedName}, {chadol.fullName}이에요. 동네에서는 신사로
           통해요.
         </p>
-        <Link href="/about#timeline" className="press mt-4 block [@media(max-height:570px)]:mt-12 md:mt-14 max-w-[460px]">
+        <Link href="/about#timeline" className="press relative mt-4 block max-w-[460px] md:mt-14 min-[1200px]:max-w-none [@media(max-height:570px)]:mt-12">
           <span className="font-serif text-[42px] font-light leading-none lining-nums md:text-[76px] md:leading-tight">
             <DaysText serverDays={daysTogether} />
           </span>{" "}
           <span className="md:text-[clamp(22px,2vw,28px)]">일째 함께하는 중</span>
           <LeashLine className="-mt-1.5 md:mt-0" />
+          {/* 넓은 화면에서는 줄이 글 칸 끝까지 이어져 누나와 차돌이가 걷는 길이 된다. */}
+          <WalkScene className="absolute bottom-[7px] right-2 hidden w-[clamp(150px,14.2vw,204px)] min-[1200px]:block" />
         </Link>
       </div>
     </section>
