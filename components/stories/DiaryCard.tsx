@@ -8,7 +8,7 @@ export function DiaryCard({ diary }: { diary: Diary }) {
   return (
     <Link href={`/stories/${diary.slug}`} className="group block">
       <DiaryPhotos photos={diary.photos} />
-      <span className="mt-3.5 block text-[17px] text-shade">
+      <span className="mt-3.5 block text-[18px] text-shade">
         {getMonthLabel(diary.date)} · {diary.category}
       </span>
       <h3 className="text-[28px] font-semibold leading-snug tracking-[-0.02em] group-hover:underline-moss md:text-[32px]">

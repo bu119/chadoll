@@ -9,7 +9,7 @@ export function DiaryLead({ diary }: { diary: Diary }) {
     <Link href={`/stories/${diary.slug}`} className="group grid gap-4 md:grid-cols-[8fr_4fr] md:items-end md:gap-10">
       <DiaryPhotos photos={diary.photos} preload />
       <span className="block">
-        <span className="block text-[17px] text-shade">
+        <span className="block text-[18px] text-shade">
           {getMonthLabel(diary.date)} · {diary.category}
         </span>
         <h2 className="mt-1 text-[30px] font-bold leading-tight tracking-[-0.03em] group-hover:underline-moss md:text-[40px]">
