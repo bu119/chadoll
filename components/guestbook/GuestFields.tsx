@@ -1,14 +1,19 @@
 "use client";
 
-import { useId } from "react";
+import { useId, type ReactNode } from "react";
 import type { GuestInput } from "@/lib/guestbook";
 import { MAX_MESSAGE, MAX_NICKNAME } from "@/lib/guestbook-options";
 
+/** 일기 쓰기·로그인의 칸과 같은 모양 */
+const field = "min-h-14 w-full min-w-0 rounded-xl border border-shade bg-paper px-4 placeholder:text-shade";
+
 /** 한마디를 먼저 쓰고, 끝에 닉네임을 적는다. 글자 수는 거의 다 찼을 때만 보여준다. 새로 쓸 때와 고칠 때 같이 쓴다. */
-export function GuestFields({ value, onChange, autoFocus = false }: {
+export function GuestFields({ value, onChange, autoFocus = false, action }: {
   value: GuestInput;
   onChange: (value: GuestInput) => void;
   autoFocus?: boolean;
+  /** 닉네임 칸 옆에 둘 버튼 */
+  action?: ReactNode;
 }) {
   const id = useId();
 
@@ -33,12 +38,12 @@ export function GuestFields({ value, onChange, autoFocus = false }: {
         placeholder="차돌아, 오늘 산책은 어땠어?"
         value={value.message}
         onChange={(event) => onChange({ ...value, message: event.target.value })}
-        className="mt-1.5 block w-full resize-none border-b border-shade bg-paper pb-2 text-[20px] leading-[1.6] placeholder:text-shade focus-visible:border-moss focus-visible:outline-hidden! focus-visible:shadow-[inset_0_-2px_0_var(--color-moss)]"
+        className={`${field} mt-2 block resize-none py-3`}
       />
-      <div className="mt-5 flex items-center gap-4">
-        <label htmlFor={`${id}-nickname`} className="shrink-0 font-semibold">
-          닉네임
-        </label>
+      <label htmlFor={`${id}-nickname`} className="mt-4 block font-semibold">
+        닉네임
+      </label>
+      <div className="mt-2 flex gap-3">
         <input
           id={`${id}-nickname`}
           required
@@ -46,8 +51,9 @@ export function GuestFields({ value, onChange, autoFocus = false }: {
           autoComplete="nickname"
           value={value.nickname}
           onChange={(event) => onChange({ ...value, nickname: event.target.value })}
-          className="min-h-12 w-full min-w-0 border-b border-shade bg-paper text-[20px] focus-visible:border-moss focus-visible:outline-hidden! focus-visible:shadow-[inset_0_-2px_0_var(--color-moss)]"
+          className={field}
         />
+        {action}
       </div>
     </>
   );
