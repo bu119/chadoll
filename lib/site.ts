@@ -10,6 +10,8 @@ export const site = {
   description:
     "세상에서 제일 귀여운 간식 사냥꾼, 갈색 포메라니안 차돌이의 사진과 이야기를 모아 둔 집이에요.",
   ogImage: "/images/home/og.jpg",
+  /** 해마다 1월 1일 하루만 표지에 띄우는 인사 */
+  newYearGreeting: "새해 복 많이 받으세요",
 } as const;
 
 /** 사이트 주소. 메타데이터·sitemap 에서 쓴다. */
