@@ -1,5 +1,5 @@
 // 겨울 표지에서 차돌이 귀 끝과 정수리에 쌓이는 눈(components/home/WinterSnow.tsx)을 만든다.
-// 표지 사진(main.jpg)의 털 결을 읽어, 윗면은 소복하고 아래로 갈수록 털 사이로 스며드는 투명한 그림으로 저장한다.
+// 표지 사진(main.jpg)의 털 결을 읽어, 소복하게 얹히고 밑자락이 부드럽게 옅어지는 투명한 그림으로 저장한다.
 // 자리는 사진 좌표(1200×1600)로 적는다. 표지 사진을 바꾸면 line 을 새 털 윗선에 맞추고 다시 만든다.
 // 실행: node scripts/snow-on-fur.mjs
 import path from "node:path";
@@ -13,7 +13,7 @@ const SCALE = 2;
 /**
  * box: 그림이 놓이는 칸(left, top, width, height)
  * line: 털 윗선. 눈은 이 선의 처음부터 끝까지 덮이고 양 끝으로 갈수록 얇아진다
- * thick: 윗선 위로 쌓인 두께, depth: 털 속으로 스며드는 깊이
+ * thick: 윗선 위로 쌓인 두께, depth: 윗선 아래로 덮인 깊이
  */
 const PILES = [
   {
@@ -21,21 +21,21 @@ const PILES = [
     box: [250, 80, 190, 120],
     line: [[266, 145], [282, 132], [300, 124], [340, 120], [378, 123], [398, 134], [412, 150]],
     thick: 13,
-    depth: 30,
+    depth: 18,
   },
   {
     name: "right-ear",
     box: [840, 80, 190, 120],
     line: [[856, 144], [872, 133], [897, 127], [927, 125], [968, 130], [990, 144], [1004, 158]],
     thick: 13,
-    depth: 30,
+    depth: 18,
   },
   {
     name: "crown",
     box: [510, 160, 250, 140],
     line: [[528, 233], [560, 227], [600, 222], [640, 220], [680, 221], [710, 219], [738, 213]],
     thick: 22,
-    depth: 44,
+    depth: 25,
   },
 ];
 
@@ -79,7 +79,7 @@ for (const { name, box, line, thick, depth } of PILES) {
     const image = sharp(crop).resize(W, H, { kernel: "cubic" }).greyscale();
     return (blur ? image.blur(blur) : image).raw().toBuffer();
   };
-  // 털 한 올 한 올의 밝고 어두운 결: 밝은 올 위에는 눈이 얹히고, 어두운 틈은 비워 둔다
+  // 털 한 올 한 올의 밝고 어두운 결: 밝은 올에는 눈이 조금 더, 어두운 틈에는 조금 덜 얹힌다
   const [sharpGrey, softGrey] = await Promise.all([grey(1), grey(9)]);
 
   const [x0, x1] = [line[0][0], line[line.length - 1][0]];
@@ -93,9 +93,9 @@ for (const { name, box, line, thick, depth } of PILES) {
       if (u <= 0 || u >= 1) continue;
       // 가운데가 두툼하고 양 끝이 얇은 모양에 굴곡을 섞는다
       const body = Math.pow(Math.sin(Math.PI * u), 0.6);
-      const lump = noise(x / 17, 3) * 0.55 + noise(x / 7, 9) * 0.3 + noise(x / 2.6, 21) * 0.15;
+      const lump = noise(x / 24, 3) * 0.6 + noise(x / 10, 9) * 0.3 + noise(x / 3, 21) * 0.1;
       const h = thick * body * (0.55 + 0.75 * lump);
-      const d = depth * body * (0.45 + 0.9 * noise(x / 9, 40) * 0.6 + 0.5 * noise(x / 3, 50));
+      const d = depth * body * (0.7 + 0.6 * noise(x / 15, 40));
       const base = lineAt(line, x) + 3;
       const i = py * W + px;
       const strand = (sharpGrey[i] - softGrey[i]) / 22;
@@ -104,16 +104,12 @@ for (const { name, box, line, thick, depth } of PILES) {
       let alpha;
       if (y < base) {
         // 윗면: 알갱이가 보일 만큼만 흐트러진 소복한 테두리
-        const edge = base - h + grain * 3.4;
+        const edge = base - h + grain * 2.6;
         alpha = smooth(edge - 0.9, edge + 1.3, y);
       } else {
-        // 아랫면: 깊어질수록 털 올 사이로 드문드문 남는다
+        // 아랫면: 파고들지 않고 털 위에 얹힌 채, 둥근 밑자락이 부드럽게 옅어진다. 털 결은 살짝만 비친다
         const t = (y - base) / Math.max(d, 1);
-        const packed = smooth(0.2, 0.8, 1.1 - t + strand * 0.75 * smooth(0, 0.3, t) + grain * 0.45);
-        // 그 아래로는 털끝에 흩뿌려진 눈가루가 성기게 이어진다
-        const speck = smooth(0.7, 0.86, noise(x / 1.5 + 30, y / 1.9 + 30) + strand * 0.1);
-        const dust = speck * (1 - smooth(0.7, 2.3, t)) * 0.85;
-        alpha = Math.max(packed * (1 - smooth(0.7, 1.5, t) * 0.7), dust);
+        alpha = 1 - smooth(0.05, 1.2, t + (noise(x / 5, 60) - 0.5) * 0.5 + grain * 0.2 - strand * 0.16 * smooth(0.2, 0.7, t));
       }
       alpha *= smooth(0, 0.14, Math.min(u, 1 - u) + grain * 0.12);
       if (alpha <= 0.01) continue;

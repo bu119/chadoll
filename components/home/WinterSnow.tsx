@@ -32,7 +32,7 @@ const flakes: Flake[] = [
 ];
 
 /**
- * 머리 위에 쌓인 눈(원본 사진 좌표 1200×1600). 사진의 털 결을 읽어 만든 투명한 그림이라 아래쪽이 털 사이로 스며든다.
+ * 머리 위에 쌓인 눈(원본 사진 좌표 1200×1600). 밑자락이 부드럽게 옅어지는 투명한 그림이라 털 위에 살포시 얹혀 보인다.
  * 그림과 자리는 scripts/snow-on-fur.mjs 의 box 와 같다.
  */
 const piles = [
@@ -87,13 +87,13 @@ export function WinterSnow() {
 
       {/* 원본 사진(1200×1600)과 같은 좌표의 레이어. slice 는 사진의 object-cover object-top 과 같은 방식으로 잘려서 칸 비율이 달라도 위치가 맞는다. */}
       <svg viewBox="0 0 1200 1600" preserveAspectRatio="xMidYMin slice" className="absolute inset-0 h-full w-full">
-        {/* 쌓인 눈: 귀 끝 → 정수리 순서로 털 윗선(그림 높이의 45%쯤)에서부터 자란다. */}
+        {/* 쌓인 눈: 귀 끝 → 정수리 순서로 눈 밑자락(그림 높이의 55%쯤)은 그대로 두고 위로만 소복해진다. */}
         {piles.map(({ name, delay, ...box }) => (
           <image
             key={name}
             href={`/images/snow/${name}.webp`}
             {...box}
-            className="origin-[50%_45%] [transform-box:fill-box] motion-safe:animate-snow-pile"
+            className="origin-[50%_55%] [transform-box:fill-box] motion-safe:animate-snow-pile"
             style={{ animationDelay: `${delay}s` }}
           />
         ))}
