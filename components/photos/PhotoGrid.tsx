@@ -1,5 +1,5 @@
-import { PhotoButton } from "@/components/moments/PhotoViewer";
-import { Count } from "@/components/moments/TopicPreview";
+import { PhotoButton } from "@/components/photos/PhotoViewer";
+import { Count } from "@/components/photos/TopicPreview";
 import { SectionHead } from "@/components/ui/SectionHead";
 import type { Photo } from "@/lib/gallery";
 

@@ -27,7 +27,7 @@ export default async function AboutPage() {
       year,
       age: age === 0 ? `생후 ${months}개월` : `${age}살`,
       note: photo.note,
-      href: group ? ageHref(group) : "/moments/age",
+      href: group ? ageHref(group) : "/photos/age",
     };
   });
 
@@ -53,7 +53,7 @@ export default async function AboutPage() {
             <Link href="/diaries" className="btn max-md:flex-1 max-md:px-2.5">
               일기 읽기
             </Link>
-            <Link href="/moments" className="btn-line max-md:flex-1 max-md:px-2.5">
+            <Link href="/photos" className="btn-line max-md:flex-1 max-md:px-2.5">
               사진 보기
             </Link>
           </div>

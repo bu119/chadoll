@@ -33,7 +33,7 @@ export function GuestFields({ value, onChange, autoFocus = false }: {
         placeholder="차돌아, 오늘 산책은 어땠어?"
         value={value.message}
         onChange={(event) => onChange({ ...value, message: event.target.value })}
-        className="mt-1.5 block w-full resize-none border-b border-shade bg-paper pb-2 text-[20px] leading-[1.6] placeholder:text-shade outline-none focus-visible:border-moss focus-visible:shadow-[inset_0_-2px_0_var(--color-moss)]"
+        className="mt-1.5 block w-full resize-none border-b border-shade bg-paper pb-2 text-[20px] leading-[1.6] placeholder:text-shade focus-visible:border-moss focus-visible:outline-hidden! focus-visible:shadow-[inset_0_-2px_0_var(--color-moss)]"
       />
       <div className="mt-5 flex items-center gap-4">
         <label htmlFor={`${id}-nickname`} className="shrink-0 font-semibold">
@@ -46,7 +46,7 @@ export function GuestFields({ value, onChange, autoFocus = false }: {
           autoComplete="nickname"
           value={value.nickname}
           onChange={(event) => onChange({ ...value, nickname: event.target.value })}
-          className="min-h-12 w-full min-w-0 border-b border-shade bg-paper text-[20px] outline-none focus-visible:border-moss focus-visible:shadow-[inset_0_-2px_0_var(--color-moss)]"
+          className="min-h-12 w-full min-w-0 border-b border-shade bg-paper text-[20px] focus-visible:border-moss focus-visible:outline-hidden! focus-visible:shadow-[inset_0_-2px_0_var(--color-moss)]"
         />
       </div>
     </>

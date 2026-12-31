@@ -11,7 +11,7 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
-import { usePinchZoom } from "@/components/moments/usePinchZoom";
+import { usePinchZoom } from "@/components/photos/usePinchZoom";
 import { photoShape } from "@/components/ui/Photo";
 import { getAgeLabel, getMonthLabel } from "@/lib/date";
 import type { Photo } from "@/lib/gallery";
@@ -25,7 +25,7 @@ const ViewerContext = createContext<OpenPhoto | null>(null);
 const VIEWER_SIZES = "(min-width: 768px) 768px, 100vw";
 /** 이만큼 옆으로 밀면 다음 사진으로 넘긴다. */
 const SWIPE_DISTANCE = 50;
-/** 주소에 붙는 이름: /moments?photo=gallery-44 */
+/** 주소에 붙는 이름: /photos?photo=gallery-44 */
 const PARAM = "photo";
 
 const roundButton =

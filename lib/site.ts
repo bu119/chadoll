@@ -139,7 +139,7 @@ export type NavItem = {
 const navItems: NavItem[] = [
   { href: "/about", label: "소개", enabled: true },
   { href: "/diaries", label: "일기", enabled: true },
-  { href: "/moments", label: "사진", enabled: true },
+  { href: "/photos", label: "사진", enabled: true },
   { href: "/guestbook", label: "방명록", enabled: true },
 ];
 

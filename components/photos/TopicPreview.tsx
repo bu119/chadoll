@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PhotoButton } from "@/components/moments/PhotoViewer";
+import { PhotoButton } from "@/components/photos/PhotoViewer";
 import { SectionHead } from "@/components/ui/SectionHead";
 import type { GroupLayout, SceneGroup } from "@/lib/gallery";
 
@@ -31,7 +31,7 @@ export function TopicPreview({ group, first = false }: { group: SceneGroup; firs
       >
         {group.photos.length > group.preview.length ? (
           <Link
-            href={`/moments/${group.id}`}
+            href={`/photos/${group.id}`}
             aria-label={`${group.title} 사진 ${group.photos.length}장 모두 보기`}
             className="inline-flex min-h-12 items-center font-semibold underline-moss hover:underline-offset-4"
           >

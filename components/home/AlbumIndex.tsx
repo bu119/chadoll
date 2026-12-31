@@ -14,7 +14,7 @@ export function AlbumIndex({ topics }: { topics: AlbumTopic[] }) {
     <ul className="grid grid-cols-3 gap-x-2.5 gap-y-5 md:grid-cols-6 md:gap-x-5 md:gap-y-9">
       {topics.map(({ id, title, count, cover }, i) => (
         <li key={id} className={i === 0 ? "col-span-2 row-span-2" : ""}>
-          <Link href={`/moments/${id}`} className="group flex h-full flex-col text-lg font-semibold leading-snug hover:text-moss">
+          <Link href={`/photos/${id}`} className="group flex h-full flex-col text-lg font-semibold leading-snug hover:text-moss">
             {/* 큰 사진은 옆 두 줄의 높이를 그대로 채워 위아래 선과 이름 줄이 맞는다. */}
             <span className={`relative mb-2 block md:mb-3 ${i === 0 ? "flex-1" : "aspect-square md:aspect-[4/5]"} ${photoShape}`}>
               <Image
