@@ -23,20 +23,15 @@ export function GuestForm() {
 
   return (
     <form onSubmit={submit}>
-      <GuestFields
-        value={value}
-        onChange={setValue}
-        action={
-          // disabled 로 막으면 누른 버튼에서 초점이 사라지므로 aria-disabled 로 알린다.
-          <button type="submit" aria-disabled={pending} className="btn shrink-0 px-6 aria-disabled:opacity-60">
-            {pending ? "남기는 중" : "남기기"}
-          </button>
-        }
-      />
+      <GuestFields value={value} onChange={setValue} />
+      <p className="mt-3 text-base text-shade">누구나 볼 수 있으니 연락처는 적지 말아 주세요.</p>
+      {/* disabled 로 막으면 누른 버튼에서 초점이 사라지므로 aria-disabled 로 알린다. */}
+      <button type="submit" aria-disabled={pending} className="btn mt-4 w-full aria-disabled:opacity-60">
+        {pending ? "남기는 중" : "남기기"}
+      </button>
       <p role="status" className="font-semibold not-empty:mt-4">
         {notice}
       </p>
-      <p className="mt-3 text-base text-shade">누구나 볼 수 있으니 연락처는 적지 말아 주세요.</p>
     </form>
   );
 }

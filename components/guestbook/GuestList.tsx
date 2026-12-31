@@ -84,7 +84,7 @@ function Entry({ entry, rights }: { entry: GuestEntry; rights: Promise<GuestRigh
   }
 
   return (
-    <li className="mt-8 first:mt-0">
+    <li className="border-t border-apricot pb-4 pt-6">
       {mode === "edit" ? (
         <form onSubmit={save}>
           <h3 className="sr-only">글 수정</h3>
@@ -147,7 +147,7 @@ export function GuestList({ entries, rights }: { entries: GuestEntry[]; rights: 
         ))}
       </ul>
       {entries.length > shown ? (
-        <button type="button" onClick={() => setShown(shown + STEP)} className="btn-line mt-8 w-full">
+        <button type="button" onClick={() => setShown(shown + STEP)} className="btn-line mt-4 w-full">
           더 보기
         </button>
       ) : null}
