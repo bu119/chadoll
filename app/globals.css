@@ -25,6 +25,43 @@
   /* 누를 때·올릴 때 움직임 */
   --ease-soft: cubic-bezier(0.23, 1, 0.32, 1);
 
+  /* 표지의 산책 그림(WalkScene). 글 칸 왼쪽에서 걸어 들어와 오른쪽에 멈춘다. 걸음은 처음 자세로 끝난다. */
+  --animate-walk-in: walk-in 5s 0.5s cubic-bezier(0.35, 0.35, 0.6, 1) both;
+  --animate-walk-step: walk-step 0.5s 0.5s ease-in-out 10 alternate both;
+  --animate-walk-wag: walk-wag 0.25s 0.5s ease-in-out 24 alternate both;
+
+  @keyframes walk-in {
+    from {
+      transform: translateX(-58%);
+      opacity: 0;
+    }
+    12% {
+      opacity: 1;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes walk-step {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(var(--walk-swing, 18deg));
+    }
+  }
+
+  @keyframes walk-wag {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(-8deg);
+    }
+  }
+
   /* 겨울 표지(WinterSnow). 속도·시작 시각은 눈송이·눈 더미마다 따로 준다.
      내리는 눈: 위에서 아래로 한 번 내리고 바닥 가까이에서 스르르 사라진다. */
   --animate-snow-fall: snow-fall 5s linear both;
