@@ -5,8 +5,8 @@ import { friends } from "@/content/friends";
 import { getPhoto, getSceneGroup } from "@/lib/gallery";
 
 /** 소개 안의 작은 친구 코너. 친구가 늘면 따로 페이지를 연다(로드맵 4단계). */
-export function Friends() {
-  const count = getSceneGroup("friends")?.photos.length ?? 0;
+export async function Friends() {
+  const count = (await getSceneGroup("friends"))?.photos.length ?? 0;
   return (
     <section className="wrap mt-24 md:mt-44">
       <SectionHead title="차돌이의 친구들">

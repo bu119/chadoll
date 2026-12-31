@@ -1,18 +1,26 @@
-// 저장소(Neon)에 일기 표를 만들고, content/diary.ts 의 새 일기와 고친 일기를 옮긴다.
-// npm run build 앞에 저절로 실행된다. 파일에 없는 일기는 지우지 않는다.
-// 휴대폰으로 올리고 고치는 화면이 생기면(2단계) 파일이 저장소의 글을 덮지 않게 옮기기를 없앤다.
+// 저장소(Neon)에 표를 만들고 홈페이지에 처음부터 있던 사진과 일기를 옮긴다. npm run build 앞에 저절로 실행된다.
+// 일기는 비어 있을 때만 옮긴다. 그 뒤로는 저장소의 글이 기준이라, 휴대폰에서 쓴 글을 파일이 덮지 않는다.
+// 처음 사진(content/photos.ts)의 설명·장면·찍은 달은 파일이 기준이라 배포할 때마다 맞춘다.
 // 저장소를 연결하지 않았으면(DATABASE_URL 없음) 건너뛴다.
+import { readFile } from "node:fs/promises";
 import { neon } from "@neondatabase/serverless";
 import { diaryEntries } from "../content/diary.ts";
+import { photoScenes } from "../content/photos.ts";
 
 const url = process.env.DATABASE_URL_UNPOOLED ?? process.env.DATABASE_URL;
 
 if (!url) {
-  console.log("일기 저장소가 연결되지 않아 content/diary.ts 를 그대로 써요.");
+  console.log("저장소가 연결되지 않아 파일의 사진과 일기를 그대로 써요.");
 } else {
   const sql = neon(url);
+  const takenDates = JSON.parse(await readFile(new URL("../content/photo-dates.json", import.meta.url), "utf8"));
+  const photos = JSON.stringify(
+    photoScenes.flatMap((scene) =>
+      scene.photos.map((photo) => ({ ...photo, scene: scene.id, taken: takenDates[photo.id] ?? null })),
+    ),
+  );
   // 파일은 새 일기가 맨 위라서, 거꾸로 넣어 새 일기의 position 이 가장 크게 한다.
-  const entries = JSON.stringify(diaryEntries.toReversed());
+  const diaries = JSON.stringify(diaryEntries.toReversed());
 
   const results = await sql.transaction([
     // 배포 두 개가 한꺼번에 실행해도 한 번만 옮기도록 차례를 세운다.
@@ -24,30 +32,65 @@ if (!url) {
         title text not null,
         category text not null,
         body text[] not null,
-        photos text[] not null check (cardinality(photos) > 0),
+        photos text[],
         created_at timestamptz not null default now()
       )`,
     // 먼저 만든 표에도 똑같이 맞춘다. 분류를 바꾸면 content/diary.ts 의 diaryCategories 와 함께 고친다.
+    // photos 칸은 photos 표로 옮겼다. 이전 배포가 읽을 수 있게 남겨 두고 다음 단계에서 지운다.
     sql`
       alter table diaries
+        alter column photos drop not null,
+        add column if not exists share_src text,
         add column if not exists updated_at timestamptz not null default now(),
         drop constraint if exists diaries_category_check,
         add constraint diaries_category_check check (category in ('일상', '산책', '여행', '기념일'))`,
+    sql`
+      create table if not exists photos (
+        position bigint generated always as identity primary key,
+        id text not null unique,
+        src text not null,
+        alt text not null,
+        width integer not null,
+        height integer not null,
+        focus text,
+        taken text,
+        scene text,
+        diary_slug text references diaries (slug) on update cascade on delete set null,
+        diary_order integer,
+        created_at timestamptz not null default now()
+      )`,
+    // 로그인한 기기. 쿠키의 값은 저장하지 않고 그 해시만 둔다.
+    sql`create table if not exists sessions (token_hash text primary key, expires_at timestamptz not null)`,
+    sql`create table if not exists login_attempts (ip_hash text not null, at timestamptz not null default now())`,
+    sql`
+      insert into photos (id, src, alt, width, height, focus, taken, scene)
+      select p->>'id', '/images/home/' || (p->>'id') || '.jpg', p->>'alt', 1200, 1600, p->>'focus', p->>'taken', p->>'scene'
+      from jsonb_array_elements(${photos}::jsonb) with ordinality as list(p, n)
+      order by n
+      on conflict (id) do update
+        set alt = excluded.alt, focus = excluded.focus, taken = excluded.taken, scene = excluded.scene`,
     sql`
       insert into diaries (slug, title, category, body, photos)
       select
         entry->>'slug', entry->>'title', entry->>'category',
         array(select value from jsonb_array_elements_text(entry->'body') with ordinality order by ordinality),
         array(select value from jsonb_array_elements_text(entry->'photos') with ordinality order by ordinality)
-      from jsonb_array_elements(${entries}::jsonb) with ordinality as list(entry, n)
-      order by n
-      on conflict (slug) do update
-        set title = excluded.title, category = excluded.category, body = excluded.body, photos = excluded.photos,
-          updated_at = now()
-        where (diaries.title, diaries.category, diaries.body, diaries.photos)
-          is distinct from (excluded.title, excluded.category, excluded.body, excluded.photos)
-      returning slug`,
-    sql`select count(*)::int as count from diaries`,
+      from jsonb_array_elements(${diaries}::jsonb) with ordinality as list(entry, n)
+      where not exists (select 1 from diaries)
+      order by n`,
+    // 일기에 적힌 사진 이름을 photos 표의 연결로 옮긴다. 이미 연결된 일기는 건드리지 않는다.
+    sql`
+      update photos p set diary_slug = d.slug, diary_order = x.n
+      from diaries d, unnest(d.photos) with ordinality as x(id, n)
+      where p.id = x.id and p.diary_slug is null
+        and not exists (select 1 from photos q where q.diary_slug = d.slug)`,
+    sql`
+      select
+        (select count(*) from diaries)::int as diaries,
+        (select count(*) from photos where scene is not null)::int as photos,
+        (select count(*) from diaries d where not exists (select 1 from photos p where p.diary_slug = d.slug))::int as bare`,
   ]);
-  console.log(`일기 저장소: 새로 옮기거나 고친 일기 ${results[3].length}편, 모두 ${results[4][0].count}편`);
+  const [counts] = results.at(-1);
+  console.log(`저장소: 일기 ${counts.diaries}편, 사진 ${counts.photos}장`);
+  if (counts.bare > 0) throw new Error(`사진이 연결되지 않은 일기가 ${counts.bare}편 있어요.`);
 }

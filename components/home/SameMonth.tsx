@@ -8,7 +8,7 @@ import { getTodaySnapshot } from "@/lib/today";
 /** 홈 "해마다 N월의 차돌이": 이번 달과 같은 달에 찍은 지난 사진. 휴대폰은 옆으로 넘기고, 데스크톱은 마지막(가장 가까운) 사진을 크게 둔다. 누르면 그 자리에서 크게 열린다. */
 export async function SameMonth() {
   const { month } = await getTodaySnapshot();
-  const photos = getPhotosOfMonth(month);
+  const photos = await getPhotosOfMonth(month);
   const diaries = await getDiariesByPhoto();
 
   return (

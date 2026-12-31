@@ -2,6 +2,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import { diaryCategories, diaryEntries, type DiaryCategory, type DiaryEntry } from "@/content/diary";
 import { getDb } from "@/lib/db";
 import { getPhoto, type Photo } from "@/lib/gallery";
+import { readStoredPhotos } from "@/lib/photo-store";
 
 export type Diary = {
   slug: string;
@@ -11,18 +12,31 @@ export type Diary = {
   photos: Photo[];
   /** 일기 날짜 (첫 사진을 찍은 달, "2026-12") */
   date: string;
+  /** 올린 일기의 공유 미리보기 사진. 처음 일기는 content/og-images.json 에서 정한다. */
+  shareSrc?: string;
 };
 
-/** 저장한 일기를 새로 넣은 것부터 읽는다. 저장소를 연결하기 전에는 content/diary.ts 를 그대로 쓴다. */
-async function readEntries(): Promise<DiaryEntry[]> {
-  const sql = getDb();
-  if (!sql) return diaryEntries;
+type Entry = Omit<DiaryEntry, "photos"> & { photos: Photo[]; shareSrc?: string };
 
-  const rows = await sql`select slug, title, category, body, photos from diaries order by position desc`;
+/** 저장한 일기를 새로 넣은 것부터 읽는다. 저장소를 연결하기 전에는 content/diary.ts 를 그대로 쓴다. */
+async function readEntries(): Promise<Entry[]> {
+  const sql = getDb();
+  const stored = await readStoredPhotos();
+  if (!sql || !stored) return diaryEntries.map((entry) => ({ ...entry, photos: entry.photos.map(getPhoto) }));
+
+  const rows = await sql`select slug, title, category, body, share_src from diaries order by position desc`;
   return rows.map((row) => {
     const category = diaryCategories.find((name) => name === row.category);
     if (!category) throw new Error(`모르는 분류의 일기: ${row.slug}`);
-    return { slug: row.slug, title: row.title, category, body: row.body, photos: row.photos };
+    const photos = stored.filter((item) => item.diarySlug === row.slug).sort((a, b) => a.diaryOrder - b.diaryOrder);
+    return {
+      slug: row.slug,
+      title: row.title,
+      category,
+      body: row.body,
+      photos,
+      ...(row.share_src ? { shareSrc: row.share_src } : {}),
+    };
   });
 }
 
@@ -34,10 +48,9 @@ export async function getDiaries(): Promise<Diary[]> {
 
   return (await readEntries())
     .map((entry) => {
-      const photos = entry.photos.map(getPhoto);
-      const date = photos[0]?.taken;
+      const date = entry.photos[0]?.taken;
       if (!date) throw new Error(`찍은 날이 있는 사진이 없는 일기: ${entry.slug}`);
-      return { ...entry, photos, date };
+      return { ...entry, date };
     })
     .sort((a, b) => b.date.localeCompare(a.date));
 }

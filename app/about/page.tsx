@@ -7,7 +7,7 @@ import { Photo } from "@/components/ui/Photo";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { ToTop } from "@/components/ui/ToTop";
 import { getTakenDate } from "@/lib/date";
-import { ageHref, farewellPhoto, getGrowthPhotos, getMomentsByAge } from "@/lib/gallery";
+import { ageHref, farewellPhoto, getAgeGroups, getGrowthPhotos } from "@/lib/gallery";
 import { pageMetadata } from "@/lib/metadata";
 import { chadol } from "@/lib/site";
 
@@ -17,10 +17,11 @@ export const metadata = pageMetadata({
   path: "/about",
 });
 
-export default function AboutPage() {
-  const frames = getGrowthPhotos().map((photo) => {
+export default async function AboutPage() {
+  const groups = await getAgeGroups();
+  const frames = (await getGrowthPhotos()).map((photo) => {
     const { year, age, months } = getTakenDate(photo.taken);
-    const group = getMomentsByAge(age);
+    const group = groups.find((item) => item.ages.includes(age));
     return {
       photo,
       year,
