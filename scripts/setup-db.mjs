@@ -27,6 +27,12 @@ if (!url) {
         photos text[] not null check (cardinality(photos) > 0),
         created_at timestamptz not null default now()
       )`,
+    // 먼저 만든 표에도 똑같이 맞춘다. 분류를 바꾸면 content/diary.ts 의 diaryCategories 와 함께 고친다.
+    sql`
+      alter table diaries
+        add column if not exists updated_at timestamptz not null default now(),
+        drop constraint if exists diaries_category_check,
+        add constraint diaries_category_check check (category in ('일상', '산책', '여행', '기념일'))`,
     sql`
       insert into diaries (slug, title, category, body, photos)
       select
@@ -36,11 +42,12 @@ if (!url) {
       from jsonb_array_elements(${entries}::jsonb) with ordinality as list(entry, n)
       order by n
       on conflict (slug) do update
-        set title = excluded.title, category = excluded.category, body = excluded.body, photos = excluded.photos
+        set title = excluded.title, category = excluded.category, body = excluded.body, photos = excluded.photos,
+          updated_at = now()
         where (diaries.title, diaries.category, diaries.body, diaries.photos)
           is distinct from (excluded.title, excluded.category, excluded.body, excluded.photos)
       returning slug`,
     sql`select count(*)::int as count from diaries`,
   ]);
-  console.log(`일기 저장소: 새로 옮기거나 고친 일기 ${results[2].length}편, 모두 ${results[3][0].count}편`);
+  console.log(`일기 저장소: 새로 옮기거나 고친 일기 ${results[3].length}편, 모두 ${results[4][0].count}편`);
 }
