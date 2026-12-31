@@ -95,7 +95,7 @@ export function MomentsView(props: MomentsViewProps) {
   return (
     <div className="wrap">
       <div>
-        <PageTitle title="차돌이의 하루하루">사진 {getPhotoCount()}장을 모았어요. 누르면 크게 보여요.</PageTitle>
+        <PageTitle title="차돌이의 순간들">사진 {getPhotoCount()}장을 모았어요. 누르면 크게 보여요.</PageTitle>
         <ViewSwitch byAge={byAge} />
       </div>
 
