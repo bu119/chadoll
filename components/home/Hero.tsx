@@ -10,7 +10,7 @@ import { getTodaySnapshot } from "@/lib/today";
 
 /**
  * 표지. 사진, 이름, 누구인지 한 문장, 함께한 날. 함께한 날은 소개의 자라 온 모습으로 이어진다.
- * 휴대폰은 이름과 서브타이틀을 사진 아래쪽에 얹고, 소개 문장은 사진 아래에 둔다.
+ * 휴대폰은 이름을 사진 아래쪽에 얹고, 소개 문장은 사진 아래에 둔다.
  *   사진 높이는 주소창이 보이는 첫 화면(100svh)에서 헤더(60px)와 소개 문장·함께한 날(136px)을 뺀 만큼이라 숫자까지 가려지지 않는다. 리드줄은 화면 끝에 걸려도 되고, 떠 있는 주소창(아이폰 사파리)에서는 줄까지 보인다.
  *   화면이 낮아도 102vw 를 지켜 글자가 얼굴을 덮지 않게 하고, 길어도 140vw 까지만 키워 귀가 잘리지 않게 한다.
  *   폭이 343px 이하면 소개가 세 줄이라 한 줄(27px)을 더 빼고, 펼친 폴드처럼 넓은 화면은 이름을 100px 까지만 키우고 사진을 그만큼 낮춘다.
@@ -40,10 +40,10 @@ export async function Hero() {
           />
           <WinterSnow />
         </div>
-        {/* 휴대폰: 밝은 가슴 털 위에서도 글자가 읽히게 턱 아래만 어둡게 한다. 털빛이 비치도록 이름 대비 3:1, 서브타이틀 4.5:1을 넉넉히 넘는 선까지만 어둡게 둔다. */}
+        {/* 휴대폰: 밝은 가슴 털 위에서도 글자가 읽히게 턱 아래만 어둡게 한다. 털빛이 비치도록 이름 대비 3:1을 넉넉히 넘는 선까지만 어둡게 둔다. */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-[calc(min(19.2vw,100px)_+_120px)] bg-gradient-to-t from-ink/72 via-ink/50 via-60% to-transparent md:hidden"
+          className="absolute inset-x-0 bottom-0 h-[calc(min(19.2vw,100px)_+_80px)] bg-gradient-to-t from-ink/72 via-ink/50 via-60% to-transparent md:hidden"
         />
       </div>
 
@@ -53,7 +53,6 @@ export async function Hero() {
           <h1 className="font-serif text-[min(19.2vw,100px)] font-normal leading-none tracking-[0.01em] md:-ml-[0.05em] md:pt-[0.03em] md:text-[min(10.1vw,144px)] md:font-light md:leading-[0.8]">
             {site.name}
           </h1>
-          <p className="mt-1 font-serif text-[21px] italic md:mt-6 md:text-[27px] md:text-shade">{site.subtitle}</p>
         </div>
         <p className="max-w-[17em] text-[clamp(18px,4.98vw,20px)] leading-normal md:leading-relaxed md:mt-auto md:text-[26px]">
           간식과 산책을 사랑하는 <AgeText serverAge={age} />살 {chadol.breedName}, {chadol.fullName}이에요. 동네에서는 신사로
