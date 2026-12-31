@@ -43,6 +43,7 @@ const piles = [
 
 /**
  * 겨울에만 표지 사진 칸 안에 눈이 한 번 내리고, 차돌이 머리 위에 눈이 쌓인 채 남는다.
+ * 새해 첫날 하루는 복주머니(LuckyPouches)가 대신하므로 눈을 모두 감춘다.
  * 정적 페이지라 서버에서는 아무것도 그리지 않고, 브라우저에서 오늘 날짜로 겨울인지 판단한다.
  * 사진 칸(object-cover object-top 으로 채운 사진)과 같은 크기의 relative 부모 안에 넣는다. 칸 비율이 무엇이든 위치가 맞는다.
  */
@@ -53,13 +54,13 @@ export function WinterSnow() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden"
+      className="pointer-events-none absolute inset-0 overflow-hidden new-year:hidden"
     >
       {/* 내리는 눈: 바깥은 아래로 떨어지고, 안쪽은 좌우로 살랑인다. 움직임 줄이기 설정이면 내리지 않는다. */}
       {flakes.map((flake, i) => (
         <div
           key={i}
-          className="absolute top-0 h-full new-year:hidden motion-reduce:hidden motion-safe:animate-snow-fall"
+          className="absolute top-0 h-full motion-reduce:hidden motion-safe:animate-snow-fall"
           style={
             {
               left: `${flake.left}%`,

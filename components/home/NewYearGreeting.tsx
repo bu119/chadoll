@@ -43,50 +43,56 @@ const fill = { moss: "fill-moss", honey: "fill-honey", apricot: "fill-apricot" }
 const ribbon = { moss: "stroke-paper", honey: "stroke-moss", apricot: "stroke-paper" };
 const letter = { moss: "fill-paper", honey: "fill-ink", apricot: "fill-ink" };
 
-/** 새해 첫날 표지 사진 위로 눈 대신 "복"을 새긴 복주머니가 한 번 내린다. 움직임 줄이기 설정이면 내리지 않는다. */
+/**
+ * 새해 첫날 표지 사진 위로 눈 대신 "복"을 새긴 복주머니가 한 번 내리고, 마지막 하나가 차돌이 머리 위에 앉아 남는다.
+ * 움직임 줄이기 설정이면 내리지 않고 처음부터 앉아 있다.
+ */
 export function LuckyPouches({ serverShow }: { serverShow: boolean }) {
   const show = useTodayValue(isNewYearsDay, serverShow);
   if (!show) return null;
 
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden motion-reduce:hidden">
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
       {pouches.map(({ left, size, duration, delay, tilt, look }) => (
         <div
           key={left}
-          className="absolute top-0 h-full animate-snow-fall"
+          className="absolute top-0 h-full animate-snow-fall motion-reduce:hidden"
           style={{ left: `${left}%`, animationDuration: `${duration}s`, animationDelay: `${delay}s` }}
         >
           <span
             className="absolute bottom-full block animate-snow-sway"
             style={{ "--snow-sway": "9px", animationDelay: `${delay}s` } as CSSProperties}
           >
-            <svg
-              viewBox="0 0 40 44"
-              width={size}
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className={`stroke-ink ${fill[look]}`}
-              style={{ rotate: `${tilt}deg` }}
-            >
-              {/* 주름 잡힌 입구, 둥근 주머니, 묶은 끈, 복 글자 */}
-              <path d="M14 14C11 10 9 6 9.5 2.5l5 2.5L20 2l5.5 3 5-2.5C31 6 29 10 26 14Z" />
-              <path d="M14 14C6 18 2.5 25 3 32c.5 7 6 10 17 10s16.5-3 17-10c.5-7-3-14-11-18Z" />
-              <path d="M17 6.5l1 5M23 6.5l-1 5" fill="none" strokeWidth="1.3" />
-              <path d="M13 14.2h14" className={ribbon[look]} strokeWidth="2.6" />
-              <text
-                x="20"
-                y="35.5"
-                textAnchor="middle"
-                stroke="none"
-                className={`text-[19px] font-bold ${letter[look]}`}
-              >
-                복
-              </text>
+            <svg viewBox="0 0 40 44" width={size} style={{ rotate: `${tilt}deg` }}>
+              <Pouch look={look} />
             </svg>
           </span>
         </div>
       ))}
+
+      {/* 마지막 하나는 정수리에 앉는다. 원본 사진(1200×1600)과 같은 좌표라 칸 비율이 달라도 자리가 맞는다(WinterSnow 와 같은 방식). */}
+      <svg viewBox="0 0 1200 1600" preserveAspectRatio="xMidYMin slice" className="absolute inset-0 h-full w-full">
+        <g className="origin-[50%_100%] [transform-box:fill-box] motion-safe:animate-pouch-land">
+          <g transform="translate(545 79) rotate(-5 90 190) scale(4.5)">
+            <Pouch look="moss" />
+          </g>
+        </g>
+      </svg>
     </div>
+  );
+}
+
+/** 복주머니 하나 (40×44): 주름 잡힌 입구, 둥근 주머니, 묶은 끈, 복 글자 */
+function Pouch({ look }: { look: keyof typeof fill }) {
+  return (
+    <g strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={`stroke-ink ${fill[look]}`}>
+      <path d="M14 14C11 10 9 6 9.5 2.5l5 2.5L20 2l5.5 3 5-2.5C31 6 29 10 26 14Z" />
+      <path d="M14 14C6 18 2.5 25 3 32c.5 7 6 10 17 10s16.5-3 17-10c.5-7-3-14-11-18Z" />
+      <path d="M17 6.5l1 5M23 6.5l-1 5" fill="none" strokeWidth="1.3" />
+      <path d="M13 14.2h14" className={ribbon[look]} strokeWidth="2.6" />
+      <text x="20" y="35.5" textAnchor="middle" stroke="none" className={`text-[19px] font-bold ${letter[look]}`}>
+        복
+      </text>
+    </g>
   );
 }

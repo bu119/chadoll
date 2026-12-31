@@ -38,6 +38,27 @@
   --animate-greet: greet 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
   --animate-bow: bow 0.9s 3.5s cubic-bezier(0.45, 0, 0.2, 1) backwards;
 
+  /* 복주머니 하나가 머리 위로 내려와 폭 눌렸다가 자리를 잡는다. */
+  --animate-pouch-land: pouch-land 1.5s 3.8s both;
+
+  @keyframes pouch-land {
+    0% {
+      transform: translateY(-140%);
+      animation-timing-function: cubic-bezier(0.4, 0, 0.8, 0.7);
+    }
+    65% {
+      transform: none;
+      animation-timing-function: ease-out;
+    }
+    78% {
+      transform: scale(1.06, 0.9);
+      animation-timing-function: ease-in-out;
+    }
+    100% {
+      transform: none;
+    }
+  }
+
   @keyframes greet {
     from {
       transform: translateY(-0.7em) rotate(-8deg);
