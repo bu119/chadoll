@@ -3,7 +3,6 @@
 import { mkdir, stat } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
-import { hideArea } from "./hide-area.mjs";
 import { PHOTOS, source } from "./photo-sources.mjs";
 
 const OUT_DIR = path.join("public", "images", "home");
@@ -21,7 +20,7 @@ const ICON = { n: 1, left: 158, top: 112, size: 810 };
 
 // 가로 사진은 세로(3:4)로 자른다. position 으로 남길 쪽을 정한다.
 // turn: EXIF 방향 정보 없이 옆으로 누워 저장된 원본을 돌리는 각도(90·180·270). crop 은 돌린 뒤의 사진 기준이다.
-const fitted = async (n, { position = "centre", crop, ext, turn, hide } = {}) => {
+const fitted = async (n, { position = "centre", crop, ext, turn } = {}) => {
   let image = sharp(source(n, ext)).rotate(turn); // 각도가 없으면 EXIF 방향 보정
   if (crop) {
     const meta = await sharp(source(n, ext)).metadata();
@@ -37,8 +36,7 @@ const fitted = async (n, { position = "centre", crop, ext, turn, hide } = {}) =>
       height: Math.round(height * (crop.height ?? crop.size)),
     });
   }
-  image = image.resize(WIDTH, HEIGHT, { fit: "cover", position });
-  return hide ? image.composite([hideArea(hide)]) : image;
+  return image.resize(WIDTH, HEIGHT, { fit: "cover", position });
 };
 
 async function resize(name, entry) {
