@@ -67,7 +67,7 @@ export async function Hero() {
         >
           <span className="whitespace-nowrap pb-0.5 md:pb-0 min-[75rem]:order-last min-[75rem]:mt-1 min-[75rem]:-mb-[7px]">
             {/* 휴대폰은 "함께한 지 / 4,544일째" 두 줄로 쌓는다. "일째"는 숫자에서 떼지 않는다. */}
-            <span className="block md:hidden">함께한 지</span>
+            <span className="-mb-1 block text-shade md:hidden">함께한 지</span>
             <span className="font-serif text-[42px] font-light leading-none lining-nums md:text-[76px] md:leading-tight">
               <DaysText serverDays={daysTogether} />
             </span>{" "}
@@ -75,7 +75,7 @@ export async function Hero() {
               일째<span className="max-md:hidden"> 함께하는 중</span>
             </span>
           </span>
-          <WalkWhenSeen className="-mb-[9px] mr-1 overflow-hidden [--walk-from:-100%] [--walk-width:min(42vw,220px)] max-md:[mask-image:linear-gradient(to_right,transparent,#000_calc(100%_-_var(--walk-width)))] md:hidden min-[75rem]:mr-3 min-[75rem]:block min-[75rem]:self-end min-[75rem]:overflow-visible min-[75rem]:[--walk-from:-58%] min-[75rem]:[--walk-width:min(29vw,410px)]">
+          <WalkWhenSeen className="-mb-[9px] mr-1 overflow-hidden [--walk-from:-100%] [--walk-width:min(40vw,220px)] max-md:[mask-image:linear-gradient(to_right,transparent,#000_calc(100%_-_var(--walk-width)))] md:hidden min-[75rem]:mr-3 min-[75rem]:block min-[75rem]:self-end min-[75rem]:overflow-visible min-[75rem]:[--walk-from:-58%] min-[75rem]:[--walk-width:min(29vw,410px)]">
             <WalkScene className="ml-auto w-(--walk-width)" />
           </WalkWhenSeen>
           <LeashLine className="col-span-2 shrink-0" />
