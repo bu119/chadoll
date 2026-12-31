@@ -43,6 +43,8 @@ const nextConfig: NextConfig = {
       { source: "/moments/faces", destination: "/moments", permanent: true },
       { source: "/moments/trips", destination: "/moments", permanent: true },
       { source: "/moments/weather", destination: "/moments", permanent: true },
+      // 일기 쓰는 곳의 처음 주소
+      { source: "/nuna", destination: "/stories/new", permanent: false },
     ];
   },
   partialPrefetching: true,

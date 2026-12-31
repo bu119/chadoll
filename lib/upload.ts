@@ -7,7 +7,7 @@ import { getDb } from "@/lib/db";
 import { chadol } from "@/lib/site";
 import { MAX_PHOTOS, uploadTopics } from "@/lib/upload-options";
 
-// 휴대폰에서 올린 사진과 일기를 저장한다. 부르는 쪽(app/nuna/actions.ts)이 로그인을 확인한다.
+// 휴대폰에서 올린 사진과 일기를 저장한다. 부르는 쪽(app/stories/new/actions.ts)이 로그인을 확인한다.
 
 const MAX_BYTES = 2_500_000;
 

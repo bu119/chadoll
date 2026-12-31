@@ -43,9 +43,8 @@ app/
   layout.tsx          공통 메뉴 · 푸터 · 글꼴 · 기본 메타데이터
   page.tsx            홈: 표지, 요즘 차돌이, 해마다 이맘때, 사진첩 입구
   about/              소개: 프로필, 매력 다섯 가지, 솜뭉치에서 신사로, 친구들, 작별 인사
-  stories/            일기: 목록, [slug] 한 편
+  stories/            일기: 목록, [slug] 한 편, new 누나가 일기를 쓰는 곳(메뉴·검색에 없음)
   moments/            사진: 전체, [group] 주제별, age/ · age/[age] 나이별
-  nuna/               누나가 일기를 쓰는 곳 (메뉴·검색에 없음)
   sitemap.ts robots.ts
 components/
   ui/                 공통 조각 (Photo, PageTitle, SectionHead, MoreLink, Chip, ChipRow, LeashLine ...)
@@ -111,7 +110,7 @@ public/images/        home/ og/ snow/
 - 일기는 Neon(Postgres)의 `diaries` 표에 둔다. `npm run build` 앞에 `scripts/setup-db.mjs`가 표를 만들고, 일기 표가 비어 있을 때만 `content/diary.ts`를 옮긴다. 그 뒤로는 저장소의 글이 기준이다. 사진 정보는 `photos` 표에 두고, 처음 사진(`content/photos.ts`)은 배포할 때마다 파일에 맞춘다. 분류는 표에서도 네 가지만 받는다. 표의 모양을 바꾸면 이미 있는 표에도 맞게 이 스크립트에 적는다. `DATABASE_URL`이 없으면 파일을 그대로 읽는다.
 - 저장소는 Vercel에 연결한 `chadoll-db`(워싱턴 iad1, 무료)다. 미리보기 배포는 실제 저장소의 복사본(Neon branch)을 쓰고, 운영만 실제 저장소를 쓴다. `DATABASE_URL`은 Vercel이 넣어 주며 저장소(git)에 적지 않는다.
 - 일기는 `"diaries"` 태그로 캐시한다. 저장·수정·삭제한 뒤에는 이 태그를 새로 고친다.
-- 새 일기는 `/nuna`에서 올린다. 날짜는 첫 사진을 찍은 달이다. 올린 사진은 Vercel Blob에 두고, 공유 사진은 올릴 때 저절로 만든다.
+- 새 일기는 `/stories/new`에서 올린다. 고치는 화면은 `/stories/[slug]/edit`에 둔다(예전 주소 `/nuna`는 새 주소로 잇는다). 날짜는 첫 사진을 찍은 달이다. 올린 사진은 Vercel Blob에 두고, 공유 사진은 올릴 때 저절로 만든다.
 - 글쓰기·수정·삭제는 보호자만 할 수 있다. 로그인 확인은 화면이 아니라 Server Action 안에서 매번 한다(`requireAdmin`). 비밀번호는 환경 변수 `ADMIN_PASSWORD`(8자 이상), 로그인은 30일, 15분에 다섯 번 틀리면 잠시 막는다.
 - 올린 사진은 서버에서 다시 저장해 위치 정보를 지운 파일만 공개한다.
 - "‹ 일기 목록"은 목록에서 보던 자리로 돌아간다(`components/stories/listPosition.ts`). 메뉴의 "일기"는 맨 위에서 시작한다.
