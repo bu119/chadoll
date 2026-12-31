@@ -30,7 +30,7 @@ function Choice({ name, value, current, onChange, children }: {
   );
 }
 
-/** 사진 한 장. 왼쪽 위에 대표 표시, 오른쪽 위에 빼기, 아래에 순서 바꾸는 화살표를 둔다. */
+/** 사진 한 장. 왼쪽 위에 대표 표시, 오른쪽 위에 삭제, 아래에 순서 바꾸는 화살표를 둔다. */
 function PhotoTile({ url, index, count, onMove, onRemove }: {
   url: string;
   index: number;
@@ -50,7 +50,7 @@ function PhotoTile({ url, index, count, onMove, onRemove }: {
           <span className="absolute bottom-1.5 left-1.5 rounded-full bg-paper px-2.5 py-0.5 text-base font-semibold">대표</span>
         ) : null}
         {/* 보이는 동그라미는 작게, 누르는 자리는 48px 로 둔다. */}
-        <button type="button" onClick={onRemove} aria-label={`${name} 빼기`} className="press absolute right-0 top-0 flex size-12 items-start justify-end p-1.5">
+        <button type="button" onClick={onRemove} aria-label={`${name} 삭제`} className="press absolute right-0 top-0 flex size-12 items-start justify-end p-1.5">
           <span className="flex size-7 items-center justify-center rounded-full bg-ink text-paper">
             <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
               <path d="M6 6l12 12M18 6L6 18" />
@@ -214,7 +214,7 @@ export function DiaryForm() {
           {busy || "올리기"}
         </button>
         <button type="button" onClick={() => setStep("write")} disabled={Boolean(busy)} className="btn-line mt-3 w-full">
-          다시 고치기
+          수정하기
         </button>
       </div>
     );
@@ -240,7 +240,7 @@ export function DiaryForm() {
         {photos.length < MAX_PHOTOS ? (
           <li>
             <label className="flex aspect-[3/4] cursor-pointer items-center justify-center rounded-[3px] border border-dashed border-shade text-center text-shade has-focus-visible:outline-2">
-              {busy || "사진 더하기"}
+              {busy || "사진 추가"}
               <input type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={pick} disabled={Boolean(busy)} className="sr-only" />
             </label>
           </li>
