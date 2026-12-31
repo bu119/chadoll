@@ -103,11 +103,11 @@ public/images/        home/ og/ snow/
 - 분류는 일상 · 산책 · 여행 · 기념일. 목록은 읽는 곳이다: 가장 새 일기 한 편은 "가장 최근 일기"라는 작은 제목 아래 사진과 글을 모두 펼치고(`DiaryLead`), 나머지는 해마다 묶어 글 옆에 작은 사진을 둔다(`DiaryRow`). 사진을 크게 보는 곳은 사진 탭이다.
 - 해가 넷 이상이면 목록 위에 연도 바로 가기(`YearNav`)가 붙어 있다. 분류 칩과 헷갈리지 않게 숫자만 두고, 지금 보는 해에 밑줄을 긋는다.
 - 해마다 세 편 이상 둔다(사진이 두 장뿐인 2018년만 두 편). 한 사진은 일기 한 편에만 쓴다.
-- 일기는 Neon(Postgres)의 `diaries` 표에 둔다. `npm run build` 앞에 `scripts/setup-db.mjs`가 표를 만들고, 비어 있을 때만 `content/diary.ts`의 일기를 옮긴다. 옮긴 뒤에는 파일을 고쳐도 화면이 바뀌지 않는다. `DATABASE_URL`이 없으면 파일을 그대로 읽는다.
+- 일기는 Neon(Postgres)의 `diaries` 표에 둔다. `npm run build` 앞에 `scripts/setup-db.mjs`가 표를 만들고, `content/diary.ts`의 새 일기와 고친 일기를 옮긴다(파일에서 지운 일기는 저장소에 남는다). `DATABASE_URL`이 없으면 파일을 그대로 읽는다.
 - 저장소는 Vercel에 연결한 `chadoll-db`(워싱턴 iad1, 무료)다. 미리보기 배포는 실제 저장소의 복사본(Neon branch)을 쓰고, 운영만 실제 저장소를 쓴다. `DATABASE_URL`은 Vercel이 넣어 주며 저장소(git)에 적지 않는다.
 - 일기는 `"diaries"` 태그로 캐시한다. 저장·수정·삭제한 뒤에는 이 태그를 새로 고친다.
-- 저장소를 연결하기 전에는 `content/diary.ts`에 적는다: slug, title, category, body(문단들), photos(사진첩 사진 이름). 날짜는 첫 사진을 찍은 달이다. 새 일기는 맨 위에 넣고, 공유 사진 자리를 `content/og-images.json`에 `diary-[slug]`로 더한다(빠지면 빌드 에러).
-- 2단계에서 휴대폰으로 올리는 화면을 만든다. 글쓰기·수정·삭제는 보호자만 할 수 있다(Server Actions).
+- 올리는 화면이 생기기 전에는 `content/diary.ts`에 적는다: slug, title, category, body(문단들), photos(사진첩 사진 이름). 날짜는 첫 사진을 찍은 달이다. 새 일기는 맨 위에 넣고, 공유 사진 자리를 `content/og-images.json`에 `diary-[slug]`로 더한다(빠지면 빌드 에러).
+- 2단계에서 휴대폰으로 올리는 화면을 만들고, 그때 파일에서 저장소로 옮기는 일은 없앤다. 글쓰기·수정·삭제는 보호자만 할 수 있다(Server Actions).
 - "‹ 일기 목록"은 목록에서 보던 자리로 돌아간다(`components/stories/listPosition.ts`). 메뉴의 "일기"는 맨 위에서 시작한다.
 - 한 편은 휴대폰에서 제목 → 첫 사진 → 글 → 나머지 사진 순서라 글을 먼저 읽는다. 맨 위 왼쪽에 "‹ 일기 목록"(`BackLink`)을 둔다.
 - 한 편 끝에는 공유하기, 분류에 맞는 인스타그램, 앞뒤 일기를 둔다. 일기와 상관없는 사진은 붙이지 않는다.

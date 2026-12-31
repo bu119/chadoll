@@ -1,5 +1,6 @@
-// 저장소(Neon)에 일기 표를 만들고, 비어 있으면 content/diary.ts 의 일기를 옮긴다.
-// npm run build 앞에 저절로 실행된다. 이미 일기가 있으면 아무것도 바꾸지 않는다.
+// 저장소(Neon)에 일기 표를 만들고, content/diary.ts 의 새 일기와 고친 일기를 옮긴다.
+// npm run build 앞에 저절로 실행된다. 파일에 없는 일기는 지우지 않는다.
+// 휴대폰으로 올리고 고치는 화면이 생기면(2단계) 파일이 저장소의 글을 덮지 않게 옮기기를 없앤다.
 // 저장소를 연결하지 않았으면(DATABASE_URL 없음) 건너뛴다.
 import { neon } from "@neondatabase/serverless";
 import { diaryEntries } from "../content/diary.ts";
@@ -33,10 +34,13 @@ if (!url) {
         array(select value from jsonb_array_elements_text(entry->'body') with ordinality order by ordinality),
         array(select value from jsonb_array_elements_text(entry->'photos') with ordinality order by ordinality)
       from jsonb_array_elements(${entries}::jsonb) with ordinality as list(entry, n)
-      where not exists (select 1 from diaries)
       order by n
+      on conflict (slug) do update
+        set title = excluded.title, category = excluded.category, body = excluded.body, photos = excluded.photos
+        where (diaries.title, diaries.category, diaries.body, diaries.photos)
+          is distinct from (excluded.title, excluded.category, excluded.body, excluded.photos)
       returning slug`,
     sql`select count(*)::int as count from diaries`,
   ]);
-  console.log(`일기 저장소: 새로 옮긴 일기 ${results[2].length}편, 모두 ${results[3][0].count}편`);
+  console.log(`일기 저장소: 새로 옮기거나 고친 일기 ${results[2].length}편, 모두 ${results[3][0].count}편`);
 }

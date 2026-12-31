@@ -1,5 +1,5 @@
 // 차돌이의 일기. 차돌이가 직접 쓴 것처럼 "~다"로 적는다. 화면에서는 lib/diary.ts 의 함수로만 읽는다.
-// 저장소(Neon)를 연결하면 scripts/setup-db.mjs 가 이 일기를 한 번 옮기고, 그 뒤로는 저장소에서 읽는다.
+// 배포할 때 scripts/setup-db.mjs 가 이 일기를 저장소(Neon)로 옮기고, 화면은 저장소에서 읽는다.
 
 export const diaryCategories = ["일상", "산책", "여행", "기념일"] as const;
 
