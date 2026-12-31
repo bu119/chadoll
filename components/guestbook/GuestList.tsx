@@ -10,7 +10,7 @@ import type { GuestEntry, GuestRights } from "@/lib/guestbook";
 /** 처음에, 그리고 "더 보기"를 누를 때마다 보여주는 글 수 */
 const STEP = 20;
 
-const textButton = "press min-h-12 px-3 text-shade underline decoration-apricot underline-offset-[6px] hover:text-ink";
+const textButton = "press min-h-12 px-3 text-base text-shade underline decoration-apricot underline-offset-[6px] hover:text-ink";
 const TITLE_ID = "guests";
 
 type Mode = "read" | "edit" | "delete";
@@ -30,7 +30,7 @@ function Tools({ id, rights, edited, onSelect }: {
   const own = mine.includes(id);
   if (!own && !admin) return null;
   return (
-    <div className="-mr-3 flex">
+    <div className="-mr-3 flex shrink-0">
       {own ? (
         <button type="button" ref={edited ? focusOnMount : undefined} onClick={() => onSelect("edit")} className={textButton}>
           수정
@@ -84,7 +84,7 @@ function Entry({ entry, rights }: { entry: GuestEntry; rights: Promise<GuestRigh
   }
 
   return (
-    <li className="border-t border-apricot pb-4 pt-6">
+    <li className="border-t border-apricot pb-6 pt-3">
       {mode === "edit" ? (
         <form onSubmit={save}>
           <h3 className="sr-only">글 수정</h3>
@@ -100,17 +100,17 @@ function Entry({ entry, rights }: { entry: GuestEntry; rights: Promise<GuestRigh
         </form>
       ) : (
         <>
-          {/* 편지처럼 글을 먼저 크게 두고, 이름과 날짜는 끝에 적는다. */}
-          <p className="whitespace-pre-line text-xl leading-[1.7] [overflow-wrap:anywhere]">{entry.message}</p>
-          <div className="mt-1 flex min-h-12 flex-wrap items-center justify-between gap-x-4">
+          {/* 다른 댓글처럼 누가 썼는지 먼저 보이고, 글이 그 아래에 온다. */}
+          <div className="flex min-h-12 items-center justify-between gap-4">
             <p>
               <span className="mr-2.5 font-semibold">{entry.nickname}</span>
-              <span className="text-base text-shade">{entry.date}</span>
+              <span className="inline-block whitespace-nowrap text-base text-shade">{entry.date}</span>
             </p>
             <Suspense>
               <Tools id={entry.id} rights={rights} edited={edited} onSelect={select} />
             </Suspense>
           </div>
+          <p className="whitespace-pre-line text-xl leading-[1.7] [overflow-wrap:anywhere]">{entry.message}</p>
         </>
       )}
       {mode === "delete" ? (

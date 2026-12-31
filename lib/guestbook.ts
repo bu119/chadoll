@@ -2,11 +2,11 @@ import { createHash, createHmac, randomBytes } from "node:crypto";
 import { cacheLife, cacheTag } from "next/cache";
 import { cookies, headers } from "next/headers";
 import { isAdmin } from "@/lib/auth";
-import { getSeoulDate } from "@/lib/date";
+import { formatSeoulTime } from "@/lib/date";
 import { getDb } from "@/lib/db";
 import { MAX_MESSAGE, MAX_NICKNAME } from "@/lib/guestbook-options";
 
-export type GuestEntry = { id: number; nickname: string; message: string; date: string };
+export type GuestEntry = { id: number; nickname: string; message: string; /** "2027.01.01 02:46" */ date: string };
 
 /** 지금 보고 있는 기기가 할 수 있는 일. mine 은 이 기기에서 쓴 글, admin 이면 모든 글을 지울 수 있다. */
 export type GuestRights = { admin: boolean; mine: number[] };
@@ -37,8 +37,7 @@ export async function getGuestEntries(): Promise<GuestEntry[]> {
   if (!sql) return [];
   const rows = await sql`select id, nickname, message, created_at from guestbook order by id desc limit ${MAX_ENTRIES}`;
   return rows.map((row) => {
-    const { year, month, day } = getSeoulDate(new Date(row.created_at));
-    return { id: Number(row.id), nickname: row.nickname, message: row.message, date: `${year}년 ${month}월 ${day}일` };
+    return { id: Number(row.id), nickname: row.nickname, message: row.message, date: formatSeoulTime(new Date(row.created_at)) };
   });
 }
 
