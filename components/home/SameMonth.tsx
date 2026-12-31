@@ -27,7 +27,7 @@ export async function SameMonth() {
                 <span className="year font-serif text-2xl leading-tight lining-nums md:text-[28px]">
                   {photo.taken.slice(0, 4)}
                 </span>
-                <span className="text-[17px] text-shade">{getAgeLabel(photo.taken)}</span>
+                <span className="text-[18px] text-shade">{getAgeLabel(photo.taken)}</span>
               </p>
               <PhotoButton photo={photo} sizes="(min-width: 860px) 27vw, 62vw" className="aspect-[3/4]" />
             </li>

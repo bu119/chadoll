@@ -15,7 +15,7 @@ export function DiaryRow({ diary, home = false }: { diary: Diary; home?: boolean
         home ? "" : "md:grid-cols-[1fr_180px] md:gap-x-10 md:py-7"
       }`}
     >
-      <span className="col-span-2 block text-[17px] text-shade">
+      <span className="col-span-2 block text-[18px] text-shade">
         {home ? getMonthLabel(diary.date) : `${getTakenDate(diary.date).month}월`} · {diary.category}
         {!home && diary.photos.length > 1 ? ` · 사진 ${diary.photos.length}장` : ""}
       </span>

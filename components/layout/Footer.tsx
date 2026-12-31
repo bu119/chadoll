@@ -34,7 +34,7 @@ export async function Footer() {
           <SocialLinks />
         </div>
       </div>
-      <div className="mt-6 flex items-center justify-between gap-5 pb-9 text-base text-shade md:mt-14">
+      <div className="mt-6 flex items-center justify-between gap-5 pb-9 text-[17px] text-shade md:mt-14">
         <p>
           <span className="block font-serif lining-nums md:mr-4 md:inline">
             © {year} {site.name}

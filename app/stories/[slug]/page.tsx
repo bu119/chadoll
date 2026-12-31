@@ -41,7 +41,7 @@ function NeighborLink({ diary, label }: { diary: Diary; label: string }) {
         <Image src={cover.src} alt="" fill sizes="150px" className="object-cover" />
       </span>
       <span>
-        <span className="block text-[17px] text-shade">
+        <span className="block text-[18px] text-shade">
           {label} · {getMonthLabel(diary.date)}
         </span>
         <span className="block text-[22px] font-semibold leading-snug tracking-[-0.02em] group-hover:underline-moss md:text-[25px]">
@@ -71,7 +71,7 @@ export default async function StoryPage({ params }: PageProps<"/stories/[slug]">
       <article className="wrap grid gap-6 pt-2 md:grid-cols-[5fr_7fr] md:gap-[72px] md:pt-5">
         <div className="max-md:contents md:sticky md:top-12 md:self-start">
           <div className="max-md:order-1 md:mb-7">
-            <p className="text-[17px] text-shade">
+            <p className="text-[18px] text-shade">
               {getMonthLabel(diary.date)} · {diary.category} · {getAgeLabel(diary.date)}
             </p>
             <h1 className="mt-1.5 text-[clamp(2.25rem,4.3vw,3.75rem)] font-bold leading-tight tracking-[-0.03em]">
