@@ -3,6 +3,7 @@ import Link from "next/link";
 import { AgeText } from "@/components/home/AgeText";
 import { DaysText } from "@/components/home/DaysText";
 import { WalkScene } from "@/components/home/WalkScene";
+import { WalkWhenSeen } from "@/components/home/WalkWhenSeen";
 import { WinterSnow } from "@/components/home/WinterSnow";
 import { LeashLine } from "@/components/ui/LeashLine";
 import { heroPhoto } from "@/lib/gallery";
@@ -12,7 +13,7 @@ import { getTodaySnapshot } from "@/lib/today";
 /**
  * 표지. 사진, 이름, 누구인지 한 문장, 함께한 날. 함께한 날은 소개의 자라 온 모습으로 이어진다.
  * 휴대폰은 이름을 사진 아래쪽에 얹고, 소개 문장은 사진 아래에 둔다.
- *   사진 높이는 주소창이 보이는 첫 화면(100svh)에서 헤더(60px)와 소개 문장·함께한 날(136px)을 뺀 만큼이라 숫자까지 가려지지 않는다. 리드줄은 화면 끝에 걸려도 되고, 떠 있는 주소창(아이폰 사파리)에서는 줄까지 보인다.
+ *   사진 높이는 주소창이 보이는 첫 화면(100svh)에서 헤더(60px)와 소개 문장·함께한 날(136px)을 뺀 만큼이라 숫자까지 가려지지 않는다. 산책 그림(WalkScene)은 숫자 아래에 이어지고, 내려서 보이면 걷기 시작한다(WalkWhenSeen).
  *   화면이 낮아도 102vw 를 지켜 글자가 얼굴을 덮지 않게 하고, 길어도 140vw 까지만 키워 귀가 잘리지 않게 한다.
  *   폭이 343px 이하면 소개가 세 줄이라 한 줄(27px)을 더 빼고, 이름은 양쪽 여백이 20px 로 같아지게 폭을 채운다(글자 폭이 글꼴 크기의 4.49배). 펼친 폴드처럼 넓은 화면은 100px 까지만 키우고 사진을 그만큼 낮춘다.
  *   svh 를 모르는 옛 브라우저에서는 aspect 비율이 높이를 대신한다.
@@ -59,19 +60,21 @@ export async function Hero() {
           간식과 산책을 사랑하는 <AgeText serverAge={age} />살 {chadol.breedName}, {chadol.fullName}이에요. 동네에서는 신사로
           통해요.
         </p>
-        {/* 넓은 데스크톱은 글과 숫자를 위아래로 나누고, 사이에 산책 그림을 둔다. 리드줄이 셋이 걷는 길이 된다. */}
+        {/* 리드줄이 누나들과 차돌이가 걷는 길이 된다. 휴대폰은 숫자 아래에서, 넓은 데스크톱은 글과 숫자 사이에서 걷는다. */}
         <Link
           href="/about#timeline"
-          className="press mt-4 block max-w-[460px] md:mt-14 min-[75rem]:mt-auto min-[75rem]:flex min-[75rem]:max-w-none min-[75rem]:flex-col-reverse [@media(max-height:570px)]:mt-12"
+          className="press mt-4 flex max-w-[460px] flex-col md:mt-14 min-[75rem]:mt-auto min-[75rem]:max-w-none [@media(max-height:570px)]:mt-12"
         >
-          <span className="block min-[75rem]:mt-1 min-[75rem]:-mb-[7px]">
+          <span className="min-[75rem]:order-last min-[75rem]:mt-1 min-[75rem]:-mb-[7px]">
             <span className="font-serif text-[42px] font-light leading-none lining-nums md:text-[76px] md:leading-tight">
               <DaysText serverDays={daysTogether} />
             </span>{" "}
             <span className="md:text-[clamp(22px,2vw,28px)]">일째 함께하는 중</span>
           </span>
-          <LeashLine className="-mt-1.5 shrink-0 md:mt-0" />
-          <WalkScene className="-mb-[9px] mr-3 hidden w-[min(29vw,410px)] self-end min-[75rem]:block" />
+          <WalkWhenSeen className="mt-3 -mb-[9px] mr-2 w-[min(68vw,310px)] self-end md:hidden min-[75rem]:mt-0 min-[75rem]:mr-3 min-[75rem]:block min-[75rem]:w-[min(29vw,410px)]">
+            <WalkScene className="w-full" />
+          </WalkWhenSeen>
+          <LeashLine className="shrink-0" />
         </Link>
       </div>
     </section>
