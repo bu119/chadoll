@@ -2,6 +2,9 @@
 /* Claude Code 스킬 문서에 나오는 클래스 이름이 사이트 CSS에 섞이지 않게 한다. */
 @source not "../.claude";
 
+/* 새해 첫날 표지(NewYearGreeting 이 있는 구역) 안에서만 쓰는 모양 */
+@custom-variant new-year (&:where(section:has([data-new-year]) *));
+
 /* 차돌이 사진에서 뽑은 색. 색은 이 파일 한 곳에서만 관리하고, 이 여섯 가지 밖의 색은 만들지 않는다.
    사진 색은 건드리지 않는다. 괄호 안은 글자 대비. */
 @theme {
@@ -29,6 +32,24 @@
   --animate-walk-in: walk-in 5s 0.5s cubic-bezier(0.35, 0.35, 0.6, 1) both;
   --animate-walk-step: walk-step 0.5s 0.5s ease-in-out 10 alternate both;
   --animate-walk-wag: walk-wag 0.25s 0.5s ease-in-out 24 alternate both;
+
+  /* 새해 첫날 표지. 인사가 한 글자씩 내려앉고, 걸어 들어온 셋이 다 멈춘 뒤(3.5초) 세배한다.
+     숙인 자세는 요소의 transform 이라, 움직임 줄이기 설정이면 처음부터 세배한 모습이다. */
+  --animate-greet: greet 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  --animate-bow: bow 0.9s 3.5s cubic-bezier(0.45, 0, 0.2, 1) backwards;
+
+  @keyframes greet {
+    from {
+      transform: translateY(-0.7em) rotate(-8deg);
+      opacity: 0;
+    }
+  }
+
+  @keyframes bow {
+    from {
+      transform: none;
+    }
+  }
 
   @keyframes walk-in {
     from {

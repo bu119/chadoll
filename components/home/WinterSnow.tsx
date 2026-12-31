@@ -59,7 +59,7 @@ export function WinterSnow() {
       {flakes.map((flake, i) => (
         <div
           key={i}
-          className="absolute top-0 h-full motion-reduce:hidden motion-safe:animate-snow-fall"
+          className="absolute top-0 h-full new-year:hidden motion-reduce:hidden motion-safe:animate-snow-fall"
           style={
             {
               left: `${flake.left}%`,

@@ -1,6 +1,7 @@
 /**
  * 표지 가운데 빈 자리에서 큰누나, 작은누나, 차돌이가 리드줄 위를 나란히 걷는 그림. 휴대폰과 넓은 데스크톱에 둔다.
  * 왼쪽에서 걸어 들어와 멈추고 다시 움직이지 않는다. 움직임 줄이기 설정이면 처음부터 멈춰 있다.
+ * 새해 첫날에는 조금 빨리 들어와 셋이 세배하고 숙인 채 멈춘다. 세배는 한 번만 한다(두 번은 제사 때 하는 절이다).
  * 선은 ink, 리드줄은 moss 이고, 옷과 털은 있는 색(honey, apricot, shade, paper)으로만 칠한다.
  */
 export function WalkScene({ className = "" }: { className?: string }) {
@@ -12,11 +13,12 @@ export function WalkScene({ className = "" }: { className?: string }) {
       strokeWidth="1.5"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={`stroke-ink motion-safe:animate-walk-in ${className}`}
+      className={`stroke-ink motion-safe:animate-walk-in new-year:[animation-duration:3s] ${className}`}
     >
       {/* 큰누나: 앞머리 있는 턱선 단발, 오버핏 후디에 손을 넣고 카고 바지와 두툼한 운동화 */}
       <Leg x={26} step="back" look="baggy" />
       <Leg x={33} step="front" look="baggy" />
+      <g className="origin-[18px_76px] new-year:transform-[rotate(18deg)] new-year:motion-safe:animate-bow">
       <path d="M26.5 29v8h8v-7" className="fill-paper" />
       <path
         d="M25 36c-6 1-9.3 6-9.8 14-.4 9 0 18 .6 26.5.3 2 1.4 3 3.3 3.2 7 .8 14 .8 20.5 0 2-.3 3-1.3 3.2-3.2.7-8.5 1.2-18 .5-26.5C42.5 41 40 37 36 36c-3 1.5-8 1.5-11 0Z"
@@ -41,11 +43,13 @@ export function WalkScene({ className = "" }: { className?: string }) {
         d="M23.5 46c-3.8 6-5 13-3.2 19 3.5 4.5 9 6.8 14.7 6.8l-1.5-11.3c-2 0-3.5-.3-4.7-1 .5-4 1.7-7.5 3.2-11"
         className="fill-shade"
       />
+      </g>
 
       {/* 작은누나: 옆앞머리를 내린 긴 생머리, 크림색 후드티와 품이 넉넉한 코듀로이 바지. 리드줄을 쥐었다 */}
       <g transform="translate(54 0)">
         <Leg x={27} step="front" look="cord" />
         <Leg x={32.5} step="back" look="cord" />
+        <g className="origin-[18px_76px] new-year:transform-[rotate(18deg)] new-year:motion-safe:animate-bow">
         <path d="M26.5 29v8h8v-7" className="fill-paper" />
         <path
           d="M25 36c-5.5 1.2-8.3 6-8.7 13.5-.4 9 0 17.5.5 25.5.2 2 1.3 3 3.2 3.2 6.7.8 13 .8 19.3 0 1.9-.2 2.9-1.2 3.1-3.2.6-8 1-17 .4-25.5C42 41 39.5 37 36 36c-3 1.5-8 1.5-11 0Z"
@@ -75,14 +79,17 @@ export function WalkScene({ className = "" }: { className?: string }) {
           className="fill-honey"
         />
         <path d="M46.8 66l-1 7.3" strokeWidth="1.1" />
+        </g>
       </g>
 
       {/* 차돌이: 앞을 보고 걷는 옆모습. 갈색 털에 흰 꼬리와 크림색 가슴 털 (사진 gallery-187 의 자세) */}
       <g transform="translate(150 78)" className="fill-honey">
         <Paw x={35} step="front" />
-        <Paw x={65} step="back" />
+        <Paw x={65} step="back" bows />
         <Paw x={27} step="back" />
-        <Paw x={57} step="front" />
+        <Paw x={57} step="front" bows />
+        {/* 세배: 엉덩이는 두고 가슴을 바닥까지 낮춘다 */}
+        <g className="origin-[24px_54px] new-year:transform-[translateX(-5px)_rotate(20deg)] new-year:motion-safe:animate-bow">
         <path d="M68 8c.5-3.5 2-5.5 4-6 2 1.5 3 4.5 2.5 8" />
         <path d={BODY} stroke="none" />
         <clipPath id="walk-body">
@@ -104,7 +111,7 @@ export function WalkScene({ className = "" }: { className?: string }) {
         {/* 엉덩이 털결 */}
         <path d="M22.5 38c.3 3.2 1.5 5.8 3.7 7.8M29 43.5c.6 2.3 1.7 4 3.3 5.3" className="fill-none" strokeWidth="1.1" />
         <path d={BODY} className="fill-none" />
-        <g className="fill-paper origin-[24px_26px] motion-safe:animate-walk-wag">
+        <g className="fill-paper origin-[24px_26px] motion-safe:animate-walk-wag new-year:[animation-iteration-count:32]">
           <path d="M22 29C12 29 5 22 5 13 5 8 7 3.5 10.5.5c1 1.7 1.7 3.2 2 4.8 2.8-4.8 8.2-7.5 13.5-6.5-1 1.6-1.4 3.2-1.4 4.7 5-1 9.4.8 12.2 4.5-2.3.5-3.6 1.5-4.6 2.9 2.7.9 4.5 2.8 5.4 5.5-5.4 0-7.8 2-9.2 5.6C27.3 27.1 25.5 29 22 29Z" />
           <path d="M19 23c-3.5-2-5.7-5-5.7-9.5M23.7 19c-1.2-2.7-1.1-5.4.4-8" className="fill-none" strokeWidth="1.2" />
         </g>
@@ -116,10 +123,11 @@ export function WalkScene({ className = "" }: { className?: string }) {
         <ellipse cx="82.5" cy="21.5" rx="2.5" ry="2.1" className="fill-ink" stroke="none" />
         <circle cx="72.8" cy="18" r="2.1" className="fill-ink" stroke="none" />
         <circle cx="73.5" cy="17.3" r="0.6" className="fill-paper" stroke="none" />
+        </g>
       </g>
 
-      {/* 리드줄: 손에서 하네스 고리까지 */}
-      <path d="M107 70c17 24 50 38 85.5 29.5" className="stroke-moss" strokeWidth="2" />
+      {/* 리드줄: 손에서 하네스 고리까지. 세배할 때는 숙인 손과 고리에 양 끝이 맞게 늘어난다 */}
+      <path d="M107 70c17 24 50 38 85.5 29.5" className="stroke-moss new-year:transform-[matrix(1.055,0,0,0.9085,-5.78,17.5)] new-year:motion-safe:animate-bow" strokeWidth="2" />
     </svg>
   );
 }
@@ -159,7 +167,7 @@ const swing: Record<Step, string> = {
 function Leg({ x, step, look }: { x: number; step: Step; look: "baggy" | "cord" }) {
   return (
     <g transform={`translate(${x} 83) rotate(${step === "back" ? 9 : -9})`}>
-      <g className={`origin-[0px_0px] ${swing[step]}`}>
+      <g className={`origin-[0px_0px] ${swing[step]} new-year:[animation-iteration-count:6]`}>
         {look === "baggy" ? (
           <>
             <path d="M-6 52v5c-1.5 1-2 2.5-2 4.5h21c.2-3-1.7-4.8-5-5.3L3 53.5V52Z" className="fill-paper" />
@@ -181,12 +189,16 @@ function Leg({ x, step, look }: { x: number; step: Step; look: "baggy" | "cord" 
   );
 }
 
-/** 차돌이 다리. 사람보다 두 배 빠르게 종종걸음을 친다. */
-function Paw({ x, step }: { x: number; step: Step }) {
+/** 차돌이 다리. 사람보다 두 배 빠르게 종종걸음을 친다. 앞다리(bows)는 세배할 때 앞으로 뻗는다. */
+function Paw({ x, step, bows = false }: { x: number; step: Step; bows?: boolean }) {
   return (
     <g transform={`translate(${x} 54)`}>
-      <g className={`origin-[0px_0px] ${swing[step]} [animation-duration:0.25s] [animation-iteration-count:20]`}>
-        <path d="M-4 0l.7 14.5c.1 2.3 1 3.5 2.8 3.5h4c2.3 0 2.3-3.3.3-4.2L4 0" />
+      <g className={bows ? "new-year:transform-[translate(4px,12px)_rotate(-82deg)] new-year:motion-safe:animate-bow" : undefined}>
+        <g
+          className={`origin-[0px_0px] ${swing[step]} [animation-duration:0.25s] [animation-iteration-count:20] new-year:[animation-iteration-count:12]`}
+        >
+          <path d="M-4 0l.7 14.5c.1 2.3 1 3.5 2.8 3.5h4c2.3 0 2.3-3.3.3-4.2L4 0" />
+        </g>
       </g>
     </g>
   );
