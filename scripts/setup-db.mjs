@@ -62,6 +62,19 @@ if (!url) {
     // 로그인한 기기. 쿠키의 값은 저장하지 않고 그 해시만 둔다.
     sql`create table if not exists sessions (token_hash text primary key, expires_at timestamptz not null)`,
     sql`create table if not exists login_attempts (ip_hash text not null, at timestamptz not null default now())`,
+    // 방명록. owner_hash 는 글을 쓴 기기가 가진 값의 해시로, 본인만 고치고 지울 수 있게 한다.
+    sql`
+      create table if not exists guestbook (
+        id bigint generated always as identity primary key,
+        nickname text not null check (char_length(nickname) between 1 and 12),
+        message text not null check (char_length(message) between 1 and 200),
+        owner_hash text not null,
+        created_at timestamptz not null default now(),
+        updated_at timestamptz not null default now()
+      )`,
+    // 도배를 막으려고 하루 동안만 두는 기록. 글과 이어지지 않는다.
+    sql`create table if not exists guestbook_attempts (ip_hash text not null, at timestamptz not null default now())`,
+    sql`delete from guestbook_attempts where at < now() - interval '1 day'`,
     sql`
       insert into photos (id, src, alt, width, height, focus, taken, scene)
       select p->>'id', '/images/home/' || (p->>'id') || '.jpg', p->>'alt', 1200, 1600, p->>'focus', p->>'taken', p->>'scene'

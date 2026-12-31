@@ -1,0 +1,34 @@
+import { GuestForm } from "@/components/guestbook/GuestForm";
+import { GuestList } from "@/components/guestbook/GuestList";
+import { PageTitle } from "@/components/ui/PageTitle";
+import { Photo } from "@/components/ui/Photo";
+import { getPhoto } from "@/lib/gallery";
+import { getGuestEntries, getGuestRights } from "@/lib/guestbook";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata = pageMetadata({
+  title: "차돌이에게 한마디",
+  description: "포메라니안 차돌이에게 하고 싶은 말을 남겨 주세요. 닉네임만 적으면 돼요.",
+  path: "/guestbook",
+});
+
+export default async function GuestbookPage() {
+  const entries = await getGuestEntries();
+  // 기다리지 않고 넘긴다. 글은 미리 만들어 두고, 수정·지우기 버튼만 나중에 채운다.
+  const rights = getGuestRights();
+
+  return (
+    <div className="wrap">
+      <PageTitle title="차돌이에게 한마디">다녀간 이야기를 남겨 주세요. 차돌이가 귀 기울여 들을게요.</PageTitle>
+      <div className="grid gap-12 md:grid-cols-12 md:gap-x-6">
+        <div className="md:col-span-5">
+          <Photo photo={getPhoto("gallery-101")} ratio="1/1" sizes="256px" className="mb-7 max-w-64 max-md:hidden" />
+          <GuestForm />
+        </div>
+        <div className="md:col-span-6 md:col-start-7">
+          <GuestList entries={entries} rights={rights} />
+        </div>
+      </div>
+    </div>
+  );
+}

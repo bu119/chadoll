@@ -45,12 +45,13 @@ app/
   about/              소개: 프로필, 매력 다섯 가지, 솜뭉치에서 신사로, 친구들, 작별 인사
   stories/            일기: 목록, [slug] 한 편
   moments/            사진: 전체, [group] 주제별, age/ · age/[age] 나이별
+  guestbook/          방명록: 글 남기기, 수정, 지우기
   nuna/               누나가 일기를 쓰는 곳 (메뉴·검색에 없음)
   sitemap.ts robots.ts
 components/
   ui/                 공통 조각 (Photo, PageTitle, SectionHead, MoreLink, Chip, ChipRow, LeashLine ...)
   layout/             Header, NavLinks, Footer, SocialLinks
-  home/ about/ moments/ stories/   페이지 전용 컴포넌트
+  home/ about/ moments/ stories/ guestbook/   페이지 전용 컴포넌트
 content/
   diary.ts            일기 분류, 저장소에 처음 옮길 일기 글
   photos.ts           처음부터 있던 사진의 설명과 장면
@@ -63,6 +64,7 @@ lib/
   db.ts               저장소(Neon) 연결
   photo-store.ts      저장소의 사진 읽기
   auth.ts upload.ts upload-options.ts   누나 로그인, 사진·일기 저장
+  guestbook.ts guestbook-options.ts   방명록 읽기·쓰기, 글자 수
   date.ts             나이 · 함께한 일수 · 찍은 달 이름
   metadata.ts today.ts
 public/images/        home/ og/ snow/
@@ -71,7 +73,7 @@ public/images/        home/ og/ snow/
 ## 페이지별 규칙
 
 ### 메뉴
-- 한글 메뉴 한 줄: 소개 · 일기 · 사진 · 방명록. 홈은 로고가 대신한다. 준비된 페이지만 연다(`lib/site.ts`의 `enabled`). 방명록은 3단계에서 연다.
+- 한글 메뉴 한 줄: 소개 · 일기 · 사진 · 방명록. 홈은 로고가 대신한다. 준비된 페이지만 연다(`lib/site.ts`의 `enabled`). 폭 360px 휴대폰에서도 로고와 메뉴가 한 줄에 들어오게 한다.
 - 메뉴는 위에 붙이지 않는다. 푸터에 같은 메뉴와 "맨 위로"가 있다.
 - 긴 페이지(홈, 소개, 일기 목록, 사진)에는 "맨 위로" 둥근 버튼(`ToTop`)을 둔다. 내려가며 볼 때는 숨고, 두 화면 넘게 내려온 뒤 위로 올리기 시작하면 오른쪽 아래에 나온다. 푸터가 보이면 숨는다. 짧은 페이지에는 두지 않는다.
 - 페이지 제목은 "차돌이 + 조사"로 말을 건네는 리듬을 맞춘다: 차돌이는요 · 차돌이의 일기장 · 차돌이의 순간들 · 차돌이에게 한마디.
@@ -136,8 +138,11 @@ public/images/        home/ og/ snow/
 ```
 
 ### 방명록 (`/guestbook`)
-- 일기와 같은 DB를 쓴다. 닉네임만 입력해서 작성하고, 보호자만 글을 삭제할 수 있다.
-- 스팸 방지(글자 수 제한, 짧은 시간 연속 작성 제한)를 넣는다.
+- 제목은 "차돌이에게 한마디". 일기와 같은 DB의 `guestbook` 표를 쓴다. 닉네임(12자)과 한마디(200자)만 적고, 남기면 바로 보인다.
+- 비밀번호 없이, 글을 쓴 기기에서만 수정·지우기가 보인다. 처음 쓸 때 만든 무작위 값을 쿠키(`guest`, 400일)에 두고 표에는 그 해시(`owner_hash`)만 둔다. 권한은 화면이 아니라 저장할 때 매번 확인한다.
+- 누나로 로그인한 기기는 모든 글을 지울 수 있지만, 남의 글을 고치지는 않는다.
+- 스팸 방지: 같은 곳에서 10분에 3번(모두 합쳐 30번)까지, 인터넷 주소가 든 글은 받지 않는다. 접속 주소는 해시로 바꿔 `guestbook_attempts`에 글과 따로 두고, 하루가 지난 것은 다음 글이 올라오거나 배포할 때 지운다.
+- 글은 `"guestbook"` 태그로 캐시하고 쓰기·수정·지우기 뒤에 새로 고친다.
 
 ### SNS 연결
 - 링크는 `lib/site.ts`에서 관리한다. 비어 있으면 화면에 표시하지 않는다.
@@ -239,7 +244,7 @@ public/images/        home/ og/ snow/
 
 - [x] 1단계: 기록집으로 다시 만들기 (홈 · 소개 · 일기 · 사진, 일기는 파일로) → 배포
 - [ ] 2단계: DB · 사진 저장소 · 보호자 로그인 → 휴대폰에서 일기 올리기
-- [ ] 3단계: 방명록
+- [x] 3단계: 방명록
 - [ ] 4단계: 좋아요(일기 · 사진, 로그인 없이)와 일기에 남기는 말(방명록과 같은 방식, 사진에는 두지 않는다)
 - [ ] 5단계: 차돌이의 친구들 페이지 (도감형 사진 카드)
 
