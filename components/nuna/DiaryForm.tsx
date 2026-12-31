@@ -12,6 +12,8 @@ type Picked = { key: string; url: string; blob: Blob; takenDate: string | null; 
 
 const field = "min-h-14 w-full rounded-xl border border-shade bg-paper px-4";
 const label = "mb-2 mt-7 block font-semibold";
+// legend 의 위 여백은 브라우저가 무시할 때가 있어 묶음(fieldset)에 준다.
+const legend = "mb-2 block font-semibold";
 
 function Choice({ name, value, current, onChange, children }: {
   name: string;
@@ -25,6 +27,52 @@ function Choice({ name, value, current, onChange, children }: {
       <input type="radio" name={name} value={value} checked={current} onChange={() => onChange(value)} className="sr-only" />
       {children}
     </label>
+  );
+}
+
+/** 사진 한 장. 왼쪽 위에 대표 표시, 오른쪽 위에 빼기, 아래에 순서 바꾸는 화살표를 둔다. */
+function PhotoTile({ url, index, count, onMove, onRemove }: {
+  url: string;
+  index: number;
+  count: number;
+  onMove: (step: -1 | 1) => void;
+  onRemove: () => void;
+}) {
+  const name = `${index + 1}번째 사진`;
+  const arrow = "press flex min-h-12 flex-1 items-center justify-center rounded-full disabled:opacity-25";
+
+  return (
+    <li>
+      <div className="relative">
+        {/* eslint-disable-next-line @next/next/no-img-element -- 아직 올리지 않은 휴대폰 속 사진이다. */}
+        <img src={url} alt={index === 0 ? "대표 사진" : `고른 사진 ${index + 1}`} className="aspect-[3/4] w-full rounded-[3px] object-cover" />
+        {index === 0 ? (
+          <span className="absolute bottom-1.5 left-1.5 rounded-full bg-paper px-2.5 py-0.5 text-base font-semibold">대표</span>
+        ) : null}
+        {/* 보이는 동그라미는 작게, 누르는 자리는 48px 로 둔다. */}
+        <button type="button" onClick={onRemove} aria-label={`${name} 빼기`} className="press absolute right-0 top-0 flex size-12 items-start justify-end p-1.5">
+          <span className="flex size-7 items-center justify-center rounded-full bg-ink text-paper">
+            <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </span>
+        </button>
+      </div>
+      {count > 1 ? (
+        <div className="flex">
+          <button type="button" onClick={() => onMove(-1)} disabled={index === 0} aria-label={`${name} 앞으로 옮기기`} className={arrow}>
+            <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M15 5l-7 7 7 7" />
+            </svg>
+          </button>
+          <button type="button" onClick={() => onMove(1)} disabled={index === count - 1} aria-label={`${name} 뒤로 옮기기`} className={arrow}>
+            <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      ) : null}
+    </li>
   );
 }
 
@@ -67,8 +115,17 @@ export function DiaryForm() {
     setBusy("");
   }
 
-  function remove(key: string) {
-    setPhotos((list) => list.filter((item) => item.key !== key));
+  /** 순서를 바꾸거나 뺀 목록을 넣는다. 날짜를 직접 고치지 않았으면 새 대표 사진의 날짜를 따라간다. */
+  function arrange(next: Picked[]) {
+    const date = next[0]?.takenDate;
+    if (date && (!taken || taken === photos[0]?.takenDate)) setTaken(date);
+    setPhotos(next);
+  }
+
+  function move(index: number, step: -1 | 1) {
+    const next = [...photos];
+    [next[index], next[index + step]] = [next[index + step], next[index]];
+    arrange(next);
   }
 
   function preview(event: FormEvent) {
@@ -168,15 +225,17 @@ export function DiaryForm() {
       {heading("새 일기 쓰기")}
 
       <p className={label}>사진</p>
+      {photos.length > 1 ? <p className="-mt-1 mb-3 text-shade">화살표로 순서를 바꿔요. 맨 앞 사진이 대표예요.</p> : null}
       <ul className="grid grid-cols-3 gap-2">
         {photos.map((photo, i) => (
-          <li key={photo.key}>
-            {/* eslint-disable-next-line @next/next/no-img-element -- 아직 올리지 않은 휴대폰 속 사진이다. */}
-            <img src={photo.url} alt={i === 0 ? "대표 사진" : `고른 사진 ${i + 1}`} className="aspect-[3/4] w-full rounded-[3px] object-cover" />
-            <button type="button" onClick={() => remove(photo.key)} className="min-h-12 w-full underline underline-offset-4">
-              {i === 0 ? "대표 · 빼기" : "빼기"}
-            </button>
-          </li>
+          <PhotoTile
+            key={photo.key}
+            url={photo.url}
+            index={i}
+            count={photos.length}
+            onMove={(step) => move(i, step)}
+            onRemove={() => arrange(photos.filter((item) => item.key !== photo.key))}
+          />
         ))}
         {photos.length < MAX_PHOTOS ? (
           <li>
@@ -191,7 +250,7 @@ export function DiaryForm() {
       <label htmlFor="taken" className={label}>
         찍은 날
       </label>
-      <input id="taken" type="date" required value={taken} onChange={(e) => setTaken(e.target.value)} className={field} />
+      <input id="taken" type="date" required value={taken} onChange={(e) => setTaken(e.target.value)} className={`${field} date-field`} />
 
       <label htmlFor="title" className={label}>
         제목
@@ -203,8 +262,8 @@ export function DiaryForm() {
       </label>
       <textarea id="body" required maxLength={2000} rows={6} value={body} onChange={(e) => setBody(e.target.value)} className={`${field} py-3`} />
 
-      <fieldset>
-        <legend className={label}>분류</legend>
+      <fieldset className="mt-7">
+        <legend className={legend}>분류</legend>
         <div className="flex flex-wrap gap-2">
           {diaryCategories.map((name) => (
             <Choice key={name} name="category" value={name} current={category === name} onChange={setCategory}>
@@ -214,8 +273,8 @@ export function DiaryForm() {
         </div>
       </fieldset>
 
-      <fieldset>
-        <legend className={label}>사진첩 어디에 둘까요?</legend>
+      <fieldset className="mt-7">
+        <legend className={legend}>사진첩 어디에 둘까요?</legend>
         <div className="flex flex-wrap gap-2">
           {uploadTopics.map((item) => (
             <Choice key={item.id} name="topic" value={item.id} current={topic === item.id} onChange={setTopic}>
