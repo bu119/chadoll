@@ -82,6 +82,12 @@ export function isWinterSeason(now: Date = new Date()): boolean {
   return month === 12 || month === 1 || month === 2;
 }
 
+/** 새해 첫날(한국 날짜로 1월 1일)인지. 표지에 새해 인사를 띄울 때 쓴다. */
+export function isNewYearsDay(now: Date = new Date()): boolean {
+  const { month, day } = getSeoulDate(now);
+  return month === 1 && day === 1;
+}
+
 /** 함께한 일수. 우리 집에 온 날을 1일째로 센다. */
 export function getDaysTogether(now: Date = new Date()): number {
   const today = toDayNumber(getSeoulDate(now));
