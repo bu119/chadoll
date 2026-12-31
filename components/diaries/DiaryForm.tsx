@@ -1,34 +1,24 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
+import { unstable_rethrow } from "next/navigation";
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
-import { publishDiaryAction, uploadPhotoAction } from "@/app/diaries/new/actions";
+import { publishDiaryAction, updateDiaryAction, uploadPhotoAction } from "@/app/diaries/actions";
 import { readTakenDate, shrink } from "@/components/diaries/prepare";
-import { chipClass } from "@/components/ui/Chip";
+import { UnusedPhotosChoice } from "@/components/diaries/UnusedPhotosChoice";
+import { Choice } from "@/components/ui/Choice";
 import { diaryCategories } from "@/content/diary";
-import { MAX_PHOTOS, uploadTopics } from "@/lib/upload-options";
+import type { DiaryDraft } from "@/lib/upload";
+import { MAX_PHOTOS, uploadTopics, type UnusedPhotos } from "@/lib/upload-options";
 
-type Picked = { key: string; url: string; blob: Blob; takenDate: string | null; uploadedId?: string };
+/** 고른 사진. 이미 올라가 있으면 uploadedId 가, 아직이면 blob 이 있다. */
+type Picked = { key: string; url: string; blob?: Blob; takenDate: string | null; uploadedId?: string };
 
 const field = "min-h-14 w-full rounded-xl border border-shade bg-paper px-4";
 const label = "mb-2 mt-7 block font-semibold";
 // legend 의 위 여백은 브라우저가 무시할 때가 있어 묶음(fieldset)에 준다.
 const legend = "mb-2 block font-semibold";
-
-function Choice({ name, value, current, onChange, children }: {
-  name: string;
-  value: string;
-  current: boolean;
-  onChange: (value: string) => void;
-  children: string;
-}) {
-  return (
-    <label className={`${chipClass(current)} cursor-pointer has-focus-visible:outline-2`}>
-      <input type="radio" name={name} value={value} checked={current} onChange={() => onChange(value)} className="sr-only" />
-      {children}
-    </label>
-  );
-}
 
 /** 사진 한 장. 왼쪽 위에 대표 표시, 오른쪽 위에 삭제, 아래에 순서 바꾸는 화살표를 둔다. */
 function PhotoTile({ url, index, count, onMove, onRemove }: {
@@ -43,9 +33,8 @@ function PhotoTile({ url, index, count, onMove, onRemove }: {
 
   return (
     <li>
-      <div className="relative">
-        {/* eslint-disable-next-line @next/next/no-img-element -- 아직 올리지 않은 휴대폰 속 사진이다. */}
-        <img src={url} alt={index === 0 ? "대표 사진" : `고른 사진 ${index + 1}`} className="aspect-[3/4] w-full rounded-[3px] object-cover" />
+      <div className="relative aspect-[3/4]">
+        <Image src={url} alt={index === 0 ? "대표 사진" : `고른 사진 ${index + 1}`} fill sizes="160px" className="rounded-[3px] object-cover" />
         {index === 0 ? (
           <span className="absolute bottom-1.5 left-1.5 rounded-full bg-paper px-2.5 py-0.5 text-base font-semibold">대표</span>
         ) : null}
@@ -76,18 +65,24 @@ function PhotoTile({ url, index, count, onMove, onRemove }: {
   );
 }
 
-export function DiaryForm() {
-  const [photos, setPhotos] = useState<Picked[]>([]);
-  const [taken, setTaken] = useState("");
-  const [title, setTitle] = useState("");
-  const [body, setBody] = useState("");
-  const [category, setCategory] = useState("");
-  const [topic, setTopic] = useState("");
+/** 일기 쓰기. draft 를 주면 그 일기를 고치는 화면이 되고, 미리보기 없이 바로 저장한다. */
+export function DiaryForm({ draft }: { draft?: DiaryDraft }) {
+  const [photos, setPhotos] = useState<Picked[]>(
+    () => draft?.photos.map(({ id, src }) => ({ key: id, url: src, takenDate: null, uploadedId: id })) ?? [],
+  );
+  const [unused, setUnused] = useState<UnusedPhotos>("keep");
+  const [taken, setTaken] = useState(draft?.taken ?? "");
+  const [title, setTitle] = useState(draft?.title ?? "");
+  const [body, setBody] = useState(draft?.body ?? "");
+  const [category, setCategory] = useState(draft?.category ?? "");
+  const [topic, setTopic] = useState(draft?.topic ?? "");
   const [step, setStep] = useState<"write" | "preview" | "done">("write");
   const [busy, setBusy] = useState("");
   const [message, setMessage] = useState("");
   const [slug, setSlug] = useState("");
   const top = useRef<HTMLHeadingElement>(null);
+  const textOnly = draft?.textOnly ?? false;
+  const removed = draft?.photos.filter((item) => !photos.some((photo) => photo.uploadedId === item.id)).length ?? 0;
 
   // 단계가 바뀌면 맨 위 제목부터 읽게 한다.
   useEffect(() => {
@@ -128,20 +123,23 @@ export function DiaryForm() {
     arrange(next);
   }
 
-  function preview(event: FormEvent) {
+  function submit(event: FormEvent) {
     event.preventDefault();
     const missing = photos.length === 0 ? "사진을 골라 주세요." : !category ? "분류를 골라 주세요." : !topic ? "사진첩 주제를 골라 주세요." : "";
     setMessage(missing);
-    if (!missing) setStep("preview");
+    if (missing) return;
+    if (draft) void send();
+    else setStep("preview");
   }
 
-  async function publish() {
+  /** 아직 올리지 않은 사진을 올린 뒤 일기를 등록하거나 저장한다. */
+  async function send() {
     setMessage("");
     try {
       const photoIds: string[] = [];
       for (const [i, photo] of photos.entries()) {
         let id = photo.uploadedId;
-        if (!id) {
+        if (!id && photo.blob) {
           setBusy(`사진 올리는 중 ${i + 1}/${photos.length}`);
           const form = new FormData();
           form.set("photo", photo.blob, "photo.jpg");
@@ -151,15 +149,22 @@ export function DiaryForm() {
           // 다시 눌렀을 때 같은 사진을 또 올리지 않는다.
           photo.uploadedId = id;
         }
-        photoIds.push(id);
+        if (id) photoIds.push(id);
       }
-      setBusy("일기를 올리는 중");
-      const result = await publishDiaryAction({ title, category, body, topic, taken, photoIds });
+      setBusy(draft ? "저장하는 중" : "등록하는 중");
+      const input = { title, category, body, topic, taken, photoIds };
+      const result = draft ? await updateDiaryAction(draft.slug, input, unused) : await publishDiaryAction(input);
       if (!result.ok) throw new Error(result.message);
       setSlug(result.slug);
       setStep("done");
     } catch (error) {
-      setMessage(error instanceof Error && /[가-힣]/.test(error.message) ? error.message : "올리지 못했어요. 다시 눌러 주세요.");
+      // 저장한 뒤 일기로 옮기는 신호는 Next 에 넘긴다.
+      unstable_rethrow(error);
+      setMessage(
+        error instanceof Error && /[가-힣]/.test(error.message)
+          ? error.message
+          : `${draft ? "저장" : "등록"}하지 못했어요. 다시 눌러 주세요.`,
+      );
     }
     setBusy("");
   }
@@ -173,14 +178,14 @@ export function DiaryForm() {
   if (step === "done") {
     return (
       <div>
-        {heading("올렸어요")}
+        {heading("등록했어요")}
         <p className="mt-2.5 text-shade">일기장과 사진첩에서 볼 수 있어요.</p>
         <Link href={`/diaries/${slug}`} className="btn mt-7 w-full">
-          올린 일기 보기
+          일기 보기
         </Link>
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- 새로 쓰기는 화면을 새로 열어 처음부터 시작한다. */}
         <a href="/diaries/new" className="btn-line mt-3 w-full">
-          하나 더 쓰기
+          새 일기 쓰기
         </a>
       </div>
     );
@@ -189,7 +194,7 @@ export function DiaryForm() {
   if (step === "preview") {
     return (
       <div>
-        <p className="text-shade">이렇게 보여요. 아직 올리지 않았어요.</p>
+        <p className="text-shade">이렇게 보여요. 아직 등록하지 않았어요.</p>
         <div className="mt-5">
           <p className="text-shade">
             {taken.slice(0, 4)}년 {Number(taken.slice(5, 7))}월 · {category}
@@ -210,47 +215,56 @@ export function DiaryForm() {
         <p role="alert" className="mt-5 font-semibold">
           {message}
         </p>
-        <button type="button" onClick={publish} disabled={Boolean(busy)} className="btn mt-3 w-full disabled:opacity-60">
-          {busy || "올리기"}
+        <button type="button" onClick={send} disabled={Boolean(busy)} className="btn mt-3 w-full disabled:opacity-60">
+          {busy || "등록"}
         </button>
         <button type="button" onClick={() => setStep("write")} disabled={Boolean(busy)} className="btn-line mt-3 w-full">
-          수정하기
+          수정
         </button>
       </div>
     );
   }
 
   return (
-    <form onSubmit={preview}>
-      {heading("새 일기 쓰기")}
+    <form onSubmit={submit}>
+      {heading(draft ? "일기 수정" : "새 일기 쓰기")}
 
-      <p className={label}>사진</p>
-      {photos.length > 1 ? <p className="-mt-1 mb-3 text-shade">화살표로 순서를 바꿔요. 맨 앞 사진이 대표예요.</p> : null}
-      <ul className="grid grid-cols-3 gap-2">
-        {photos.map((photo, i) => (
-          <PhotoTile
-            key={photo.key}
-            url={photo.url}
-            index={i}
-            count={photos.length}
-            onMove={(step) => move(i, step)}
-            onRemove={() => arrange(photos.filter((item) => item.key !== photo.key))}
-          />
-        ))}
-        {photos.length < MAX_PHOTOS ? (
-          <li>
-            <label className="flex aspect-[3/4] cursor-pointer items-center justify-center rounded-[3px] border border-dashed border-shade text-center text-shade has-focus-visible:outline-2">
-              {busy || "사진 추가"}
-              <input type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={pick} disabled={Boolean(busy)} className="sr-only" />
-            </label>
-          </li>
-        ) : null}
-      </ul>
+      {textOnly ? (
+        <p className="mt-2.5 text-shade">처음부터 있던 일기라 제목, 글, 분류를 수정할 수 있어요.</p>
+      ) : (
+        <>
+          <p className={label}>사진</p>
+          {photos.length > 1 ? <p className="-mt-1 mb-3 text-shade">화살표로 순서를 바꿔요. 맨 앞 사진이 대표예요.</p> : null}
+          <ul className="grid grid-cols-3 gap-2">
+            {photos.map((photo, i) => (
+              <PhotoTile
+                key={photo.key}
+                url={photo.url}
+                index={i}
+                count={photos.length}
+                onMove={(step) => move(i, step)}
+                onRemove={() => arrange(photos.filter((item) => item.key !== photo.key))}
+              />
+            ))}
+            {photos.length < MAX_PHOTOS ? (
+              <li>
+                <label className="flex aspect-[3/4] cursor-pointer items-center justify-center rounded-[3px] border border-dashed border-shade text-center text-shade has-focus-visible:outline-2">
+                  {busy || "사진 추가"}
+                  <input type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={pick} disabled={Boolean(busy)} className="sr-only" />
+                </label>
+              </li>
+            ) : null}
+          </ul>
+          {removed > 0 ? (
+            <UnusedPhotosChoice label={`뺀 사진 ${removed}장은 어떻게 할까요?`} value={unused} onChange={setUnused} />
+          ) : null}
 
-      <label htmlFor="taken" className={label}>
-        찍은 날
-      </label>
-      <input id="taken" type="date" required value={taken} onChange={(e) => setTaken(e.target.value)} className={`${field} date-field`} />
+          <label htmlFor="taken" className={label}>
+            찍은 날
+          </label>
+          <input id="taken" type="date" required value={taken} onChange={(e) => setTaken(e.target.value)} className={`${field} date-field`} />
+        </>
+      )}
 
       <label htmlFor="title" className={label}>
         제목
@@ -273,22 +287,24 @@ export function DiaryForm() {
         </div>
       </fieldset>
 
-      <fieldset className="mt-7">
-        <legend className={legend}>사진첩 어디에 둘까요?</legend>
-        <div className="flex flex-wrap gap-2">
-          {uploadTopics.map((item) => (
-            <Choice key={item.id} name="topic" value={item.id} current={topic === item.id} onChange={setTopic}>
-              {item.title}
-            </Choice>
-          ))}
-        </div>
-      </fieldset>
+      {textOnly ? null : (
+        <fieldset className="mt-7">
+          <legend className={legend}>사진첩 어디에 둘까요?</legend>
+          <div className="flex flex-wrap gap-2">
+            {uploadTopics.map((item) => (
+              <Choice key={item.id} name="topic" value={item.id} current={topic === item.id} onChange={setTopic}>
+                {item.title}
+              </Choice>
+            ))}
+          </div>
+        </fieldset>
+      )}
 
       <p role="alert" className="mt-6 font-semibold">
         {message}
       </p>
       <button type="submit" disabled={Boolean(busy)} className="btn mt-3 w-full disabled:opacity-60">
-        미리 보기
+        {draft ? busy || "저장" : "미리보기"}
       </button>
     </form>
   );

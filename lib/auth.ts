@@ -1,10 +1,11 @@
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import { cookies, headers } from "next/headers";
 import { getDb } from "@/lib/db";
+import { ADMIN_MARK } from "@/lib/upload-options";
 
 // 누나만 쓰는 로그인. 비밀번호는 Vercel 환경 변수 ADMIN_PASSWORD 에 두고, 로그인한 기기는 sessions 표에 남긴다.
 
-const COOKIE = "nuna";
+const COOKIE = "nuna-key";
 const DAYS = 30;
 const MIN_PASSWORD = 8;
 /** 15분 동안 해 볼 수 있는 횟수: 한 곳에서 / 모두 합쳐 */
@@ -68,12 +69,14 @@ export async function logIn(input: string): Promise<"ok" | "wrong" | "wait"> {
   await sql`
     insert into sessions (token_hash, expires_at)
     values (${hash(token + password)}, now() + make_interval(days => ${DAYS}))`;
-  (await cookies()).set(COOKIE, token, {
-    httpOnly: true,
+  const store = await cookies();
+  const options = {
     secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
+    sameSite: "lax" as const,
     path: "/",
     maxAge: DAYS * 86_400,
-  });
+  };
+  store.set(COOKIE, token, { ...options, httpOnly: true });
+  store.set(ADMIN_MARK, "1", options);
   return "ok";
 }

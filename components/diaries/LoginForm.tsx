@@ -1,9 +1,10 @@
 "use client";
 
 import { useActionState } from "react";
-import { loginAction, type LoginState } from "@/app/diaries/new/actions";
+import { loginAction, type LoginState } from "@/app/diaries/actions";
 
-export function LoginForm({ ready }: { ready: boolean }) {
+/** slug 를 주면 로그인한 뒤 그 일기의 수정 화면으로 간다. */
+export function LoginForm({ ready, slug }: { ready: boolean; slug?: string }) {
   const [state, action, pending] = useActionState<LoginState, FormData>(loginAction, {});
 
   return (
@@ -25,8 +26,9 @@ export function LoginForm({ ready }: { ready: boolean }) {
       <p role="alert" className="mt-3 font-semibold">
         {state.message}
       </p>
+      {slug ? <input type="hidden" name="slug" value={slug} /> : null}
       <button type="submit" disabled={pending || !ready} className="btn mt-4 w-full disabled:opacity-60">
-        {pending ? "확인하는 중" : "들어가기"}
+        {pending ? "확인하는 중" : "로그인"}
       </button>
     </form>
   );

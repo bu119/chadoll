@@ -67,6 +67,9 @@ function photo(file: string, alt: string, { focus }: { focus?: Photo["focus"] } 
   };
 }
 
+/** 홈페이지에 처음부터 있던 사진. 파일(content/photos.ts)이 기준이라 화면에서 바꾸거나 지우지 않는다. */
+export const isFilePhoto = ({ src }: { src: string }) => src.startsWith("/images/");
+
 /** 표지 사진 */
 export const heroPhoto: Photo = photo("main", "복슬복슬한 털을 뽐내며 정면을 보고 활짝 웃는 차돌이");
 
