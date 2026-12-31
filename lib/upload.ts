@@ -172,6 +172,8 @@ export async function getDiaryDraft(slug: string): Promise<DiaryDraft | null> {
 
 /** 저장소에서 뺀 사진 파일을 지운다. 화면에는 이미 나오지 않으므로 실패해도 넘어간다. */
 async function removeFiles(urls: (string | null | undefined)[]): Promise<void> {
+  // 미리보기는 글만 복사본을 쓰고 사진 파일은 운영과 함께 쓴다. 미리보기에서 지우면 실제 사진이 사라지므로 두고 간다.
+  if (process.env.VERCEL_ENV === "preview") return;
   const files = urls.filter((url) => typeof url === "string");
   if (files.length === 0) return;
   try {
