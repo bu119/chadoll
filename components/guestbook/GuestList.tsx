@@ -2,6 +2,7 @@
 
 import { Suspense, use, useState, useTransition, type FormEvent } from "react";
 import { deleteGuestEntryAction, editGuestEntryAction, type GuestResult } from "@/app/guestbook/actions";
+import { DeleteDialog } from "@/components/guestbook/DeleteDialog";
 import { GuestFields } from "@/components/guestbook/GuestFields";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { ToTop } from "@/components/ui/ToTop";
@@ -18,11 +19,11 @@ type Mode = "read" | "edit" | "delete";
 const focusOnMount = (element: HTMLElement | null) => element?.focus();
 
 /** 글을 쓴 기기에는 수정·지우기, 누나에게는 지우기만 보인다. */
-function Tools({ id, rights, last, onSelect }: {
+function Tools({ id, rights, edited, onSelect }: {
   id: number;
   rights: Promise<GuestRights>;
-  /** 방금 닫은 화면. 그 화면을 연 버튼으로 초점을 돌려준다. */
-  last: Mode;
+  /** 방금 수정 화면을 닫았는지. "수정" 버튼으로 초점을 돌려준다. */
+  edited: boolean;
   onSelect: (mode: Mode) => void;
 }) {
   const { admin, mine } = use(rights);
@@ -31,11 +32,11 @@ function Tools({ id, rights, last, onSelect }: {
   return (
     <div className="-mr-3 flex">
       {own ? (
-        <button type="button" ref={last === "edit" ? focusOnMount : undefined} onClick={() => onSelect("edit")} className={textButton}>
+        <button type="button" ref={edited ? focusOnMount : undefined} onClick={() => onSelect("edit")} className={textButton}>
           수정
         </button>
       ) : null}
-      <button type="button" ref={last === "delete" ? focusOnMount : undefined} onClick={() => onSelect("delete")} className={textButton}>
+      <button type="button" onClick={() => onSelect("delete")} className={textButton}>
         지우기
       </button>
     </div>
@@ -44,7 +45,7 @@ function Tools({ id, rights, last, onSelect }: {
 
 function Entry({ entry, rights }: { entry: GuestEntry; rights: Promise<GuestRights> }) {
   const [mode, setMode] = useState<Mode>("read");
-  const [last, setLast] = useState<Mode>("read");
+  const [edited, setEdited] = useState(false);
   const [draft, setDraft] = useState({ nickname: "", message: "" });
   const [notice, setNotice] = useState("");
   const [pending, start] = useTransition();
@@ -52,7 +53,7 @@ function Entry({ entry, rights }: { entry: GuestEntry; rights: Promise<GuestRigh
   function select(next: Mode) {
     setNotice("");
     setDraft({ nickname: entry.nickname, message: entry.message });
-    setLast(next);
+    setEdited(next === "edit");
     setMode(next);
   }
 
@@ -74,6 +75,7 @@ function Entry({ entry, rights }: { entry: GuestEntry; rights: Promise<GuestRigh
     <li className="border-t border-apricot py-5">
       {mode === "edit" ? (
         <form onSubmit={save}>
+          <h3 className="mb-4 text-[22px] font-semibold">글 수정</h3>
           <GuestFields value={draft} onChange={setDraft} autoFocus />
           <div className="mt-4 grid grid-cols-2 gap-3">
             <button type="button" onClick={() => setMode("read")} disabled={pending} className="btn-line">
@@ -91,29 +93,23 @@ function Entry({ entry, rights }: { entry: GuestEntry; rights: Promise<GuestRigh
               <span className="mr-3 font-semibold">{entry.nickname}</span>
               <span className="text-base text-shade">{entry.date}</span>
             </p>
-            {mode === "read" ? (
-              <Suspense>
-                <Tools id={entry.id} rights={rights} last={last} onSelect={select} />
-              </Suspense>
-            ) : null}
+            <Suspense>
+              <Tools id={entry.id} rights={rights} edited={edited} onSelect={select} />
+            </Suspense>
           </div>
           <p className="whitespace-pre-line [overflow-wrap:anywhere]">{entry.message}</p>
         </>
       )}
       {mode === "delete" ? (
-        <div className="mt-4">
-          <p ref={focusOnMount} tabIndex={-1} className="font-semibold outline-none">이 글을 지울까요? 지우면 되돌릴 수 없어요.</p>
-          <div className="mt-3 grid grid-cols-2 gap-3">
-            <button type="button" onClick={() => setMode("read")} disabled={pending} className="btn-line">
-              취소
-            </button>
-            <button type="button" onClick={() => run(() => deleteGuestEntryAction(entry.id))} disabled={pending} className="btn disabled:opacity-60">
-              {pending ? "지우는 중" : "지우기"}
-            </button>
-          </div>
-        </div>
+        <DeleteDialog
+          entry={entry}
+          pending={pending}
+          notice={notice}
+          onDelete={() => run(() => deleteGuestEntryAction(entry.id))}
+          onClose={() => setMode("read")}
+        />
       ) : null}
-      {notice ? (
+      {notice && mode !== "delete" ? (
         <p role="alert" className="mt-3 font-semibold">
           {notice}
         </p>
