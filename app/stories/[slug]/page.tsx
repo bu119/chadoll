@@ -14,13 +14,13 @@ import { pageMetadata } from "@/lib/metadata";
 import { getInstagramFor } from "@/lib/site";
 import { getDiaryData } from "@/lib/structured-data";
 
-export function generateStaticParams() {
-  return getDiaries().map((diary) => ({ slug: diary.slug }));
+export async function generateStaticParams() {
+  return (await getDiaries()).map((diary) => ({ slug: diary.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/stories/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const diary = getDiary(slug);
+  const diary = await getDiary(slug);
   if (!diary) return {};
   return pageMetadata({
     title: diary.title,
@@ -54,11 +54,11 @@ function NeighborLink({ diary, label }: { diary: Diary; label: string }) {
 
 export default async function StoryPage({ params }: PageProps<"/stories/[slug]">) {
   const { slug } = await params;
-  const diary = getDiary(slug);
+  const diary = await getDiary(slug);
   if (!diary) notFound();
 
   const [cover, ...others] = diary.photos;
-  const { older, newer } = getNeighborDiaries(slug);
+  const { older, newer } = await getNeighborDiaries(slug);
   const instagram = getInstagramFor(diary.category);
 
   return (

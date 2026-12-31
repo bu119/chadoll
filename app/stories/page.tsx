@@ -11,8 +11,8 @@ export const metadata = pageMetadata({
   path: "/stories",
 });
 
-export default function StoriesPage() {
-  const items = getDiaries().map((diary) => ({
+export default async function StoriesPage() {
+  const items = (await getDiaries()).map((diary) => ({
     slug: diary.slug,
     year: diary.date.slice(0, 4),
     category: diary.category,
