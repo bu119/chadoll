@@ -94,3 +94,15 @@ export function getDaysTogether(now: Date = new Date()): number {
   const start = toDayNumber(parseDate(chadol.adoptedOn));
   return today - start + 1;
 }
+
+// sv-SE 는 "2027-01-01 02:46" 모양으로 적는다.
+const seoulTimeFormatter = new Intl.DateTimeFormat("sv-SE", {
+  timeZone: "Asia/Seoul",
+  dateStyle: "short",
+  timeStyle: "short",
+});
+
+/** 한국 시각으로 "2027.01.01 02:46" */
+export function formatSeoulTime(date: Date): string {
+  return seoulTimeFormatter.format(date).replaceAll("-", ".");
+}

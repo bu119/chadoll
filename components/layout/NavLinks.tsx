@@ -10,7 +10,7 @@ export function NavLinks({ items }: { items: NavItem[] }) {
 
   return (
     <nav aria-label="메뉴">
-      <ul className="flex gap-1 md:gap-4">
+      <ul className="flex gap-1 max-[389px]:gap-0 md:gap-4">
         {items.map((item) => {
           const current = pathname.startsWith(item.href);
           return (
@@ -18,7 +18,7 @@ export function NavLinks({ items }: { items: NavItem[] }) {
               <Link
                 href={item.href}
                 aria-current={current ? "page" : undefined}
-                className={`relative inline-flex min-h-12 min-w-12 items-center justify-center px-2 text-[18px] font-semibold hover:underline-moss md:text-lg md:before:absolute md:before:inset-x-0 md:before:-inset-y-3.5 ${
+                className={`relative inline-flex min-h-12 min-w-12 items-center justify-center px-2 max-[389px]:px-1 text-[18px] font-semibold hover:underline-moss md:text-lg md:before:absolute md:before:inset-x-0 md:before:-inset-y-3.5 ${
                   current ? "underline-moss" : ""
                 }`}
               >

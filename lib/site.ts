@@ -140,7 +140,7 @@ const navItems: NavItem[] = [
   { href: "/about", label: "소개", enabled: true },
   { href: "/diaries", label: "일기", enabled: true },
   { href: "/photos", label: "사진", enabled: true },
-  { href: "/guestbook", label: "방명록", enabled: false },
+  { href: "/guestbook", label: "방명록", enabled: true },
 ];
 
 /** 아직 없는 페이지는 메뉴에 노출하지 않는다. */
