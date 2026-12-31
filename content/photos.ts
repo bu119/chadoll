@@ -271,7 +271,7 @@ export const photoScenes: PhotoScene[] = [
       { id: "gallery-58", alt: "카페 의자 위에서 노란 패딩을 입은 호두와 함께 창밖을 보는 차돌이" },
       { id: "gallery-25", alt: "탁자 옆에서 토리, 소담이와 함께 고개를 내민 차돌이" },
       { id: "gallery-186", alt: "공원 바위 위에 소담이와 나란히 선 차돌이" },
-      { id: "gallery-185", alt: "카페 의자 위에서 하얀 친구 소진이와 함께 앉은 차돌이" },
+      { id: "gallery-185", alt: "카페 의자 위에서 하얀 친구 소진이와 함께 앉은 차돌이", focus: "top" },
     ],
   },
 ];
