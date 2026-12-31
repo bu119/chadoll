@@ -32,23 +32,6 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
-  // 사진 주제를 다시 나누면서 바뀐 옛 주소를 새 주소로 잇는다. (walks·cafe·friends 는 지금도 있는 주제)
-  async redirects() {
-    return [
-      { source: "/moments/outdoors", destination: "/moments/walks", permanent: true },
-      { source: "/moments/slow", destination: "/moments/cafe", permanent: true },
-      { source: "/moments/company", destination: "/moments/friends", permanent: true },
-      { source: "/moments/seasons", destination: "/moments/walks", permanent: true },
-      { source: "/moments/closeup", destination: "/moments", permanent: true },
-      { source: "/moments/faces", destination: "/moments", permanent: true },
-      { source: "/moments/trips", destination: "/moments", permanent: true },
-      { source: "/moments/weather", destination: "/moments", permanent: true },
-      // 일기의 옛 주소. 이미 보낸 링크와 검색 결과가 새 주소로 열리게 한다.
-      { source: "/stories/:path*", destination: "/diaries/:path*", permanent: true },
-      // 일기 쓰는 곳의 처음 주소
-      { source: "/nuna", destination: "/diaries/new", permanent: false },
-    ];
-  },
   partialPrefetching: true,
   // 휴대폰으로 올린 사진(Vercel Blob)
   images: {

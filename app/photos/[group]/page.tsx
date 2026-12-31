@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { MomentsView } from "@/components/moments/MomentsView";
+import { PhotosView } from "@/components/photos/PhotosView";
 import { getGroupShareImage, getSceneGroup, getSceneGroups } from "@/lib/gallery";
 import { pageMetadata } from "@/lib/metadata";
 import { chadol } from "@/lib/site";
@@ -13,7 +13,7 @@ export async function generateStaticParams() {
   return (await getSceneGroups()).map((group) => ({ group: group.id }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/moments/[group]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/photos/[group]">): Promise<Metadata> {
   const { group } = await params;
   const info = await getSceneGroup(group);
   if (!info) return {};
@@ -21,14 +21,14 @@ export async function generateMetadata({ params }: PageProps<"/moments/[group]">
     title: `${chadol.shortSeoName}, ${info.seoLine}`,
     absoluteTitle: true,
     description: info.seoDescription,
-    path: `/moments/${info.id}`,
+    path: `/photos/${info.id}`,
     image: getGroupShareImage(info.id),
   });
 }
 
-export default async function MomentsGroupPage({ params }: PageProps<"/moments/[group]">) {
+export default async function PhotosGroupPage({ params }: PageProps<"/photos/[group]">) {
   const { group } = await params;
   const info = await getSceneGroup(group);
   if (!info) notFound();
-  return <MomentsView group={info} />;
+  return <PhotosView group={info} />;
 }

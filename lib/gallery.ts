@@ -40,7 +40,7 @@ export type SceneId =
   | "friends";
 
 /** 장면 이름을 함께 담은 사진. 나이별 대표 사진에 메모가 없을 때 쓴다. */
-export type MomentPhoto = Photo & { scene: string };
+export type ScenePhoto = Photo & { scene: string };
 
 /** 사진첩의 한 장면. 사진은 찍은 달 오래된 순이다. */
 export type GalleryScene = {
@@ -49,7 +49,7 @@ export type GalleryScene = {
   photos: Photo[];
 };
 
-/** 전체 보기에서 주제를 놓는 방식 (components/moments/TopicPreview.tsx) */
+/** 전체 보기에서 주제를 놓는 방식 (components/photos/TopicPreview.tsx) */
 export type GroupLayout = "lead-left" | "lead-right" | "row";
 
 const size = { width: 1200, height: 1600 };
@@ -112,7 +112,7 @@ async function getScenes(): Promise<GalleryScene[]> {
 /**
  * 사진첩 주제. "차돌이가 어디서 무엇을 하고 있나" 한 가지 기준으로 나눈다. 주제 버튼과 사진첩, 홈에 이 순서대로 놓는다.
  * 사진은 장면 하나에, 장면은 주제 하나에만 속한다. 장면이 하나뿐인 주제는 장면 이름을 주제 이름과 같게 한다.
- * id 는 주제별 페이지 주소(/moments/[id])로 쓴다. "age" 는 나이별 보기 주소(/moments/age)라서 id 로 쓰지 않는다.
+ * id 는 주제별 페이지 주소(/photos/[id])로 쓴다. "age" 는 나이별 보기 주소(/photos/age)라서 id 로 쓰지 않는다.
  * seoLine · seoDescription: 주제 페이지의 검색 제목("포메라니안 김차돌, …"의 뒷부분)과 설명. 화면에는 보이지 않는다.
  * cover: 홈 사진첩 사진. preview: 전체 보기에 먼저 보이는 사진(그 주제에 있는 사진만, 어기면 빌드 에러).
  * layout: 전체 보기에서 놓는 방식. lead-* 는 다섯 장(첫 사진을 왼쪽·오른쪽에 크게), row 는 넉 장을 나란히.
@@ -316,7 +316,7 @@ export async function getPhotosOfMonth(month: number): Promise<MonthPhoto[]> {
 }
 
 /** 장면들을 순서대로 한 줄로 편다. */
-function toMomentPhotos(list: GalleryScene[]): MomentPhoto[] {
+function toScenePhotos(list: GalleryScene[]): ScenePhoto[] {
   return list.flatMap((scene) => scene.photos.map((item) => ({ ...item, scene: scene.title })));
 }
 
@@ -349,7 +349,7 @@ const ageCoverFiles: { file: string; note?: string }[] = [
   { file: "gallery-08", note: "오늘도 간식 사냥 중" }, // 2026-10 12살 (지금)
 ];
 
-export type GrowthPhoto = MomentPhoto & { taken: string; note: string };
+export type GrowthPhoto = ScenePhoto & { taken: string; note: string };
 
 /** 사진 찍은 달로 계산한 그때 나이. 찍은 날이 없으면 null. */
 function ageOf(item: Photo): number | null {
@@ -358,7 +358,7 @@ function ageOf(item: Photo): number | null {
 
 /** ABOUT "솜뭉치에서 신사로": 나이별 대표 사진을 오래된 순서로. */
 export async function getGrowthPhotos(): Promise<GrowthPhoto[]> {
-  const all = toMomentPhotos(await getScenes());
+  const all = toScenePhotos(await getScenes());
   const counts = new Map<number, number>();
   return ageCoverFiles.map(({ file, note }) => {
     const found = all.find((item) => item.id === file);
@@ -381,7 +381,7 @@ export const MIN_PHOTOS_PER_AGE = 5;
 export type AgeGroup = {
   /** 바로가기(#age-3-5)에 쓰는 이름 */
   id: string;
-  /** 묶음에 든 나이 (예: [3, 4, 5]). 주소(/moments/age/[나이])는 이 나이 모두 같은 묶음을 보여준다. */
+  /** 묶음에 든 나이 (예: [3, 4, 5]). 주소(/photos/age/[나이])는 이 나이 모두 같은 묶음을 보여준다. */
   ages: number[];
   /** "솜뭉치 시절" · "한 살" · "세~다섯 살" */
   title: string;
@@ -451,19 +451,19 @@ export async function getAgeGroups(): Promise<AgeGroup[]> {
   });
 }
 
-/** 나이 주소(/moments/age/[나이])로 열 수 있는 나이: 0살부터 사진이 있는 가장 많은 나이까지. */
+/** 나이 주소(/photos/age/[나이])로 열 수 있는 나이: 0살부터 사진이 있는 가장 많은 나이까지. */
 export async function getAgeParams(): Promise<number[]> {
   return (await getAgeGroups()).flatMap((group) => group.ages);
 }
 
 /** 그 나이가 든 묶음. 합쳐진 묶음은 어느 나이로 찾아도 같은 묶음이다. 없는 나이면 undefined. */
-export async function getMomentsByAge(age: number): Promise<AgeGroup | undefined> {
+export async function getPhotosByAge(age: number): Promise<AgeGroup | undefined> {
   return (await getAgeGroups()).find((group) => group.ages.includes(age));
 }
 
-/** 나이 묶음 주소. 합쳐진 묶음은 첫 나이 주소를 대표로 쓴다(세~다섯 살 → /moments/age/3). */
+/** 나이 묶음 주소. 합쳐진 묶음은 첫 나이 주소를 대표로 쓴다(세~다섯 살 → /photos/age/3). */
 export function ageHref(group: AgeGroup): string {
-  return `/moments/age/${group.ages[0]}`;
+  return `/photos/age/${group.ages[0]}`;
 }
 
 /** 나이별 화면에 놓인 순서(지금 → 아기 때)에서 다음 묶음. 가장 어린 묶음 다음은 지금 나이로 돌아간다. */
@@ -496,12 +496,12 @@ export function getDiaryShareImage(slug: string, uploaded?: { src: string; alt: 
   return uploaded ?? shareImage(`diary-${slug}`);
 }
 
-/** 주제 페이지(/moments/[group])의 공유 사진 */
+/** 주제 페이지(/photos/[group])의 공유 사진 */
 export function getGroupShareImage(group: GroupId): ShareImage {
   return shareImage(group);
 }
 
-/** 나이 묶음 페이지(/moments/age/[age])의 공유 사진 */
+/** 나이 묶음 페이지(/photos/age/[age])의 공유 사진 */
 export function getAgeShareImage(group: AgeGroup): ShareImage {
   return shareImage(group.id);
 }

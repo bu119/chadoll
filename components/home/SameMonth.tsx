@@ -1,4 +1,4 @@
-import { PhotoButton, PhotoViewer } from "@/components/moments/PhotoViewer";
+import { PhotoButton, PhotoViewer } from "@/components/photos/PhotoViewer";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { getAgeLabel } from "@/lib/date";
 import { getDiariesByPhoto } from "@/lib/diary";

@@ -23,7 +23,7 @@ export default async function HomePage() {
       <SameMonth />
       <section className="wrap mt-24 md:mt-44">
         <SectionHead title="차돌이의 순간들">
-          <MoreLink href="/moments">사진 모두 보기</MoreLink>
+          <MoreLink href="/photos">사진 모두 보기</MoreLink>
         </SectionHead>
         <AlbumIndex
           topics={(await getSceneGroups()).map(({ id, title, photos, cover }) => ({ id, title, count: photos.length, cover }))}

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { MomentsView } from "@/components/moments/MomentsView";
-import { ageHref, getAgeParams, getAgeShareImage, getMomentsByAge } from "@/lib/gallery";
+import { PhotosView } from "@/components/photos/PhotosView";
+import { ageHref, getAgeParams, getAgeShareImage, getPhotosByAge } from "@/lib/gallery";
 import { pageMetadata } from "@/lib/metadata";
 import { chadol } from "@/lib/site";
 
@@ -15,10 +15,10 @@ export async function generateStaticParams() {
 
 /** 주소의 나이로 묶음을 찾는다. 숫자가 아니거나 없는 나이면 undefined (→ 404). */
 function findGroup(age: string) {
-  return /^\d+$/.test(age) ? getMomentsByAge(Number(age)) : Promise.resolve(undefined);
+  return /^\d+$/.test(age) ? getPhotosByAge(Number(age)) : Promise.resolve(undefined);
 }
 
-export async function generateMetadata({ params }: PageProps<"/moments/age/[age]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/photos/age/[age]">): Promise<Metadata> {
   const { age } = await params;
   const group = await findGroup(age);
   if (!group) return {};
@@ -32,9 +32,9 @@ export async function generateMetadata({ params }: PageProps<"/moments/age/[age]
   });
 }
 
-export default async function MomentsAgePage({ params }: PageProps<"/moments/age/[age]">) {
+export default async function PhotosAgePage({ params }: PageProps<"/photos/age/[age]">) {
   const { age } = await params;
   const group = await findGroup(age);
   if (!group) notFound();
-  return <MomentsView byAge ageGroup={group} />;
+  return <PhotosView byAge ageGroup={group} />;
 }

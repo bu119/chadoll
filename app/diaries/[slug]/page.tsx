@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PhotoButton, PhotoViewer } from "@/components/moments/PhotoViewer";
+import { PhotoButton, PhotoViewer } from "@/components/photos/PhotoViewer";
 import { BackToList } from "@/components/diaries/BackToList";
 import { ShareButton } from "@/components/diaries/ShareButton";
 import { JsonLd } from "@/components/ui/JsonLd";

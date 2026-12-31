@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { AgeCards } from "@/components/moments/AgeCards";
-import { PhotoGrid } from "@/components/moments/PhotoGrid";
-import { PhotoViewer, type ViewerPhoto } from "@/components/moments/PhotoViewer";
-import { TopicPreview } from "@/components/moments/TopicPreview";
+import { AgeCards } from "@/components/photos/AgeCards";
+import { PhotoGrid } from "@/components/photos/PhotoGrid";
+import { PhotoViewer, type ViewerPhoto } from "@/components/photos/PhotoViewer";
+import { TopicPreview } from "@/components/photos/TopicPreview";
 import { Chip } from "@/components/ui/Chip";
 import { ChipRow } from "@/components/ui/ChipRow";
 import { PageTitle } from "@/components/ui/PageTitle";
@@ -20,7 +20,7 @@ import {
   type SceneGroup,
 } from "@/lib/gallery";
 
-type MomentsViewProps =
+type PhotosViewProps =
   /** 주제별 보기(기본). group 이 있으면 그 주제의 사진을 모두 보여준다. */
   | { byAge?: false; group?: SceneGroup }
   /** 나이별 보기. ageGroup 이 있으면 그 나이 묶음의 사진을 모두 보여준다. */
@@ -31,23 +31,23 @@ type ChipItem = { href: string; label: string; count?: number };
 async function chipsOf(byAge: boolean): Promise<ChipItem[]> {
   if (byAge) {
     return [
-      { href: "/moments/age", label: "전체" },
+      { href: "/photos/age", label: "전체" },
       ...(await getAgeGroups())
         .toReversed()
         .map((group) => ({ href: ageHref(group), label: group.title })),
     ];
   }
   return [
-    { href: "/moments", label: "전체", count: await getPhotoCount() },
-    ...(await getSceneGroups()).map((group) => ({ href: `/moments/${group.id}`, label: group.title, count: group.photos.length })),
+    { href: "/photos", label: "전체", count: await getPhotoCount() },
+    ...(await getSceneGroups()).map((group) => ({ href: `/photos/${group.id}`, label: group.title, count: group.photos.length })),
   ];
 }
 
 /** "주제별 | 나이별" 보기 전환. 링크라서 JS 없이도 바뀐다. */
 function ViewSwitch({ byAge }: { byAge: boolean }) {
   const items = [
-    { href: "/moments", label: "주제별", current: !byAge },
-    { href: "/moments/age", label: "나이별", current: byAge },
+    { href: "/photos", label: "주제별", current: !byAge },
+    { href: "/photos/age", label: "나이별", current: byAge },
   ];
   return (
     <ul aria-label="사진 보기 방식" className="inline-flex gap-1 rounded-full bg-honey p-1">
@@ -74,7 +74,7 @@ function ViewSwitch({ byAge }: { byAge: boolean }) {
  * 전체는 주제마다 대표 사진 몇 장(TopicPreview)이나 나이 카드(AgeCards)만, 하나를 고르면 그 사진을 모두(PhotoGrid) 보여준다.
  * 칩 줄은 내려도 화면 맨 위에 붙어 있다. 바탕이 paper 라 뒤 사진이 비치지 않는다.
  */
-export async function MomentsView(props: MomentsViewProps) {
+export async function PhotosView(props: PhotosViewProps) {
   const diaries = await getDiariesByPhoto();
   const toViewer = (set: string, photos: Photo[]): ViewerPhoto[] =>
     photos.map((photo) => ({ ...photo, set, diary: diaries.get(photo.id) }));
@@ -83,12 +83,12 @@ export async function MomentsView(props: MomentsViewProps) {
   const group = props.byAge ? undefined : props.group;
   const ageGroup = props.byAge ? props.ageGroup : undefined;
   const chosen = group ?? ageGroup;
-  const currentHref = group ? `/moments/${group.id}` : ageGroup ? ageHref(ageGroup) : byAge ? "/moments/age" : "/moments";
+  const currentHref = group ? `/photos/${group.id}` : ageGroup ? ageHref(ageGroup) : byAge ? "/photos/age" : "/photos";
 
   const nextGroup = group ? await getNextGroup(group.id) : null;
   const nextAge = ageGroup ? await getNextAgeGroup(ageGroup.id) : null;
   const next = nextGroup
-    ? { href: `/moments/${nextGroup.id}`, title: nextGroup.title }
+    ? { href: `/photos/${nextGroup.id}`, title: nextGroup.title }
     : nextAge
       ? { href: ageHref(nextAge), title: nextAge.title }
       : null;
