@@ -31,29 +31,14 @@ const flakes: Flake[] = [
   { left: 83, size: 6, duration: 5.5, delay: 3.6, drift: 8 },
 ];
 
-/** 쌓인 눈 밑자락의 그늘색. */
-const SNOW_SHADE = "#D8DFE7";
-
 /**
- * 머리 위에 쌓인 눈(원본 사진 좌표 1200×1600). 셋 다 이어진 한 덩어리로, 가운데가 두툼하고 양 끝이 얇다.
- * 털 윗선보다 조금 아래까지 내려 털 속에 묻힌 것처럼 보이게 하고, 테두리는 필터(snow-rough)로 살짝 흐트러뜨린다.
+ * 머리 위에 쌓인 눈(원본 사진 좌표 1200×1600). 사진의 털 결을 읽어 만든 투명한 그림이라 아래쪽이 털 사이로 스며든다.
+ * 그림과 자리는 scripts/snow-on-fur.mjs 의 box 와 같다.
  */
 const piles = [
-  {
-    // 왼쪽 귀 끝 (털 윗선 y 약 125)
-    delay: 2.4,
-    d: "M312 138 C316 127 326 119 340 117 C353 115 367 118 376 125 C381 129 383 134 382 138 C374 142 366 139 356 143 C346 145 336 141 326 144 C318 144 314 142 312 138 Z",
-  },
-  {
-    // 오른쪽 귀 끝 (털 윗선 y 약 120)
-    delay: 2.7,
-    d: "M892 138 C896 127 906 119 920 116 C934 114 948 117 958 125 C962 129 963 134 962 138 C954 142 946 139 936 143 C926 145 916 141 906 144 C898 144 894 142 892 138 Z",
-  },
-  {
-    // 두 귀 사이 정수리 (털 윗선 y 약 222)
-    delay: 3,
-    d: "M550 246 C555 232 565 222 580 218 C592 214 602 216 612 212 C624 204 642 201 657 204 C670 206 680 210 690 215 C702 219 711 232 713 246 C706 250 698 248 690 252 C680 254 672 250 662 254 C650 256 640 251 628 255 C616 257 606 252 594 254 C582 256 572 251 562 252 C556 252 553 250 550 246 Z",
-  },
+  { name: "left-ear", x: 250, y: 80, width: 190, height: 120, delay: 2.4 },
+  { name: "right-ear", x: 840, y: 80, width: 190, height: 120, delay: 2.7 },
+  { name: "crown", x: 510, y: 160, width: 250, height: 140, delay: 3 },
 ];
 
 /**
@@ -102,31 +87,15 @@ export function WinterSnow() {
 
       {/* 원본 사진(1200×1600)과 같은 좌표의 레이어. slice 는 사진의 object-cover object-top 과 같은 방식으로 잘려서 칸 비율이 달라도 위치가 맞는다. */}
       <svg viewBox="0 0 1200 1600" preserveAspectRatio="xMidYMin slice" className="absolute inset-0 h-full w-full">
-        <defs>
-          {/* 쌓인 눈의 테두리를 잘게 흐트러뜨려 눈 알갱이처럼 보이게 한다. 가로로 더 촘촘해서 털 결과 어울린다. */}
-          <filter id="snow-rough" x="-10%" y="-30%" width="120%" height="160%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.12 0.05" numOctaves={2} seed={3} />
-            <feDisplacementMap in="SourceGraphic" scale={8} xChannelSelector="R" yChannelSelector="G" />
-          </filter>
-        </defs>
-        {/* 쌓인 눈: 귀 끝 → 정수리 순서로 아래에서부터 자란다. */}
-        {piles.map((pile, i) => (
-          <g
-            key={i}
-            className="origin-bottom [transform-box:fill-box] motion-safe:animate-snow-pile"
-            style={{ animationDelay: `${pile.delay}s` }}
-          >
-            {/* 그늘색 덩어리 위에 흰 눈을 조금 올려 겹쳐서, 밑자락에만 그늘이 남게 한다. */}
-            <g filter="url(#snow-rough)">
-              <clipPath id={`snow-clip-${i}`}>
-                <path d={pile.d} />
-              </clipPath>
-              <path d={pile.d} fill={SNOW_SHADE} />
-              <g clipPath={`url(#snow-clip-${i})`}>
-                <path d={pile.d} fill={SNOW} transform="translate(-1 -4)" />
-              </g>
-            </g>
-          </g>
+        {/* 쌓인 눈: 귀 끝 → 정수리 순서로 털 윗선(그림 높이의 45%쯤)에서부터 자란다. */}
+        {piles.map(({ name, delay, ...box }) => (
+          <image
+            key={name}
+            href={`/images/snow/${name}.webp`}
+            {...box}
+            className="origin-[50%_45%] [transform-box:fill-box] motion-safe:animate-snow-pile"
+            style={{ animationDelay: `${delay}s` }}
+          />
         ))}
       </svg>
     </div>
