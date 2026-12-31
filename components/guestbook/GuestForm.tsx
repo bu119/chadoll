@@ -17,7 +17,7 @@ export function GuestForm() {
     start(async () => {
       const result = await addGuestEntryAction(value).catch(() => ({ ok: false as const, message: "잘 안됐어요. 다시 눌러 주세요." }));
       if (result.ok) setValue({ ...value, message: "" });
-      setNotice(result.ok ? "차돌이가 잘 들었어요. 이 기기에서는 글을 수정하거나 지울 수 있어요." : result.message);
+      setNotice(result.ok ? "차돌이가 잘 들었어요. 이 기기에서는 글을 수정하거나 삭제할 수 있어요." : result.message);
     });
   }
 

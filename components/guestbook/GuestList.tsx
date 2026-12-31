@@ -10,7 +10,7 @@ import type { GuestEntry, GuestRights } from "@/lib/guestbook";
 /** 처음에, 그리고 "더 보기"를 누를 때마다 보여주는 글 수 */
 const STEP = 20;
 
-const textButton = "press min-h-12 px-3 text-base text-shade underline decoration-apricot underline-offset-[6px] hover:text-ink";
+const textButton = "press min-h-12 px-3 text-base text-shade underline-offset-[6px] hover:text-ink hover:underline";
 const TITLE_ID = "guests";
 
 type Mode = "read" | "edit" | "delete";
@@ -18,7 +18,7 @@ type Mode = "read" | "edit" | "delete";
 /** 나타날 때 초점을 옮긴다. 누른 버튼이 사라져도 화면 읽기 프로그램이 이어서 읽게 한다. */
 const focusOnMount = (element: HTMLElement | null) => element?.focus();
 
-/** 글을 쓴 기기에는 수정·지우기, 누나에게는 지우기만 보인다. */
+/** 글을 쓴 기기에는 수정·삭제, 누나에게는 삭제만 보인다. */
 function Tools({ id, rights, edited, onSelect }: {
   id: number;
   rights: Promise<GuestRights>;
@@ -30,14 +30,14 @@ function Tools({ id, rights, edited, onSelect }: {
   const own = mine.includes(id);
   if (!own && !admin) return null;
   return (
-    <div className="-mr-3 flex shrink-0">
+    <div className="-mr-3 flex">
       {own ? (
         <button type="button" ref={edited ? focusOnMount : undefined} onClick={() => onSelect("edit")} className={textButton}>
           수정
         </button>
       ) : null}
       <button type="button" onClick={() => onSelect("delete")} className={textButton}>
-        지우기
+        삭제
       </button>
     </div>
   );
@@ -84,7 +84,7 @@ function Entry({ entry, rights }: { entry: GuestEntry; rights: Promise<GuestRigh
   }
 
   return (
-    <li className="border-t border-apricot pb-6 pt-3">
+    <li className="border-t border-apricot pb-3 pt-6">
       {mode === "edit" ? (
         <form onSubmit={save}>
           <h3 className="sr-only">글 수정</h3>
@@ -100,17 +100,15 @@ function Entry({ entry, rights }: { entry: GuestEntry; rights: Promise<GuestRigh
         </form>
       ) : (
         <>
-          {/* 다른 댓글처럼 누가 썼는지 먼저 보이고, 글이 그 아래에 온다. */}
+          {/* 이름 → 글 → 날짜. 날짜와 버튼은 맨 아랫줄에 모아 이름과 글만 먼저 읽히게 한다. */}
+          <p className="font-semibold [overflow-wrap:anywhere]">{entry.nickname}</p>
+          <p className="mt-1 whitespace-pre-line text-xl leading-[1.7] [overflow-wrap:anywhere]">{entry.message}</p>
           <div className="flex min-h-12 items-center justify-between gap-4">
-            <p>
-              <span className="mr-2.5 font-semibold">{entry.nickname}</span>
-              <span className="inline-block whitespace-nowrap text-base text-shade">{entry.date}</span>
-            </p>
+            <p className="text-base text-shade">{entry.date}</p>
             <Suspense>
               <Tools id={entry.id} rights={rights} edited={edited} onSelect={select} />
             </Suspense>
           </div>
-          <p className="whitespace-pre-line text-xl leading-[1.7] [overflow-wrap:anywhere]">{entry.message}</p>
         </>
       )}
       {mode === "delete" ? (

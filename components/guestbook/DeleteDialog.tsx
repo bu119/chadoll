@@ -6,13 +6,13 @@ import type { GuestEntry } from "@/lib/guestbook";
 type DeleteDialogProps = {
   entry: GuestEntry;
   pending: boolean;
-  /** 지우지 못했을 때의 이유 */
+  /** 삭제하지 못했을 때의 이유 */
   notice: string;
   onDelete: () => void;
   onClose: () => void;
 };
 
-/** 지우기 전에 한 번 더 묻는 창. 어떤 글인지 함께 보여준다. 닫히면 브라우저가 "지우기" 버튼으로 초점을 돌려준다. */
+/** 삭제 전에 한 번 더 묻는 창. 어떤 글인지 함께 보여준다. 닫히면 브라우저가 "삭제" 버튼으로 초점을 돌려준다. */
 export function DeleteDialog({ entry, pending, notice, onDelete, onClose }: DeleteDialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const id = useId();
@@ -43,13 +43,13 @@ export function DeleteDialog({ entry, pending, notice, onDelete, onClose }: Dele
     >
       <div className="p-6 md:p-8">
         <h3 id={`${id}-title`} className="text-[1.625rem] font-bold leading-tight tracking-[-0.02em]">
-          이 글을 지울까요?
+          이 글을 삭제할까요?
         </h3>
         <p className="mt-3 line-clamp-3 [overflow-wrap:anywhere]">
           “{entry.message}” <span className="whitespace-nowrap text-shade">{entry.nickname}</span>
         </p>
         <p id={`${id}-text`} className="mt-2 text-shade">
-          지우면 되돌릴 수 없어요.
+          삭제하면 되돌릴 수 없어요.
         </p>
         {notice ? (
           <p role="alert" className="mt-3 font-semibold">
@@ -60,14 +60,14 @@ export function DeleteDialog({ entry, pending, notice, onDelete, onClose }: Dele
           <button type="button" onClick={close} disabled={pending} className="btn-line px-4">
             취소
           </button>
-          {/* "남기기"와 헷갈리지 않게 지우는 버튼만 ink 로 채운다. */}
+          {/* "남기기"와 헷갈리지 않게 삭제 버튼만 ink 로 채운다. */}
           <button
             type="button"
             onClick={onDelete}
             disabled={pending}
             className="btn border-ink bg-ink px-4 hover:border-shade hover:bg-shade disabled:opacity-60"
           >
-            {pending ? "지우는 중" : "지우기"}
+            {pending ? "삭제하는 중" : "삭제"}
           </button>
         </div>
       </div>

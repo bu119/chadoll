@@ -8,7 +8,7 @@ import { MAX_MESSAGE, MAX_NICKNAME } from "@/lib/guestbook-options";
 
 export type GuestEntry = { id: number; nickname: string; message: string; /** "2027.01.01 02:46" */ date: string };
 
-/** 지금 보고 있는 기기가 할 수 있는 일. mine 은 이 기기에서 쓴 글, admin 이면 모든 글을 지울 수 있다. */
+/** 지금 보고 있는 기기가 할 수 있는 일. mine 은 이 기기에서 쓴 글, admin 이면 모든 글을 삭제할 수 있다. */
 export type GuestRights = { admin: boolean; mine: number[] };
 
 export type GuestInput = { nickname: string; message: string };
@@ -144,7 +144,7 @@ export async function editGuestEntry(id: number, input: GuestInput): Promise<voi
   if (rows.length === 0) throw new GuestbookError("글을 쓴 기기에서만 고칠 수 있어요.");
 }
 
-/** 글을 쓴 기기와 누나만 지울 수 있다. */
+/** 글을 쓴 기기와 누나만 삭제할 수 있다. */
 export async function deleteGuestEntry(id: number): Promise<void> {
   const sql = connect();
   const owner = await getOwnerHash();
@@ -152,5 +152,5 @@ export async function deleteGuestEntry(id: number): Promise<void> {
   const rows = Number.isSafeInteger(id) && (owner || admin)
     ? await sql`delete from guestbook where id = ${id} and (${admin}::boolean or owner_hash = ${owner}) returning id`
     : [];
-  if (rows.length === 0) throw new GuestbookError("글을 쓴 기기에서만 지울 수 있어요.");
+  if (rows.length === 0) throw new GuestbookError("글을 쓴 기기에서만 삭제할 수 있어요.");
 }
