@@ -14,7 +14,7 @@ export function AdminButtons(diary: DeleteDiaryProps) {
   if (!marked) return null;
   return (
     <div className="flex gap-2">
-      <Link href={`/diaries/${diary.slug}/edit`} prefetch={false} className="btn-line min-h-12 px-5">
+      <Link href={`/diaries/${diary.slug}/edit`} prefetch={false} className="btn-small">
         수정
       </Link>
       <DeleteDiary {...diary} />

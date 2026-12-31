@@ -43,7 +43,7 @@ export function DeleteDiary({ slug, title, date, cover, photoCount, canDeletePho
 
   return (
     <>
-      <button type="button" onClick={() => dialog.current?.showModal()} className="btn-line min-h-12 px-5">
+      <button type="button" onClick={() => dialog.current?.showModal()} className="btn-small">
         삭제
       </button>
       <dialog
