@@ -50,11 +50,11 @@ export async function Hero() {
       <div className="relative px-5 pt-3.5 md:flex md:flex-col md:p-0">
         {/* 휴대폰은 이 칸 바로 위, 곧 사진 아래쪽에 얹힌다. 데스크톱은 묶음이 없는 것처럼 글 칸에 그대로 놓인다. */}
         <div className="absolute inset-x-0 bottom-full px-5 pb-4 text-paper md:contents md:text-ink">
-          <h1 className="font-serif text-[min(19.2vw,100px)] font-normal leading-none tracking-[0.01em] md:-ml-[0.05em] md:pt-[0.03em] md:text-[min(10.1vw,144px)] md:font-light md:leading-[0.8]">
+          <h1 className="font-serif text-[min(19.2vw,100px)] font-normal leading-none tracking-[0.01em] md:-ml-[0.05em] md:-mt-[0.042em] md:text-[min(10.1vw,144px)] md:font-light md:leading-[0.8]">
             {site.name}
           </h1>
         </div>
-        <p className="max-w-[17em] text-[clamp(18px,4.98vw,20px)] leading-normal md:leading-normal md:mt-12 md:text-[clamp(22px,2.2vw,32px)]">
+        <p className="max-w-[17em] text-[clamp(18px,4.98vw,20px)] leading-normal md:leading-normal md:mt-12 md:text-[clamp(22px,2.6vw,38px)]">
           간식과 산책을 사랑하는 <AgeText serverAge={age} />살 {chadol.breedName}, {chadol.fullName}이에요. 동네에서는 신사로
           통해요.
         </p>
@@ -62,7 +62,7 @@ export async function Hero() {
           <span className="font-serif text-[42px] font-light leading-none lining-nums md:text-[76px] md:leading-tight">
             <DaysText serverDays={daysTogether} />
           </span>{" "}
-          일째 함께하는 중
+          <span className="md:text-[clamp(22px,2vw,28px)]">일째 함께하는 중</span>
           <LeashLine className="-mt-1.5 md:mt-0" />
         </Link>
       </div>
