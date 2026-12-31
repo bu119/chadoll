@@ -101,8 +101,8 @@ function Entry({ entry, rights }: { entry: GuestEntry; rights: Promise<GuestRigh
       ) : (
         <>
           {/* 이름 → 글 → 날짜. 날짜와 버튼은 맨 아랫줄에 모아 이름과 글만 먼저 읽히게 한다. */}
-          <p className="font-semibold [overflow-wrap:anywhere]">{entry.nickname}</p>
-          <p className="mt-1 whitespace-pre-line text-xl leading-[1.7] [overflow-wrap:anywhere]">{entry.message}</p>
+          <p className="text-base font-bold text-shade [overflow-wrap:anywhere]">{entry.nickname}</p>
+          <p className="mt-2 whitespace-pre-line text-xl leading-[1.7] [overflow-wrap:anywhere]">{entry.message}</p>
           <div className="flex min-h-12 items-center justify-between gap-4">
             <p className="text-base text-shade">{entry.date}</p>
             <Suspense>
