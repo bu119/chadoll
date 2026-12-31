@@ -29,6 +29,8 @@ export const chadol = {
   fullName: "김차돌",
   /** 견종. 털색은 사진으로 보이므로 붙이지 않는다. */
   breedName: "포메라니안",
+  /** 검색 제목의 앞부분 */
+  shortSeoName: "포메라니안 김차돌",
   /** 태어난 날짜는 몰라서 연·월만 관리한다. */
   birth: { year: 2014, month: 4 },
   /** 우리 집에 온 날 (YYYY-MM-DD) */
