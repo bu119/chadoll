@@ -4,7 +4,6 @@ import { Suspense, use, useState, useTransition, type FormEvent } from "react";
 import { deleteGuestEntryAction, editGuestEntryAction, type GuestResult } from "@/app/guestbook/actions";
 import { DeleteDialog } from "@/components/guestbook/DeleteDialog";
 import { GuestFields } from "@/components/guestbook/GuestFields";
-import { SectionHead } from "@/components/ui/SectionHead";
 import { ToTop } from "@/components/ui/ToTop";
 import type { GuestEntry, GuestRights } from "@/lib/guestbook";
 
@@ -85,12 +84,12 @@ function Entry({ entry, rights }: { entry: GuestEntry; rights: Promise<GuestRigh
   }
 
   return (
-    <li className="border-t border-apricot pb-3 pt-6">
+    <li className="mt-8 first:mt-0">
       {mode === "edit" ? (
         <form onSubmit={save}>
-          <h3 className="mb-4 text-[22px] font-semibold">글 수정</h3>
+          <h3 className="sr-only">글 수정</h3>
           <GuestFields value={draft} onChange={setDraft} autoFocus />
-          <div className="mb-3 mt-6 grid grid-cols-2 gap-3">
+          <div className="mt-6 grid grid-cols-2 gap-3">
             <button type="button" onClick={() => setMode("read")} disabled={pending} className="btn-line">
               취소
             </button>
@@ -137,7 +136,10 @@ export function GuestList({ entries, rights }: { entries: GuestEntry[]; rights: 
 
   return (
     <section>
-      <SectionHead title="다녀간 친구들" id={TITLE_ID} />
+      {/* 버튼 아래 글이 이어지는 것만으로 알 수 있어 제목은 화면 읽기 프로그램에만 들려준다. */}
+      <h2 id={TITLE_ID} tabIndex={-1} className="sr-only">
+        다녀간 친구들
+      </h2>
       {entries.length === 0 ? <p className="text-shade">아직 남긴 글이 없어요. 첫 번째로 인사해 주세요.</p> : null}
       <ul>
         {entries.slice(0, shown).map((entry) => (
@@ -145,7 +147,7 @@ export function GuestList({ entries, rights }: { entries: GuestEntry[]; rights: 
         ))}
       </ul>
       {entries.length > shown ? (
-        <button type="button" onClick={() => setShown(shown + STEP)} className="btn-line mt-4 w-full">
+        <button type="button" onClick={() => setShown(shown + STEP)} className="btn-line mt-8 w-full">
           더 보기
         </button>
       ) : null}
