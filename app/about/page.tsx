@@ -50,7 +50,7 @@ export default async function AboutPage() {
             <br />또 놀러 오세요
           </h2>
           <div className="mt-6 flex flex-wrap gap-2.5 md:mt-8">
-            <Link href="/stories" className="btn max-md:flex-1 max-md:px-2.5">
+            <Link href="/diaries" className="btn max-md:flex-1 max-md:px-2.5">
               일기 읽기
             </Link>
             <Link href="/moments" className="btn-line max-md:flex-1 max-md:px-2.5">

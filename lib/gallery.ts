@@ -491,7 +491,7 @@ function shareImage(id: string): ShareImage {
   return { src: `/images/og/${id}.jpg`, alt: found.alt };
 }
 
-/** 일기 한 편(/stories/[slug])의 공유 사진. 올린 일기는 올릴 때 만든 사진(uploaded)을 쓴다. */
+/** 일기 한 편(/diaries/[slug])의 공유 사진. 올린 일기는 올릴 때 만든 사진(uploaded)을 쓴다. */
 export function getDiaryShareImage(slug: string, uploaded?: { src: string; alt: string }): ShareImage {
   return uploaded ?? shareImage(`diary-${slug}`);
 }

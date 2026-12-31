@@ -138,7 +138,7 @@ export type NavItem = {
 /** 메뉴. 홈은 로고가 대신한다. */
 const navItems: NavItem[] = [
   { href: "/about", label: "소개", enabled: true },
-  { href: "/stories", label: "일기", enabled: true },
+  { href: "/diaries", label: "일기", enabled: true },
   { href: "/moments", label: "사진", enabled: true },
   { href: "/guestbook", label: "방명록", enabled: false },
 ];

@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { DiaryPhotos } from "@/components/stories/DiaryPhotos";
+import { DiaryPhotos } from "@/components/diaries/DiaryPhotos";
 import { getMonthLabel } from "@/lib/date";
 import type { Diary } from "@/lib/diary";
 
 /** 목록 맨 위 일기. 사진과 함께 글을 모두 펼쳐 두어, 일기장을 열자마자 한 편을 읽게 한다. */
 export function DiaryLead({ diary }: { diary: Diary }) {
   return (
-    <Link href={`/stories/${diary.slug}`} className="group grid gap-4 md:grid-cols-[8fr_4fr] md:items-end md:gap-10">
+    <Link href={`/diaries/${diary.slug}`} className="group grid gap-4 md:grid-cols-[8fr_4fr] md:items-end md:gap-10">
       <DiaryPhotos photos={diary.photos} preload />
       <span className="block">
         <span className="block text-[18px] text-shade">

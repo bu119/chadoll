@@ -2,8 +2,8 @@
 
 import { useEffect, useMemo, useState, type MouseEvent, type ReactNode } from "react";
 import { chipClass } from "@/components/ui/Chip";
-import { rememberListPosition, takeListPosition } from "@/components/stories/listPosition";
-import { YearNav, yearId } from "@/components/stories/YearNav";
+import { rememberListPosition, takeListPosition } from "@/components/diaries/listPosition";
+import { YearNav, yearId } from "@/components/diaries/YearNav";
 import { ToTop } from "@/components/ui/ToTop";
 import { diaryCategories, type DiaryCategory } from "@/content/diary";
 
@@ -35,7 +35,7 @@ export function DiaryList({ items }: { items: DiaryListItem[] }) {
   }, []);
 
   function onClickCapture(event: MouseEvent<HTMLDivElement>) {
-    if ((event.target as HTMLElement).closest('a[href^="/stories/"]')) rememberListPosition();
+    if ((event.target as HTMLElement).closest('a[href^="/diaries/"]')) rememberListPosition();
   }
 
   return (

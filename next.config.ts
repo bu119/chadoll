@@ -43,8 +43,10 @@ const nextConfig: NextConfig = {
       { source: "/moments/faces", destination: "/moments", permanent: true },
       { source: "/moments/trips", destination: "/moments", permanent: true },
       { source: "/moments/weather", destination: "/moments", permanent: true },
+      // 일기의 옛 주소. 이미 보낸 링크와 검색 결과가 새 주소로 열리게 한다.
+      { source: "/stories/:path*", destination: "/diaries/:path*", permanent: true },
       // 일기 쓰는 곳의 처음 주소
-      { source: "/nuna", destination: "/stories/new", permanent: false },
+      { source: "/nuna", destination: "/diaries/new", permanent: false },
     ];
   },
   partialPrefetching: true,

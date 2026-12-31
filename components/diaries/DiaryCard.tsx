@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { DiaryPhotos } from "@/components/stories/DiaryPhotos";
+import { DiaryPhotos } from "@/components/diaries/DiaryPhotos";
 import { getMonthLabel } from "@/lib/date";
 import type { Diary } from "@/lib/diary";
 
 /** 홈 "요즘 차돌이"의 가장 새 일기. 사진 묶음 아래에 날짜, 제목, 첫 문단을 둔다. */
 export function DiaryCard({ diary }: { diary: Diary }) {
   return (
-    <Link href={`/stories/${diary.slug}`} className="group block">
+    <Link href={`/diaries/${diary.slug}`} className="group block">
       <DiaryPhotos photos={diary.photos} />
       <span className="mt-3.5 block text-[18px] text-shade">
         {getMonthLabel(diary.date)} · {diary.category}

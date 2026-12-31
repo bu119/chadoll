@@ -1,5 +1,5 @@
-import { DiaryCard } from "@/components/stories/DiaryCard";
-import { DiaryRow } from "@/components/stories/DiaryRow";
+import { DiaryCard } from "@/components/diaries/DiaryCard";
+import { DiaryRow } from "@/components/diaries/DiaryRow";
 import { MoreLink } from "@/components/ui/MoreLink";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { getDiaries } from "@/lib/diary";
@@ -12,7 +12,7 @@ export async function RecentDiaries() {
   return (
     <section className="wrap mt-24 md:mt-44">
       <SectionHead title="요즘 차돌이">
-        <MoreLink href="/stories">일기 모두 보기</MoreLink>
+        <MoreLink href="/diaries">일기 모두 보기</MoreLink>
       </SectionHead>
       <div className="grid gap-8 md:grid-cols-12 md:gap-6">
         <div className="md:col-span-8">

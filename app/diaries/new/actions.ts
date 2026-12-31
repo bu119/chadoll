@@ -11,7 +11,7 @@ export async function loginAction(_state: LoginState, form: FormData): Promise<L
   const result = await logIn(String(form.get("password") ?? ""));
   if (result === "wait") return { message: "여러 번 틀렸어요. 15분 뒤에 다시 해 주세요." };
   if (result === "wrong") return { message: "비밀번호가 달라요." };
-  redirect("/stories/new");
+  redirect("/diaries/new");
 }
 
 type Result<T> = ({ ok: true } & T) | { ok: false; message: string };

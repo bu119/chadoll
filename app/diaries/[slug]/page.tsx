@@ -3,8 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PhotoButton, PhotoViewer } from "@/components/moments/PhotoViewer";
-import { BackToList } from "@/components/stories/BackToList";
-import { ShareButton } from "@/components/stories/ShareButton";
+import { BackToList } from "@/components/diaries/BackToList";
+import { ShareButton } from "@/components/diaries/ShareButton";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { photoShape } from "@/components/ui/Photo";
 import { getAgeLabel, getMonthLabel } from "@/lib/date";
@@ -21,14 +21,14 @@ export async function generateStaticParams() {
   return (await getDiaries()).map((diary) => ({ slug: diary.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/stories/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/diaries/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const diary = await getDiary(slug);
   if (!diary) return {};
   return pageMetadata({
     title: diary.title,
     description: diary.body.join(" "),
-    path: `/stories/${slug}`,
+    path: `/diaries/${slug}`,
     image: getDiaryShareImage(slug, diary.shareSrc ? { src: diary.shareSrc, alt: diary.photos[0].alt } : undefined),
   });
 }
@@ -37,7 +37,7 @@ function NeighborLink({ diary, label }: { diary: Diary; label: string }) {
   const [cover] = diary.photos;
   return (
     <Link
-      href={`/stories/${diary.slug}`}
+      href={`/diaries/${diary.slug}`}
       className="group grid grid-cols-[96px_1fr] items-center gap-4 border-t border-apricot py-4 md:grid-cols-[150px_1fr] md:pt-6"
     >
       <span className={`relative block aspect-square ${photoShape}`}>
@@ -55,7 +55,7 @@ function NeighborLink({ diary, label }: { diary: Diary; label: string }) {
   );
 }
 
-export default async function StoryPage({ params }: PageProps<"/stories/[slug]">) {
+export default async function DiaryPage({ params }: PageProps<"/diaries/[slug]">) {
   const { slug } = await params;
   const diary = await getDiary(slug);
   if (!diary) notFound();

@@ -10,7 +10,7 @@ export function DiaryRow({ diary, home = false }: { diary: Diary; home?: boolean
   const [cover] = diary.photos;
   return (
     <Link
-      href={`/stories/${diary.slug}`}
+      href={`/diaries/${diary.slug}`}
       className={`group grid grid-cols-[1fr_104px] gap-x-4 gap-y-0.5 border-t border-apricot py-5 ${
         home ? "" : "md:grid-cols-[1fr_180px] md:gap-x-10 md:py-7"
       }`}
