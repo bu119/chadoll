@@ -17,7 +17,7 @@ import { getTodaySnapshot } from "@/lib/today";
  *   svh 를 모르는 옛 브라우저에서는 aspect 비율이 높이를 대신한다.
  *   사진은 칸보다 조금 크게(120%) 넣어 얼굴을 키우되, 귀 옆과 턱 아래에 숨 쉴 자리를 남긴다. 눈도 같은 칸에 있어 자리가 맞는다.
  *   소개(18~20px)와 함께한 날 숫자(42px)는 두 배쯤 차이를 두어 섞여 보이지 않게 한다. 화면이 아주 낮은 폰(570px 이하)은 숫자가 반만 걸리지 않게 더 내린다.
- * 데스크톱은 왼쪽 사진 옆에서 글이 위아래 끝을 맞춘다.
+ * 데스크톱은 왼쪽 사진 옆에서 글이 위아래 끝을 맞춘다. 이름 바로 아래에 소개 문장을 붙이고, 함께한 날은 사진 아래 끝에 둔다.
  * 겨울에는 사진에 눈을 얹는다(WinterSnow). 사진도 눈도 위쪽부터 보이게 잘라 자리가 맞는다.
  */
 export async function Hero() {
@@ -54,11 +54,11 @@ export async function Hero() {
             {site.name}
           </h1>
         </div>
-        <p className="max-w-[17em] text-[clamp(18px,4.98vw,20px)] leading-normal md:leading-relaxed md:mt-auto md:text-[26px]">
+        <p className="max-w-[17em] text-[clamp(18px,4.98vw,20px)] leading-normal md:leading-normal md:mt-12 md:text-[clamp(22px,2.2vw,32px)]">
           간식과 산책을 사랑하는 <AgeText serverAge={age} />살 {chadol.breedName}, {chadol.fullName}이에요. 동네에서는 신사로
           통해요.
         </p>
-        <Link href="/about#timeline" className="press mt-4 block [@media(max-height:570px)]:mt-12 md:mt-8 max-w-[460px]">
+        <Link href="/about#timeline" className="press mt-4 block [@media(max-height:570px)]:mt-12 md:mt-auto max-w-[460px]">
           <span className="font-serif text-[42px] font-light leading-none lining-nums md:text-[76px] md:leading-tight">
             <DaysText serverDays={daysTogether} />
           </span>{" "}
