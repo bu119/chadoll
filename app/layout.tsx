@@ -33,6 +33,8 @@ export const metadata: Metadata = {
     default: site.title,
     template: `%s | ${site.name}`,
   },
+  // 네이버 서치어드바이저 소유확인. 지우면 확인이 풀린다.
+  verification: { other: { "naver-site-verification": "2e4b8f6f3b80d297db382c9699df7e902c007d9e" } },
 };
 
 export const viewport: Viewport = {
