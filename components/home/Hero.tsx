@@ -18,7 +18,7 @@ import { getTodaySnapshot } from "@/lib/today";
  *   svh 를 모르는 옛 브라우저에서는 aspect 비율이 높이를 대신한다.
  *   사진은 칸보다 조금 크게(120%) 넣어 얼굴을 키우되, 귀 옆과 턱 아래에 숨 쉴 자리를 남긴다. 눈도 같은 칸에 있어 자리가 맞는다.
  *   소개(18~20px)와 함께한 날 숫자(42px)는 두 배쯤 차이를 두어 섞여 보이지 않게 한다. 화면이 아주 낮은 폰(570px 이하)은 숫자가 반만 걸리지 않게 더 내린다.
- * 데스크톱은 왼쪽 사진 옆에 이름, 소개 문장, 함께한 날을 한데 모아 사진 가운데 높이에 둔다.
+ * 데스크톱은 왼쪽 사진 옆에 이름, 소개 문장, 함께한 날을 한데 모아 사진 가운데 높이에 둔다. 1200px 부터는 이름과 소개를 사진 위에, 함께한 날을 아래에 맞추고 사이에서 누나들과 차돌이가 걷는다(WalkScene).
  * 겨울에는 사진에 눈을 얹는다(WinterSnow). 사진도 눈도 위쪽부터 보이게 잘라 자리가 맞는다.
  */
 export async function Hero() {
@@ -48,10 +48,10 @@ export async function Hero() {
         />
       </div>
 
-      <div className="relative px-5 pt-3.5 md:flex md:flex-col md:justify-center md:p-0">
+      <div className="relative px-5 pt-3.5 md:flex md:flex-col md:justify-center md:p-0 min-[75rem]:justify-start">
         {/* 휴대폰은 이 칸 바로 위, 곧 사진 아래쪽에 얹힌다. 데스크톱은 묶음이 없는 것처럼 글 칸에 그대로 놓인다. */}
         <div className="absolute inset-x-0 bottom-full px-5 pb-4 text-paper md:contents md:text-ink">
-          <h1 className="font-serif text-[min((100vw_-_40px)/4.49,100px)] font-normal leading-none tracking-[0.01em] md:-ml-[0.05em] md:-mt-[0.042em] md:text-[min(10.1vw,144px)] md:font-light md:leading-[0.8]">
+          <h1 className="font-serif text-[min((100vw_-_40px)/4.49,100px)] font-normal leading-none tracking-[0.01em] md:-ml-[0.05em] md:-mt-[0.042em] min-[75rem]:mt-[0.03em] md:text-[min(10.1vw,144px)] md:font-light md:leading-[0.8]">
             {site.name}
           </h1>
         </div>
@@ -59,14 +59,19 @@ export async function Hero() {
           간식과 산책을 사랑하는 <AgeText serverAge={age} />살 {chadol.breedName}, {chadol.fullName}이에요. 동네에서는 신사로
           통해요.
         </p>
-        <Link href="/about#timeline" className="press relative mt-4 block max-w-[460px] md:mt-14 min-[1200px]:max-w-none [@media(max-height:570px)]:mt-12">
-          <span className="font-serif text-[42px] font-light leading-none lining-nums md:text-[76px] md:leading-tight">
-            <DaysText serverDays={daysTogether} />
-          </span>{" "}
-          <span className="md:text-[clamp(22px,2vw,28px)]">일째 함께하는 중</span>
-          <LeashLine className="-mt-1.5 md:mt-0" />
-          {/* 넓은 화면에서는 줄이 글 칸 끝까지 이어져 누나와 차돌이가 걷는 길이 된다. */}
-          <WalkScene className="absolute bottom-[7px] right-2 hidden w-[clamp(150px,14.2vw,204px)] min-[1200px]:block" />
+        {/* 넓은 데스크톱은 글과 숫자를 위아래로 나누고, 사이에 산책 그림을 둔다. 리드줄이 셋이 걷는 길이 된다. */}
+        <Link
+          href="/about#timeline"
+          className="press mt-4 block max-w-[460px] md:mt-14 min-[75rem]:mt-auto min-[75rem]:flex min-[75rem]:max-w-none min-[75rem]:flex-col-reverse [@media(max-height:570px)]:mt-12"
+        >
+          <span className="block min-[75rem]:mt-1 min-[75rem]:-mb-[7px]">
+            <span className="font-serif text-[42px] font-light leading-none lining-nums md:text-[76px] md:leading-tight">
+              <DaysText serverDays={daysTogether} />
+            </span>{" "}
+            <span className="md:text-[clamp(22px,2vw,28px)]">일째 함께하는 중</span>
+          </span>
+          <LeashLine className="-mt-1.5 shrink-0 md:mt-0" />
+          <WalkScene className="-mb-[9px] mr-3 hidden w-[min(23.6vw,340px)] self-end min-[75rem]:block" />
         </Link>
       </div>
     </section>
