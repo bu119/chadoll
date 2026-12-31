@@ -13,7 +13,7 @@ import { getTodaySnapshot } from "@/lib/today";
  * 휴대폰은 이름을 사진 아래쪽에 얹고, 소개 문장은 사진 아래에 둔다.
  *   사진 높이는 주소창이 보이는 첫 화면(100svh)에서 헤더(60px)와 소개 문장·함께한 날(136px)을 뺀 만큼이라 숫자까지 가려지지 않는다. 리드줄은 화면 끝에 걸려도 되고, 떠 있는 주소창(아이폰 사파리)에서는 줄까지 보인다.
  *   화면이 낮아도 102vw 를 지켜 글자가 얼굴을 덮지 않게 하고, 길어도 140vw 까지만 키워 귀가 잘리지 않게 한다.
- *   폭이 343px 이하면 소개가 세 줄이라 한 줄(27px)을 더 빼고, 펼친 폴드처럼 넓은 화면은 이름을 100px 까지만 키우고 사진을 그만큼 낮춘다.
+ *   폭이 343px 이하면 소개가 세 줄이라 한 줄(27px)을 더 빼고, 이름은 양쪽 여백이 20px 로 같아지게 폭을 채운다(글자 폭이 글꼴 크기의 4.49배). 펼친 폴드처럼 넓은 화면은 100px 까지만 키우고 사진을 그만큼 낮춘다.
  *   svh 를 모르는 옛 브라우저에서는 aspect 비율이 높이를 대신한다.
  *   사진은 칸보다 조금 크게(120%) 넣어 얼굴을 키우되, 귀 옆과 턱 아래에 숨 쉴 자리를 남긴다. 눈도 같은 칸에 있어 자리가 맞는다.
  *   소개(18~20px)와 함께한 날 숫자(42px)는 두 배쯤 차이를 두어 섞여 보이지 않게 한다. 화면이 아주 낮은 폰(570px 이하)은 숫자가 반만 걸리지 않게 더 내린다.
@@ -43,14 +43,14 @@ export async function Hero() {
         {/* 휴대폰: 밝은 가슴 털 위에서도 글자가 읽히게 턱 아래만 어둡게 한다. 털빛이 비치도록 이름 대비 3:1을 넉넉히 넘는 선까지만 어둡게 둔다. */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-[calc(min(19.2vw,100px)_+_80px)] bg-gradient-to-t from-ink/72 via-ink/50 via-60% to-transparent md:hidden"
+          className="absolute inset-x-0 bottom-0 h-[calc(min((100vw_-_40px)/4.49,100px)_+_80px)] bg-gradient-to-t from-ink/72 via-ink/50 via-60% to-transparent md:hidden"
         />
       </div>
 
       <div className="relative px-5 pt-3.5 md:flex md:flex-col md:justify-center md:p-0">
         {/* 휴대폰은 이 칸 바로 위, 곧 사진 아래쪽에 얹힌다. 데스크톱은 묶음이 없는 것처럼 글 칸에 그대로 놓인다. */}
         <div className="absolute inset-x-0 bottom-full px-5 pb-4 text-paper md:contents md:text-ink">
-          <h1 className="font-serif text-[min(19.2vw,100px)] font-normal leading-none tracking-[0.01em] md:-ml-[0.05em] md:-mt-[0.042em] md:text-[min(10.1vw,144px)] md:font-light md:leading-[0.8]">
+          <h1 className="font-serif text-[min((100vw_-_40px)/4.49,100px)] font-normal leading-none tracking-[0.01em] md:-ml-[0.05em] md:-mt-[0.042em] md:text-[min(10.1vw,144px)] md:font-light md:leading-[0.8]">
             {site.name}
           </h1>
         </div>
