@@ -24,7 +24,7 @@ export function getDiaryData(diary: Diary) {
     headline: diary.title,
     description: diary.body.join(" "),
     url: `${base}/stories/${diary.slug}`,
-    image: diary.photos.map((photo) => `${base}${photo.src}`),
+    image: diary.photos.map((photo) => new URL(photo.src, base).href),
     temporalCoverage: diary.date,
     inLanguage: "ko-KR",
     isPartOf: { "@type": "WebSite", name: site.name, url: base },

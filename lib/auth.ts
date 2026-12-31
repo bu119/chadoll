@@ -1,0 +1,71 @@
+import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
+import { cookies, headers } from "next/headers";
+import { getDb } from "@/lib/db";
+
+// 누나만 쓰는 로그인. 비밀번호는 Vercel 환경 변수 ADMIN_PASSWORD 에 두고, 로그인한 기기는 sessions 표에 남긴다.
+
+const COOKIE = "nuna";
+const DAYS = 30;
+const MIN_PASSWORD = 8;
+/** 15분 동안 틀릴 수 있는 횟수: 한 곳에서 / 모두 합쳐 */
+const TRIES_PER_IP = 5;
+const TRIES_TOTAL = 50;
+
+const hash = (value: string) => createHash("sha256").update(value).digest("hex");
+
+function getPassword(): string | null {
+  const value = process.env.ADMIN_PASSWORD;
+  return value && value.length >= MIN_PASSWORD ? value : null;
+}
+
+/** 로그인을 쓸 수 있는 상태인지(저장소와 비밀번호가 있는지) */
+export function isLoginReady(): boolean {
+  return Boolean(getPassword() && getDb());
+}
+
+export async function isAdmin(): Promise<boolean> {
+  const token = (await cookies()).get(COOKIE)?.value;
+  const sql = getDb();
+  const password = getPassword();
+  if (!token || !sql || !password) return false;
+  // 비밀번호를 바꾸면 해시가 달라져 전에 로그인한 기기가 모두 풀린다.
+  const rows = await sql`select 1 from sessions where token_hash = ${hash(token + password)} and expires_at > now()`;
+  return rows.length > 0;
+}
+
+/** 저장·올리기를 하는 모든 Server Action 맨 앞에서 부른다. */
+export async function requireAdmin(): Promise<void> {
+  if (!(await isAdmin())) throw new Error("로그인이 필요해요.");
+}
+
+export async function logIn(input: string): Promise<"ok" | "wrong" | "wait"> {
+  const sql = getDb();
+  const password = getPassword();
+  if (!sql || !password) return "wrong";
+
+  const forwarded = (await headers()).get("x-forwarded-for");
+  const ip = hash(forwarded?.split(",")[0].trim() ?? "unknown");
+  // 먼저 한 번 적고 센다. 한꺼번에 여러 번 보내도 횟수를 넘길 수 없다.
+  await sql`insert into login_attempts (ip_hash) values (${ip})`;
+  const [tries] = await sql`
+    select count(*) filter (where ip_hash = ${ip})::int as mine, count(*)::int as total
+    from login_attempts where at > now() - interval '15 minutes'`;
+  if (tries.mine > TRIES_PER_IP || tries.total > TRIES_TOTAL) return "wait";
+
+  if (!timingSafeEqual(Buffer.from(hash(input)), Buffer.from(hash(password)))) return "wrong";
+
+  const token = randomBytes(32).toString("hex");
+  await sql`delete from login_attempts where ip_hash = ${ip} or at < now() - interval '1 day'`;
+  await sql`delete from sessions where expires_at < now()`;
+  await sql`
+    insert into sessions (token_hash, expires_at)
+    values (${hash(token + password)}, now() + make_interval(days => ${DAYS}))`;
+  (await cookies()).set(COOKIE, token, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+    maxAge: DAYS * 86_400,
+  });
+  return "ok";
+}

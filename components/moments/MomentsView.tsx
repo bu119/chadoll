@@ -28,18 +28,18 @@ type MomentsViewProps =
 
 type ChipItem = { href: string; label: string; count?: number };
 
-function chipsOf(byAge: boolean): ChipItem[] {
+async function chipsOf(byAge: boolean): Promise<ChipItem[]> {
   if (byAge) {
     return [
       { href: "/moments/age", label: "전체" },
-      ...getAgeGroups()
+      ...(await getAgeGroups())
         .toReversed()
         .map((group) => ({ href: ageHref(group), label: group.title })),
     ];
   }
   return [
-    { href: "/moments", label: "전체", count: getPhotoCount() },
-    ...getSceneGroups().map((group) => ({ href: `/moments/${group.id}`, label: group.title, count: group.photos.length })),
+    { href: "/moments", label: "전체", count: await getPhotoCount() },
+    ...(await getSceneGroups()).map((group) => ({ href: `/moments/${group.id}`, label: group.title, count: group.photos.length })),
   ];
 }
 
@@ -85,18 +85,22 @@ export async function MomentsView(props: MomentsViewProps) {
   const chosen = group ?? ageGroup;
   const currentHref = group ? `/moments/${group.id}` : ageGroup ? ageHref(ageGroup) : byAge ? "/moments/age" : "/moments";
 
-  const nextGroup = group ? getNextGroup(group.id) : null;
-  const nextAge = ageGroup ? getNextAgeGroup(ageGroup.id) : null;
+  const nextGroup = group ? await getNextGroup(group.id) : null;
+  const nextAge = ageGroup ? await getNextAgeGroup(ageGroup.id) : null;
   const next = nextGroup
     ? { href: `/moments/${nextGroup.id}`, title: nextGroup.title }
     : nextAge
       ? { href: ageHref(nextAge), title: nextAge.title }
       : null;
 
+  const groups = await getSceneGroups();
+  const chips = await chipsOf(byAge);
+  const count = await getPhotoCount();
+
   return (
     <div className="wrap">
       <div>
-        <PageTitle title="차돌이의 순간들">사진 {getPhotoCount()}장을 모았어요. 누르면 크게 보여요.</PageTitle>
+        <PageTitle title="차돌이의 순간들">사진 {count}장을 모았어요. 누르면 크게 보여요.</PageTitle>
         <ViewSwitch byAge={byAge} />
       </div>
 
@@ -105,7 +109,7 @@ export async function MomentsView(props: MomentsViewProps) {
         className="sticky top-0 z-30 -mx-5 mt-1 bg-paper py-3 md:-mx-10 md:mt-2"
       >
         <ChipRow current={currentHref} className="px-5 py-1 md:px-10">
-          {chipsOf(byAge).map((chip) => (
+          {chips.map((chip) => (
             <li key={chip.href} className="shrink-0">
               <Chip {...chip} current={chip.href === currentHref} />
             </li>
@@ -120,8 +124,8 @@ export async function MomentsView(props: MomentsViewProps) {
       ) : byAge ? (
         <AgeCards />
       ) : (
-        <PhotoViewer photos={getSceneGroups().flatMap((item) => toViewer(item.title, item.photos))}>
-          {getSceneGroups().map((item, i) => (
+        <PhotoViewer photos={groups.flatMap((item) => toViewer(item.title, item.photos))}>
+          {groups.map((item, i) => (
             <TopicPreview key={item.id} group={item} first={i === 0} />
           ))}
         </PhotoViewer>

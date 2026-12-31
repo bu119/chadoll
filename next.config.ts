@@ -17,6 +17,14 @@ const nextConfig: NextConfig = {
     ];
   },
   partialPrefetching: true,
+  // 휴대폰으로 올린 사진(Vercel Blob)
+  images: {
+    remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }],
+  },
+  // 올리기 화면은 사진을 한 장씩 보낸다. 휴대폰에서 줄여 보내므로 3MB 면 넉넉하다.
+  experimental: {
+    serverActions: { bodySizeLimit: "3mb" },
+  },
   turbopack: {
     rules: {
       "*.css": {

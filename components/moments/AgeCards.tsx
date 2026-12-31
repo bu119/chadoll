@@ -4,8 +4,8 @@ import { photoShape } from "@/components/ui/Photo";
 import { ageHref, getAgeGroups } from "@/lib/gallery";
 
 /** 나이별 전체 보기. 지금 나이를 맨 앞에 크게 두고 아기 때로 거슬러 간다. 누르면 그 나이 사진이 모두 나온다. */
-export function AgeCards() {
-  const groups = getAgeGroups().toReversed();
+export async function AgeCards() {
+  const groups = (await getAgeGroups()).toReversed();
   return (
     <ul className="grid grid-cols-2 gap-x-2 gap-y-6 pt-7 md:grid-cols-7 md:gap-x-3.5 md:gap-y-10 md:pt-11">
       {groups.map((group, i) => {

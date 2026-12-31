@@ -14,6 +14,9 @@ import { pageMetadata } from "@/lib/metadata";
 import { getInstagramFor } from "@/lib/site";
 import { getDiaryData } from "@/lib/structured-data";
 
+// 올린 일기·새 나이처럼 빌드 때 없던 주소는 첫 방문 때 화면을 다 만든 뒤 보여준다.
+export const instant = false;
+
 export async function generateStaticParams() {
   return (await getDiaries()).map((diary) => ({ slug: diary.slug }));
 }
@@ -26,7 +29,7 @@ export async function generateMetadata({ params }: PageProps<"/stories/[slug]">)
     title: diary.title,
     description: diary.body.join(" "),
     path: `/stories/${slug}`,
-    image: getDiaryShareImage(slug),
+    image: getDiaryShareImage(slug, diary.shareSrc ? { src: diary.shareSrc, alt: diary.photos[0].alt } : undefined),
   });
 }
 
