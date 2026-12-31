@@ -193,8 +193,12 @@ p {
 
 /* 날짜 칸. 아이폰은 날짜 칸을 제 모양대로 그려 폭이 달라지고 글자가 가운데로 가서, 다른 칸과 똑같이 맞춘다. */
 @utility date-field {
-  display: block;
+  display: flex;
+  align-items: center;
   min-width: 0;
+  /* 가운데 맞춤이 통하지 않는 브라우저에서도 글자가 한가운데 오게, 위아래 여백을 글자 높이에 맞춰 똑같이 준다. */
+  padding-block: calc((3.5rem - 2px - 1.5em) / 2);
+  line-height: 1.5;
   appearance: none;
 
   &::-webkit-date-and-time-value {
