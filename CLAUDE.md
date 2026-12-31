@@ -104,6 +104,7 @@ public/images/        home/ og/ snow/
 - 해가 넷 이상이면 목록 위에 연도 바로 가기(`YearNav`)가 붙어 있다. 분류 칩과 헷갈리지 않게 숫자만 두고, 지금 보는 해에 밑줄을 긋는다.
 - 해마다 세 편 이상 둔다(사진이 두 장뿐인 2018년만 두 편). 한 사진은 일기 한 편에만 쓴다.
 - 일기는 Neon(Postgres)의 `diaries` 표에 둔다. `npm run build` 앞에 `scripts/setup-db.mjs`가 표를 만들고, 비어 있을 때만 `content/diary.ts`의 일기를 옮긴다. 옮긴 뒤에는 파일을 고쳐도 화면이 바뀌지 않는다. `DATABASE_URL`이 없으면 파일을 그대로 읽는다.
+- 저장소는 Vercel에 연결한 `chadoll-db`(워싱턴 iad1, 무료)다. 미리보기 배포는 실제 저장소의 복사본(Neon branch)을 쓰고, 운영만 실제 저장소를 쓴다. `DATABASE_URL`은 Vercel이 넣어 주며 저장소(git)에 적지 않는다.
 - 일기는 `"diaries"` 태그로 캐시한다. 저장·수정·삭제한 뒤에는 이 태그를 새로 고친다.
 - 저장소를 연결하기 전에는 `content/diary.ts`에 적는다: slug, title, category, body(문단들), photos(사진첩 사진 이름). 날짜는 첫 사진을 찍은 달이다. 새 일기는 맨 위에 넣고, 공유 사진 자리를 `content/og-images.json`에 `diary-[slug]`로 더한다(빠지면 빌드 에러).
 - 2단계에서 휴대폰으로 올리는 화면을 만든다. 글쓰기·수정·삭제는 보호자만 할 수 있다(Server Actions).
