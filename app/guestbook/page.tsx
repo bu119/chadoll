@@ -25,12 +25,11 @@ export default async function GuestbookPage() {
       </div>
       <div className="max-md:mb-6 md:col-span-5 lg:col-span-4">
         <Photo
-          photo={getPhoto("gallery-101")}
+          photo={getPhoto("gallery-71")}
           ratio="1/1"
           sizes="(min-width: 1024px) 33vw, (min-width: 860px) 40vw, 100vw"
           preload
-          // 휴대폰은 쓰는 칸이 빨리 보이게 사진을 조금 낮게 자른다.
-          className="max-md:[&>div]:aspect-[5/4] [&_img]:object-[50%_50%] md:[&_img]:object-[50%_75%]"
+          className="[&_img]:object-[50%_36%]"
         />
       </div>
       <div className="md:col-span-6 md:col-start-7 lg:col-span-7 lg:col-start-6">
