@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { MomentsView } from "@/components/moments/MomentsView";
 import { getGroupShareImage, getSceneGroup, getSceneGroups } from "@/lib/gallery";
 import { pageMetadata } from "@/lib/metadata";
+import { chadol } from "@/lib/site";
 
 // 주제마다 페이지를 미리 만들어 둔다.
 export function generateStaticParams() {
@@ -14,8 +15,9 @@ export async function generateMetadata({ params }: PageProps<"/moments/[group]">
   const info = getSceneGroup(group);
   if (!info) return {};
   return pageMetadata({
-    title: `${info.title} 사진`,
-    description: `차돌이의 하루하루 중 '${info.title}' 사진만 모아 봤어요.`,
+    title: `${chadol.shortSeoName}, ${info.seoLine}`,
+    absoluteTitle: true,
+    description: info.seoDescription,
     path: `/moments/${info.id}`,
     image: getGroupShareImage(info.id),
   });

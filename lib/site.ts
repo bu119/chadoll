@@ -6,7 +6,8 @@ export const site = {
   name: "CHADOLL",
   /** 브랜드 서브타이틀. 표지에만 쓴다. */
   subtitle: "A Fluffy Little Gentleman.",
-  title: "CHADOLL — A Fluffy Little Gentleman.",
+  /** 홈의 검색 결과·브라우저 탭·공유 미리보기 제목 */
+  title: "포메라니안 김차돌, 오늘도 간식 찾는 중",
   tagline: "세상에서 제일 귀여운 간식 사냥꾼",
   description:
     "세상에서 제일 귀여운 간식 사냥꾼, 갈색 포메라니안 차돌이의 사진과 이야기를 모아 둔 집이에요.",
@@ -28,6 +29,8 @@ export const chadol = {
   fullName: "김차돌",
   /** 견종. 털색은 사진으로 보이므로 붙이지 않는다. */
   breedName: "포메라니안",
+  /** 검색 제목의 앞부분 */
+  shortSeoName: "포메라니안 김차돌",
   /** 태어난 날짜는 몰라서 연·월만 관리한다. */
   birth: { year: 2014, month: 4 },
   /** 우리 집에 온 날 (YYYY-MM-DD) */

@@ -5,12 +5,14 @@ import { notFound } from "next/navigation";
 import { PhotoButton, PhotoViewer } from "@/components/moments/PhotoViewer";
 import { BackToList } from "@/components/stories/BackToList";
 import { ShareButton } from "@/components/stories/ShareButton";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { photoShape } from "@/components/ui/Photo";
 import { getAgeLabel, getMonthLabel } from "@/lib/date";
 import { getDiaries, getDiary, getNeighborDiaries, type Diary } from "@/lib/diary";
 import { getDiaryShareImage } from "@/lib/gallery";
 import { pageMetadata } from "@/lib/metadata";
 import { getInstagramFor } from "@/lib/site";
+import { getDiaryData } from "@/lib/structured-data";
 
 export function generateStaticParams() {
   return getDiaries().map((diary) => ({ slug: diary.slug }));
@@ -61,6 +63,7 @@ export default async function StoryPage({ params }: PageProps<"/stories/[slug]">
 
   return (
     <PhotoViewer photos={diary.photos.map((photo) => ({ ...photo, set: diary.title }))}>
+      <JsonLd data={getDiaryData(diary)} />
       <div className="wrap pt-2 md:pt-6">
         <BackToList />
       </div>

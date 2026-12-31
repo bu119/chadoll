@@ -17,6 +17,7 @@ export function pageMetadata({
   description,
   path,
   image = defaultImage,
+  absoluteTitle = false,
 }: {
   /** 없으면 사이트 기본 제목을 쓴다. */
   title?: string;
@@ -24,10 +25,12 @@ export function pageMetadata({
   path: string;
   /** 공유 미리보기 사진(1200×630). */
   image?: { src: string; alt: string };
+  /** true 면 제목 뒤에 사이트 이름을 붙이지 않는다. */
+  absoluteTitle?: boolean;
 }): Metadata {
-  const fullTitle = title ? `${title} | ${site.name}` : site.title;
+  const fullTitle = !title ? site.title : absoluteTitle ? title : `${title} | ${site.name}`;
   return {
-    title: title ?? { absolute: site.title },
+    title: !title || absoluteTitle ? { absolute: fullTitle } : title,
     description,
     alternates: { canonical: path },
     openGraph: {

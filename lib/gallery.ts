@@ -361,12 +361,15 @@ const scenes: GalleryScene[] = [
  * 사진첩 주제. "차돌이가 어디서 무엇을 하고 있나" 한 가지 기준으로 나눈다. 주제 버튼과 사진첩, 홈에 이 순서대로 놓는다.
  * 사진은 장면 하나에, 장면은 주제 하나에만 속한다. 장면이 하나뿐인 주제는 장면 이름을 주제 이름과 같게 한다.
  * id 는 주제별 페이지 주소(/moments/[id])로 쓴다. "age" 는 나이별 보기 주소(/moments/age)라서 id 로 쓰지 않는다.
+ * seoLine · seoDescription: 주제 페이지의 검색 제목("포메라니안 김차돌, …"의 뒷부분)과 설명. 화면에는 보이지 않는다.
  * cover: 홈 사진첩 사진. preview: 전체 보기에 먼저 보이는 사진(그 주제에 있는 사진만, 어기면 빌드 에러).
  * layout: 전체 보기에서 놓는 방식. lead-* 는 다섯 장(첫 사진을 왼쪽·오른쪽에 크게), row 는 넉 장을 나란히.
  */
 const sceneGroups = [
   {
     id: "baby",
+    seoLine: "아직은 솜뭉치",
+    seoDescription: "솜뭉치 같던 아기 때부터 두 살까지. 벚꽃길과 바닷가를 걷던 갈색 포메라니안 차돌이 사진이에요.",
     title: "아기 차돌",
     scenes: ["puppy", "age-one", "age-two"],
     cover: "gallery-84",
@@ -375,6 +378,8 @@ const sceneGroups = [
   },
   {
     id: "walks",
+    seoLine: "뚱땅뚱땅 산책 중",
+    seoDescription: "봄 공원, 가을 낙엽길, 비 오는 날 우비까지. 사계절 산책길에서 만난 차돌이 사진이에요.",
     title: "산책",
     scenes: ["spring", "summer", "autumn", "winter", "rain"],
     cover: "gallery-78",
@@ -383,6 +388,8 @@ const sceneGroups = [
   },
   {
     id: "sea",
+    seoLine: "바다 보러 온 날",
+    seoDescription: "노란 구명조끼를 입고 헤엄치고, 모래사장에서 파도를 구경하는 차돌이 사진이에요.",
     title: "바다",
     scenes: ["sea"],
     cover: "gallery-108",
@@ -391,6 +398,8 @@ const sceneGroups = [
   },
   {
     id: "cafe",
+    seoLine: "카페에서 쉬는 중",
+    seoDescription: "산책하다 힘들면 들르는 카페. 의자에 턱을 괴고 꾸벅꾸벅 조는 차돌이 사진이에요.",
     title: "카페",
     scenes: ["cafe"],
     cover: "gallery-75",
@@ -399,6 +408,8 @@ const sceneGroups = [
   },
   {
     id: "picnic",
+    seoLine: "신나는 소풍 날",
+    seoDescription: "돗자리와 텐트에서 활짝 웃는 차돌이의 소풍 사진이에요.",
     title: "소풍",
     scenes: ["picnic"],
     cover: "gallery-21",
@@ -407,6 +418,8 @@ const sceneGroups = [
   },
   {
     id: "dressed",
+    seoLine: "오늘은 멋 좀 낸 날",
+    seoDescription: "나비넥타이, 리본, 동그란 안경까지. 한껏 멋을 낸 신사 차돌이 사진이에요.",
     title: "멋 낸 날",
     scenes: ["dressed"],
     cover: "gallery-110",
@@ -415,6 +428,8 @@ const sceneGroups = [
   },
   {
     id: "snack",
+    seoLine: "간식 사냥 성공",
+    seoDescription: "뼈 간식을 꼭 문 간식 사냥꾼 차돌이의 사진이에요.",
     title: "간식 사냥꾼",
     scenes: ["snack"],
     cover: "gallery-104",
@@ -423,6 +438,8 @@ const sceneGroups = [
   },
   {
     id: "rest",
+    seoLine: "지금은 쉬는 시간",
+    seoDescription: "햇살 아래 졸고, 앞발을 베고 자고. 느긋하게 쉬는 차돌이 사진이에요.",
     title: "쉬는 시간",
     scenes: ["rest"],
     cover: "gallery-118",
@@ -431,6 +448,8 @@ const sceneGroups = [
   },
   {
     id: "friends",
+    seoLine: "친구들과 함께",
+    seoDescription: "호두, 소담이, 토리, 소진이와 함께한 차돌이 사진이에요.",
     title: "친구들",
     scenes: ["friends"],
     cover: "gallery-34",
@@ -439,6 +458,8 @@ const sceneGroups = [
   },
 ] as const satisfies readonly {
   id: string;
+  seoLine: string;
+  seoDescription: string;
   title: string;
   scenes: readonly SceneId[];
   cover: string;
@@ -451,6 +472,8 @@ export type GroupId = (typeof sceneGroups)[number]["id"];
 export type SceneGroup = {
   id: GroupId;
   title: string;
+  seoLine: string;
+  seoDescription: string;
   layout: GroupLayout;
   scenes: GalleryScene[];
   /** 주제의 사진 모두 (장면 순서대로) */
@@ -475,12 +498,14 @@ function pick(photos: Photo[], file: string, title: string): Photo {
 }
 
 export function getSceneGroups(): SceneGroup[] {
-  return sceneGroups.map(({ id, title, layout, scenes: sceneIds, preview, cover }) => {
+  return sceneGroups.map(({ id, title, seoLine, seoDescription, layout, scenes: sceneIds, preview, cover }) => {
     const list = sceneIds.map(findScene);
     const photos = list.flatMap((scene) => scene.photos);
     return {
       id,
       title,
+      seoLine,
+      seoDescription,
       layout,
       scenes: list,
       photos,
