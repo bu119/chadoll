@@ -41,10 +41,11 @@ export function GuestFields({ value, onChange, autoFocus = false }: {
         id={`${id}-message`}
         required
         maxLength={MAX_MESSAGE}
-        rows={4}
+        rows={3}
+        placeholder="차돌아, 오늘 산책은 어땠어?"
         value={value.message}
         onChange={(event) => onChange({ ...value, message: event.target.value })}
-        className={`${field} block py-3`}
+        className={`${field} block resize-none py-3 placeholder:text-shade`}
       />
     </>
   );

@@ -38,21 +38,22 @@ export function DeleteDialog({ entry, pending, notice, onDelete, onClose }: Dele
       onClick={(event) => {
         if (event.target === event.currentTarget) close();
       }}
-      className="m-auto w-[min(26rem,calc(100vw-2.5rem))] rounded-2xl bg-paper text-ink backdrop:bg-ink/60"
+      // 휴대폰은 엄지가 닿는 아래쪽에, 데스크톱은 가운데에 띄운다.
+      className="mx-auto mb-[calc(1rem+env(safe-area-inset-bottom))] mt-auto w-[min(26rem,calc(100vw-2rem))] rounded-3xl bg-paper text-ink backdrop:bg-ink/60 md:my-auto"
     >
-      <div className="p-6 md:p-7">
-        <h3 id={`${id}-title`} className="text-2xl font-bold tracking-[-0.02em]">
+      <div className="p-6 md:p-8">
+        <h3 id={`${id}-title`} className="text-[1.625rem] font-bold leading-tight tracking-[-0.02em]">
           이 글을 지울까요?
         </h3>
-        <p id={`${id}-text`} className="mt-1.5 text-shade">
+        <blockquote className="mt-4 border-l-2 border-apricot pl-4">
+          <p className="line-clamp-3 [overflow-wrap:anywhere]">{entry.message}</p>
+          <p className="mt-0.5 text-base text-shade">{entry.nickname}</p>
+        </blockquote>
+        <p id={`${id}-text`} className="mt-4 text-shade">
           지우면 되돌릴 수 없어요.
         </p>
-        <div className="mt-5 border-y border-apricot py-4">
-          <p className="font-semibold">{entry.nickname}</p>
-          <p className="mt-0.5 line-clamp-3 [overflow-wrap:anywhere]">{entry.message}</p>
-        </div>
         {notice ? (
-          <p role="alert" className="mt-4 font-semibold">
+          <p role="alert" className="mt-3 font-semibold">
             {notice}
           </p>
         ) : null}
@@ -60,7 +61,13 @@ export function DeleteDialog({ entry, pending, notice, onDelete, onClose }: Dele
           <button type="button" onClick={close} disabled={pending} className="btn-line px-4">
             취소
           </button>
-          <button type="button" onClick={onDelete} disabled={pending} className="btn px-4 disabled:opacity-60">
+          {/* "남기기"와 헷갈리지 않게 지우는 버튼만 ink 로 채운다. */}
+          <button
+            type="button"
+            onClick={onDelete}
+            disabled={pending}
+            className="btn border-ink bg-ink px-4 hover:border-shade hover:bg-shade disabled:opacity-60"
+          >
             {pending ? "지우는 중" : "지우기"}
           </button>
         </div>

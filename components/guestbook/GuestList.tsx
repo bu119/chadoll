@@ -11,7 +11,8 @@ import type { GuestEntry, GuestRights } from "@/lib/guestbook";
 /** 처음에, 그리고 "더 보기"를 누를 때마다 보여주는 글 수 */
 const STEP = 20;
 
-const textButton = "press min-h-12 px-3 font-semibold text-shade hover:text-ink disabled:opacity-60";
+const textButton = "press min-h-12 px-3 text-shade underline decoration-apricot underline-offset-[6px] hover:text-ink";
+const TITLE_ID = "guests";
 
 type Mode = "read" | "edit" | "delete";
 
@@ -71,8 +72,20 @@ function Entry({ entry, rights }: { entry: GuestEntry; rights: Promise<GuestRigh
     run(() => editGuestEntryAction(entry.id, draft));
   }
 
+  function remove() {
+    run(async () => {
+      const result = await deleteGuestEntryAction(entry.id);
+      if (result.ok) {
+        // 글과 버튼이 함께 사라지므로 목록 제목으로 초점을 옮긴다. 확인 창이 열려 있으면 바깥으로 옮길 수 없어 먼저 닫는다.
+        document.querySelector<HTMLDialogElement>("dialog[open]")?.close();
+        document.getElementById(TITLE_ID)?.focus({ preventScroll: true });
+      }
+      return result;
+    });
+  }
+
   return (
-    <li className="border-t border-apricot py-5">
+    <li className="border-t border-apricot pb-3 pt-6">
       {mode === "edit" ? (
         <form onSubmit={save}>
           <h3 className="mb-4 text-[22px] font-semibold">글 수정</h3>
@@ -88,16 +101,17 @@ function Entry({ entry, rights }: { entry: GuestEntry; rights: Promise<GuestRigh
         </form>
       ) : (
         <>
-          <div className="flex min-h-12 flex-wrap items-center justify-between gap-x-4">
+          {/* 편지처럼 글을 먼저 크게 두고, 이름과 날짜는 끝에 적는다. */}
+          <p className="whitespace-pre-line text-xl leading-[1.7] [overflow-wrap:anywhere]">{entry.message}</p>
+          <div className="mt-1 flex min-h-12 flex-wrap items-center justify-between gap-x-4">
             <p>
-              <span className="mr-3 font-semibold">{entry.nickname}</span>
+              <span className="mr-2.5 font-semibold">{entry.nickname}</span>
               <span className="text-base text-shade">{entry.date}</span>
             </p>
             <Suspense>
               <Tools id={entry.id} rights={rights} edited={edited} onSelect={select} />
             </Suspense>
           </div>
-          <p className="whitespace-pre-line [overflow-wrap:anywhere]">{entry.message}</p>
         </>
       )}
       {mode === "delete" ? (
@@ -105,7 +119,7 @@ function Entry({ entry, rights }: { entry: GuestEntry; rights: Promise<GuestRigh
           entry={entry}
           pending={pending}
           notice={notice}
-          onDelete={() => run(() => deleteGuestEntryAction(entry.id))}
+          onDelete={remove}
           onClose={() => setMode("read")}
         />
       ) : null}
@@ -123,7 +137,9 @@ export function GuestList({ entries, rights }: { entries: GuestEntry[]; rights: 
 
   return (
     <section>
-      <SectionHead title="다녀간 친구들" />
+      <SectionHead title="다녀간 친구들" id={TITLE_ID}>
+        {entries.length > 0 ? <p className="text-shade">{entries.length}개의 한마디</p> : null}
+      </SectionHead>
       {entries.length === 0 ? <p className="text-shade">아직 남긴 글이 없어요. 첫 번째로 인사해 주세요.</p> : null}
       <ul>
         {entries.slice(0, shown).map((entry) => (
