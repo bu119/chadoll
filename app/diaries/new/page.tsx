@@ -15,7 +15,7 @@ async function Desk() {
   return <LoginForm ready={isLoginReady()} />;
 }
 
-export default function NunaPage() {
+export default function NewDiaryPage() {
   return (
     <div className="wrap">
       <div className="mx-auto max-w-[30rem] pt-9 md:pt-14">

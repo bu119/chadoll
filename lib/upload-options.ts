@@ -13,3 +13,9 @@ export const uploadTopics = [
   { id: "rest", title: "쉬는 시간" },
   { id: "friends", title: "친구들" },
 ] as const;
+
+/** 로그인했다는 표시만 하는 쿠키. 미리 만든 화면이 수정·삭제 버튼을 보일지 정할 때 읽는다. 권한은 서버가 따로 확인한다. */
+export const ADMIN_MARK = "nuna-here";
+
+/** 일기에서 빠진 사진을 어떻게 할지: 사진첩에 두기 / 지우기 */
+export type UnusedPhotos = "keep" | "delete";

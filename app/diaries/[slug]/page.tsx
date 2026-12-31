@@ -3,13 +3,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PhotoButton, PhotoViewer } from "@/components/photos/PhotoViewer";
+import { AdminButtons } from "@/components/diaries/AdminButtons";
 import { BackToList } from "@/components/diaries/BackToList";
 import { ShareButton } from "@/components/diaries/ShareButton";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { photoShape } from "@/components/ui/Photo";
 import { getAgeLabel, getMonthLabel } from "@/lib/date";
 import { getDiaries, getDiary, getNeighborDiaries, type Diary } from "@/lib/diary";
-import { getDiaryShareImage } from "@/lib/gallery";
+import { getDiaryShareImage, isFilePhoto } from "@/lib/gallery";
 import { pageMetadata } from "@/lib/metadata";
 import { getInstagramFor } from "@/lib/site";
 import { getDiaryData } from "@/lib/structured-data";
@@ -67,8 +68,16 @@ export default async function DiaryPage({ params }: PageProps<"/diaries/[slug]">
   return (
     <PhotoViewer photos={diary.photos.map((photo) => ({ ...photo, set: diary.title }))}>
       <JsonLd data={getDiaryData(diary)} />
-      <div className="wrap pt-2 md:pt-6">
+      <div className="wrap flex items-center justify-between pt-2 md:pt-6">
         <BackToList />
+        <AdminButtons
+          slug={slug}
+          title={diary.title}
+          date={getMonthLabel(diary.date)}
+          cover={cover.src}
+          photoCount={diary.photos.length}
+          canDeletePhotos={!isFilePhoto(cover)}
+        />
       </div>
       {/* 휴대폰: 제목, 첫 사진, 글, 나머지 사진, 버튼. 사진이 많아도 글을 먼저 읽게 한다. 데스크톱: 왼쪽에 제목과 글이 따라 내려오고 오른쪽에 사진. */}
       <article className="wrap grid gap-6 pt-2 md:grid-cols-[5fr_7fr] md:gap-[72px] md:pt-5">
