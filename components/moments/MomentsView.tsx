@@ -7,7 +7,7 @@ import { Chip } from "@/components/ui/Chip";
 import { ChipRow } from "@/components/ui/ChipRow";
 import { PageTitle } from "@/components/ui/PageTitle";
 import { ToTop } from "@/components/ui/ToTop";
-import { getDiaryOfPhoto } from "@/lib/diary";
+import { getDiariesByPhoto } from "@/lib/diary";
 import {
   ageHref,
   getAgeGroups,
@@ -43,9 +43,6 @@ function chipsOf(byAge: boolean): ChipItem[] {
   ];
 }
 
-const toViewer = (set: string, photos: Photo[]): ViewerPhoto[] =>
-  photos.map((photo) => ({ ...photo, set, diary: getDiaryOfPhoto(photo.id) }));
-
 /** "주제별 | 나이별" 보기 전환. 링크라서 JS 없이도 바뀐다. */
 function ViewSwitch({ byAge }: { byAge: boolean }) {
   const items = [
@@ -77,7 +74,11 @@ function ViewSwitch({ byAge }: { byAge: boolean }) {
  * 전체는 주제마다 대표 사진 몇 장(TopicPreview)이나 나이 카드(AgeCards)만, 하나를 고르면 그 사진을 모두(PhotoGrid) 보여준다.
  * 칩 줄은 내려도 화면 맨 위에 붙어 있다. 바탕이 paper 라 뒤 사진이 비치지 않는다.
  */
-export function MomentsView(props: MomentsViewProps) {
+export async function MomentsView(props: MomentsViewProps) {
+  const diaries = await getDiariesByPhoto();
+  const toViewer = (set: string, photos: Photo[]): ViewerPhoto[] =>
+    photos.map((photo) => ({ ...photo, set, diary: diaries.get(photo.id) }));
+
   const byAge = Boolean(props.byAge);
   const group = props.byAge ? undefined : props.group;
   const ageGroup = props.byAge ? props.ageGroup : undefined;

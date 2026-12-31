@@ -5,8 +5,8 @@ import { SectionHead } from "@/components/ui/SectionHead";
 import { getDiaries } from "@/lib/diary";
 
 /** 홈 "요즘 차돌이": 가장 새 일기 하나를 크게, 그다음 세 편은 글 옆에 작은 사진을 둔 한 줄로. 데스크톱은 옆에, 휴대폰은 아래에 놓는다. */
-export function RecentDiaries() {
-  const [latest, ...others] = getDiaries().slice(0, 4);
+export async function RecentDiaries() {
+  const [latest, ...others] = (await getDiaries()).slice(0, 4);
   if (!latest) return null;
 
   return (

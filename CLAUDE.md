@@ -51,13 +51,14 @@ components/
   layout/             Header, NavLinks, Footer, SocialLinks
   home/ about/ moments/ stories/   페이지 전용 컴포넌트
 content/
-  diary.ts            일기 글 (2단계에서 DB로 옮긴다)
+  diary.ts            일기 분류, 저장소에 처음 옮길 일기 글
   friends.ts          소개의 친구 코너
   photo-dates.json og-images.json
 lib/
   site.ts             브랜드, 차돌이 정보, 메뉴, SNS 링크, 일기 분류에 맞는 인스타그램
   gallery.ts          사진, 장면, 주제(sceneGroups), 나이 묶음(getAgeGroups), 이맘때 사진(getPhotosOfMonth), 공유 사진
-  diary.ts            getDiaries(), getDiary(slug), getNeighborDiaries(slug), getDiaryOfPhoto(id)
+  diary.ts            getDiaries(), getDiary(slug), getNeighborDiaries(slug), getDiariesByPhoto()
+  db.ts               저장소(Neon) 연결
   date.ts             나이 · 함께한 일수 · 찍은 달 이름
   metadata.ts today.ts
 public/images/        home/ og/ snow/
@@ -102,8 +103,10 @@ public/images/        home/ og/ snow/
 - 분류는 일상 · 산책 · 여행 · 기념일. 목록은 읽는 곳이다: 가장 새 일기 한 편은 "가장 최근 일기"라는 작은 제목 아래 사진과 글을 모두 펼치고(`DiaryLead`), 나머지는 해마다 묶어 글 옆에 작은 사진을 둔다(`DiaryRow`). 사진을 크게 보는 곳은 사진 탭이다.
 - 해가 넷 이상이면 목록 위에 연도 바로 가기(`YearNav`)가 붙어 있다. 분류 칩과 헷갈리지 않게 숫자만 두고, 지금 보는 해에 밑줄을 긋는다.
 - 해마다 세 편 이상 둔다(사진이 두 장뿐인 2018년만 두 편). 한 사진은 일기 한 편에만 쓴다.
-- 1단계는 `content/diary.ts`에 적는다: slug, title, category, body(문단들), photos(사진첩 사진 이름). 날짜는 첫 사진을 찍은 달이다. 새 일기는 맨 위에 넣고, 공유 사진 자리를 `content/og-images.json`에 `diary-[slug]`로 더한다(빠지면 빌드 에러).
-- 2단계에서 DB로 옮긴다. 글쓰기·수정·삭제는 보호자만 할 수 있다(Server Actions). 화면은 그대로 두고 `lib/diary.ts` 안만 바꾼다.
+- 일기는 Neon(Postgres)의 `diaries` 표에 둔다. `npm run build` 앞에 `scripts/setup-db.mjs`가 표를 만들고, 비어 있을 때만 `content/diary.ts`의 일기를 옮긴다. 옮긴 뒤에는 파일을 고쳐도 화면이 바뀌지 않는다. `DATABASE_URL`이 없으면 파일을 그대로 읽는다.
+- 일기는 `"diaries"` 태그로 캐시한다. 저장·수정·삭제한 뒤에는 이 태그를 새로 고친다.
+- 저장소를 연결하기 전에는 `content/diary.ts`에 적는다: slug, title, category, body(문단들), photos(사진첩 사진 이름). 날짜는 첫 사진을 찍은 달이다. 새 일기는 맨 위에 넣고, 공유 사진 자리를 `content/og-images.json`에 `diary-[slug]`로 더한다(빠지면 빌드 에러).
+- 2단계에서 휴대폰으로 올리는 화면을 만든다. 글쓰기·수정·삭제는 보호자만 할 수 있다(Server Actions).
 - "‹ 일기 목록"은 목록에서 보던 자리로 돌아간다(`components/stories/listPosition.ts`). 메뉴의 "일기"는 맨 위에서 시작한다.
 - 한 편은 휴대폰에서 제목 → 첫 사진 → 글 → 나머지 사진 순서라 글을 먼저 읽는다. 맨 위 왼쪽에 "‹ 일기 목록"(`BackLink`)을 둔다.
 - 한 편 끝에는 공유하기, 분류에 맞는 인스타그램, 앞뒤 일기를 둔다. 일기와 상관없는 사진은 붙이지 않는다.

@@ -1,4 +1,6 @@
-import { diaryEntries, type DiaryCategory } from "@/content/diary";
+import { cacheLife, cacheTag } from "next/cache";
+import { diaryCategories, diaryEntries, type DiaryCategory, type DiaryEntry } from "@/content/diary";
+import { getDb } from "@/lib/db";
 import { getPhoto, type Photo } from "@/lib/gallery";
 
 export type Diary = {
@@ -11,9 +13,26 @@ export type Diary = {
   date: string;
 };
 
-/** 일기 모두, 새 일기부터. 같은 달은 content/diary.ts 에 적은 순서를 지킨다. */
-export function getDiaries(): Diary[] {
-  return diaryEntries
+/** 저장한 일기를 새로 넣은 것부터 읽는다. 저장소를 연결하기 전에는 content/diary.ts 를 그대로 쓴다. */
+async function readEntries(): Promise<DiaryEntry[]> {
+  const sql = getDb();
+  if (!sql) return diaryEntries;
+
+  const rows = await sql`select slug, title, category, body, photos from diaries order by position desc`;
+  return rows.map((row) => {
+    const category = diaryCategories.find((name) => name === row.category);
+    if (!category) throw new Error(`모르는 분류의 일기: ${row.slug}`);
+    return { slug: row.slug, title: row.title, category, body: row.body, photos: row.photos };
+  });
+}
+
+/** 일기 모두, 새 일기부터. 같은 달은 나중에 넣은 일기가 앞이다. 한 번 읽은 것을 계속 쓰고, 일기가 바뀌면 "diaries" 태그로 새로 읽는다. */
+export async function getDiaries(): Promise<Diary[]> {
+  "use cache";
+  cacheTag("diaries");
+  cacheLife("max");
+
+  return (await readEntries())
     .map((entry) => {
       const photos = entry.photos.map(getPhoto);
       const date = photos[0]?.taken;
@@ -24,20 +43,22 @@ export function getDiaries(): Diary[] {
 }
 
 /** 일기 한 편. 없으면 undefined. */
-export function getDiary(slug: string): Diary | undefined {
-  return getDiaries().find((diary) => diary.slug === slug);
+export async function getDiary(slug: string): Promise<Diary | undefined> {
+  return (await getDiaries()).find((diary) => diary.slug === slug);
 }
 
 /** 앞뒤 일기. older 는 바로 전에, newer 는 바로 뒤에 쓴 일기다. 처음과 끝에는 한쪽이 없다. */
-export function getNeighborDiaries(slug: string): { older?: Diary; newer?: Diary } {
-  const diaries = getDiaries();
+export async function getNeighborDiaries(slug: string): Promise<{ older?: Diary; newer?: Diary }> {
+  const diaries = await getDiaries();
   const index = diaries.findIndex((diary) => diary.slug === slug);
   if (index === -1) return {};
   return { older: diaries[index + 1], newer: diaries[index - 1] };
 }
 
-/** 사진이 들어간 일기. 사진을 크게 볼 때 그날의 일기로 이어 준다. */
-export function getDiaryOfPhoto(photoId: string): { slug: string; title: string } | undefined {
-  const entry = diaryEntries.find((item) => item.photos.includes(photoId));
-  return entry ? { slug: entry.slug, title: entry.title } : undefined;
+/** 사진 이름으로 그 사진이 들어간 일기를 찾는 표. 사진을 크게 볼 때 그날의 일기로 이어 준다. */
+export async function getDiariesByPhoto(): Promise<Map<string, { slug: string; title: string }>> {
+  const diaries = await getDiaries();
+  return new Map(
+    diaries.flatMap(({ slug, title, photos }) => photos.map((photo) => [photo.id, { slug, title }] as const)),
+  );
 }

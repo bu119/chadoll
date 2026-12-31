@@ -1,7 +1,7 @@
 import { PhotoButton, PhotoViewer } from "@/components/moments/PhotoViewer";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { getAgeLabel } from "@/lib/date";
-import { getDiaryOfPhoto } from "@/lib/diary";
+import { getDiariesByPhoto } from "@/lib/diary";
 import { getPhotosOfMonth } from "@/lib/gallery";
 import { getTodaySnapshot } from "@/lib/today";
 
@@ -9,6 +9,7 @@ import { getTodaySnapshot } from "@/lib/today";
 export async function SameMonth() {
   const { month } = await getTodaySnapshot();
   const photos = getPhotosOfMonth(month);
+  const diaries = await getDiariesByPhoto();
 
   return (
     <section className="mt-24 md:mt-44">
@@ -16,7 +17,7 @@ export async function SameMonth() {
         <SectionHead title={`해마다 ${month}월의 차돌이`} />
         <p className="-mt-3 mb-6 text-shade">달이 바뀌면 사진도 바뀌어요.</p>
       </div>
-      <PhotoViewer photos={photos.map((photo) => ({ ...photo, set: `${month}월의 차돌이`, diary: getDiaryOfPhoto(photo.id) }))}>
+      <PhotoViewer photos={photos.map((photo) => ({ ...photo, set: `${month}월의 차돌이`, diary: diaries.get(photo.id) }))}>
         <ol className="mx-auto flex max-w-[86rem] snap-x scroll-px-5 items-end gap-2.5 overflow-x-auto px-5 pb-2.5 [scrollbar-width:none] md:gap-4 md:overflow-visible md:px-10 md:pb-0">
           {photos.map((photo) => (
             <li
