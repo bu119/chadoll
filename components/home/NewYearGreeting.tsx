@@ -30,13 +30,13 @@ export function NewYearGreeting({ serverShow, className }: { serverShow: boolean
 
 /** left: 가로 위치(%), size: 폭(px), duration·delay: 초, tilt: 기울기(도). 얼굴 한가운데는 비켜 간다. */
 const pouches = [
-  { left: 8, size: 50, duration: 4.6, delay: 0.3, tilt: -10, look: "moss" },
-  { left: 78, size: 58, duration: 5, delay: 0.7, tilt: 8, look: "honey" },
-  { left: 17, size: 44, duration: 5.4, delay: 1.5, tilt: 12, look: "apricot" },
-  { left: 83, size: 44, duration: 4.8, delay: 2.1, tilt: -8, look: "moss" },
-  { left: 2, size: 46, duration: 5.2, delay: 2.7, tilt: 6, look: "honey" },
-  { left: 70, size: 48, duration: 5, delay: 3.1, tilt: -12, look: "moss" },
-  { left: 14, size: 54, duration: 4.8, delay: 3.8, tilt: 8, look: "apricot" },
+  { left: 8, size: 50, duration: 4, delay: 0.2, tilt: -10, look: "moss" },
+  { left: 78, size: 58, duration: 4.2, delay: 0.4, tilt: 8, look: "honey" },
+  { left: 17, size: 44, duration: 4.4, delay: 0.8, tilt: 12, look: "apricot" },
+  { left: 83, size: 44, duration: 4, delay: 1.1, tilt: -8, look: "moss" },
+  { left: 2, size: 46, duration: 4.3, delay: 1.4, tilt: 6, look: "honey" },
+  { left: 70, size: 48, duration: 4.1, delay: 1.7, tilt: -12, look: "moss" },
+  { left: 14, size: 54, duration: 4, delay: 2, tilt: 8, look: "apricot" },
 ] as const;
 
 const fill = { moss: "fill-moss", honey: "fill-honey", apricot: "fill-apricot" };

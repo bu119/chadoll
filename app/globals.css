@@ -33,13 +33,13 @@
   --animate-walk-step: walk-step 0.5s 0.5s ease-in-out 10 alternate both;
   --animate-walk-wag: walk-wag 0.25s 0.5s ease-in-out 24 alternate both;
 
-  /* 새해 첫날 표지. 인사가 한 글자씩 내려앉고, 걸어 들어온 셋이 다 멈춘 뒤(3.5초) 세배한다.
+  /* 새해 첫날 표지. 인사가 한 글자씩 내려앉고, 복주머니 하나가 머리에 앉은 뒤(4.1초) 걸어 들어온 셋이 세배로 마무리한다(4.3초).
      숙인 자세는 요소의 transform 이라, 움직임 줄이기 설정이면 처음부터 세배한 모습이다. */
   --animate-greet: greet 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-  --animate-bow: bow 0.9s 3.5s cubic-bezier(0.45, 0, 0.2, 1) backwards;
+  --animate-bow: bow 0.9s 4.3s cubic-bezier(0.45, 0, 0.2, 1) backwards;
 
   /* 복주머니 하나가 머리 위로 내려와 폭 눌렸다가 자리를 잡는다. */
-  --animate-pouch-land: pouch-land 1.5s 3.8s both;
+  --animate-pouch-land: pouch-land 1.5s 2.6s both;
 
   @keyframes pouch-land {
     0% {
