@@ -23,7 +23,7 @@ export function getDiaryData(diary: Diary) {
     "@type": "BlogPosting",
     headline: diary.title,
     description: diary.body.join(" "),
-    url: `${base}/stories/${diary.slug}`,
+    url: `${base}/diaries/${diary.slug}`,
     image: diary.photos.map((photo) => new URL(photo.src, base).href),
     temporalCoverage: diary.date,
     inLanguage: "ko-KR",

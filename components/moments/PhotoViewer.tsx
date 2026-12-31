@@ -273,7 +273,7 @@ export function PhotoViewer({ photos, children }: { photos: ViewerPhoto[]; child
             <div className={`flex justify-center pb-4 md:pb-6 ${hasDiary ? "h-16 md:h-[72px]" : ""}`}>
               {current.diary ? (
                 <Link
-                  href={`/stories/${current.diary.slug}`}
+                  href={`/diaries/${current.diary.slug}`}
                   onClick={(event) => {
                     if (event.metaKey || event.ctrlKey || event.shiftKey) return;
                     leaving.current = true;

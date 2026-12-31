@@ -49,15 +49,23 @@ async function getOwnerHash(): Promise<string | null> {
 
 export async function getGuestRights(): Promise<GuestRights> {
   const owner = await getOwnerHash();
-  const admin = await isAdmin();
-  const sql = getDb();
-  if (!owner || !sql) return { admin, mine: [] };
-  const rows = await sql`select id from guestbook where owner_hash = ${owner}`;
-  return { admin, mine: rows.map((row) => Number(row.id)) };
+  try {
+    const admin = await isAdmin();
+    const sql = getDb();
+    if (!owner || !sql) return { admin, mine: [] };
+    const rows = await sql`select id from guestbook where owner_hash = ${owner}`;
+    return { admin, mine: rows.map((row) => Number(row.id)) };
+  } catch (error) {
+    // 저장소가 잠깐 멈춰도 글은 보이게 하고 버튼만 뺀다.
+    console.error(error);
+    return { admin: false, mine: [] };
+  }
 }
 
 // 보이지 않는 글자와 글 방향을 뒤집는 글자. 이모지를 잇는 글자(U+200D)는 남긴다.
 const HIDDEN = /[\u0000-\u0009\u000b-\u001f\u007f-\u009f\u00ad\u115f\u1160\u200b\u200c\u200e\u200f\u2028-\u202e\u2060-\u2069\u3164\ufeff\uffa0]/g;
+/** 눈에 보이는 글자. 이모지를 잇는 글자만 적은 빈 글을 막는다. */
+const VISIBLE = /[\p{L}\p{N}\p{P}\p{S}]/u;
 const LINK = /https?:|www\.|[a-z0-9-]\.(?:com|net|org|kr|io|me|co|ly|gg|be|xyz|top|shop|site|link|info|biz|app|online|store|club|vip)(?![a-z])/i;
 
 /** 다듬고 확인한다. Server Action 은 아무 값이나 받을 수 있어서 글자인지부터 본다. */
@@ -70,8 +78,8 @@ function clean(input: GuestInput): GuestInput {
     .replace(HIDDEN, "")
     .replace(/\n\s*\n/g, "\n\n")
     .trim();
-  if (!nickname || [...nickname].length > MAX_NICKNAME) throw new GuestbookError(`닉네임은 ${MAX_NICKNAME}자까지 적어 주세요.`);
-  if (!message || [...message].length > MAX_MESSAGE) throw new GuestbookError(`한마디는 ${MAX_MESSAGE}자까지 적어 주세요.`);
+  if (!VISIBLE.test(nickname) || [...nickname].length > MAX_NICKNAME) throw new GuestbookError(`닉네임은 ${MAX_NICKNAME}자까지 적어 주세요.`);
+  if (!VISIBLE.test(message) || [...message].length > MAX_MESSAGE) throw new GuestbookError(`한마디는 ${MAX_MESSAGE}자까지 적어 주세요.`);
   if (LINK.test(nickname) || LINK.test(message)) throw new GuestbookError("인터넷 주소는 남길 수 없어요. 주소를 빼고 다시 남겨 주세요.");
   return { nickname, message };
 }

@@ -14,19 +14,28 @@ const textButton = "press min-h-12 px-3 font-semibold text-shade hover:text-ink 
 
 type Mode = "read" | "edit" | "delete";
 
+/** 나타날 때 초점을 옮긴다. 누른 버튼이 사라져도 화면 읽기 프로그램이 이어서 읽게 한다. */
+const focusOnMount = (element: HTMLElement | null) => element?.focus();
+
 /** 글을 쓴 기기에는 수정·지우기, 누나에게는 지우기만 보인다. */
-function Tools({ id, rights, onSelect }: { id: number; rights: Promise<GuestRights>; onSelect: (mode: Mode) => void }) {
+function Tools({ id, rights, last, onSelect }: {
+  id: number;
+  rights: Promise<GuestRights>;
+  /** 방금 닫은 화면. 그 화면을 연 버튼으로 초점을 돌려준다. */
+  last: Mode;
+  onSelect: (mode: Mode) => void;
+}) {
   const { admin, mine } = use(rights);
   const own = mine.includes(id);
   if (!own && !admin) return null;
   return (
     <div className="-mr-3 flex">
       {own ? (
-        <button type="button" onClick={() => onSelect("edit")} className={textButton}>
+        <button type="button" ref={last === "edit" ? focusOnMount : undefined} onClick={() => onSelect("edit")} className={textButton}>
           수정
         </button>
       ) : null}
-      <button type="button" onClick={() => onSelect("delete")} className={textButton}>
+      <button type="button" ref={last === "delete" ? focusOnMount : undefined} onClick={() => onSelect("delete")} className={textButton}>
         지우기
       </button>
     </div>
@@ -35,6 +44,7 @@ function Tools({ id, rights, onSelect }: { id: number; rights: Promise<GuestRigh
 
 function Entry({ entry, rights }: { entry: GuestEntry; rights: Promise<GuestRights> }) {
   const [mode, setMode] = useState<Mode>("read");
+  const [last, setLast] = useState<Mode>("read");
   const [draft, setDraft] = useState({ nickname: "", message: "" });
   const [notice, setNotice] = useState("");
   const [pending, start] = useTransition();
@@ -42,6 +52,7 @@ function Entry({ entry, rights }: { entry: GuestEntry; rights: Promise<GuestRigh
   function select(next: Mode) {
     setNotice("");
     setDraft({ nickname: entry.nickname, message: entry.message });
+    setLast(next);
     setMode(next);
   }
 
@@ -63,7 +74,7 @@ function Entry({ entry, rights }: { entry: GuestEntry; rights: Promise<GuestRigh
     <li className="border-t border-apricot py-5">
       {mode === "edit" ? (
         <form onSubmit={save}>
-          <GuestFields value={draft} onChange={setDraft} />
+          <GuestFields value={draft} onChange={setDraft} autoFocus />
           <div className="mt-4 grid grid-cols-2 gap-3">
             <button type="button" onClick={() => setMode("read")} disabled={pending} className="btn-line">
               취소
@@ -82,7 +93,7 @@ function Entry({ entry, rights }: { entry: GuestEntry; rights: Promise<GuestRigh
             </p>
             {mode === "read" ? (
               <Suspense>
-                <Tools id={entry.id} rights={rights} onSelect={select} />
+                <Tools id={entry.id} rights={rights} last={last} onSelect={select} />
               </Suspense>
             ) : null}
           </div>
@@ -91,7 +102,7 @@ function Entry({ entry, rights }: { entry: GuestEntry; rights: Promise<GuestRigh
       )}
       {mode === "delete" ? (
         <div className="mt-4">
-          <p className="font-semibold">이 글을 지울까요? 지우면 되돌릴 수 없어요.</p>
+          <p ref={focusOnMount} tabIndex={-1} className="font-semibold outline-none">이 글을 지울까요? 지우면 되돌릴 수 없어요.</p>
           <div className="mt-3 grid grid-cols-2 gap-3">
             <button type="button" onClick={() => setMode("read")} disabled={pending} className="btn-line">
               취소

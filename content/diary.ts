@@ -6,7 +6,7 @@ export const diaryCategories = ["일상", "산책", "여행", "기념일"] as co
 export type DiaryCategory = (typeof diaryCategories)[number];
 
 export type DiaryEntry = {
-  /** 주소(/stories/[slug])에 쓰는 이름. 공유 사진은 content/og-images.json 의 "diary-[slug]". */
+  /** 주소(/diaries/[slug])에 쓰는 이름. 공유 사진은 content/og-images.json 의 "diary-[slug]". */
   slug: string;
   title: string;
   category: DiaryCategory;

@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
-import { publishDiaryAction, uploadPhotoAction } from "@/app/nuna/actions";
-import { readTakenDate, shrink } from "@/components/nuna/prepare";
+import { publishDiaryAction, uploadPhotoAction } from "@/app/diaries/new/actions";
+import { readTakenDate, shrink } from "@/components/diaries/prepare";
 import { chipClass } from "@/components/ui/Chip";
 import { diaryCategories } from "@/content/diary";
 import { MAX_PHOTOS, uploadTopics } from "@/lib/upload-options";
@@ -175,11 +175,11 @@ export function DiaryForm() {
       <div>
         {heading("올렸어요")}
         <p className="mt-2.5 text-shade">일기장과 사진첩에서 볼 수 있어요.</p>
-        <Link href={`/stories/${slug}`} className="btn mt-7 w-full">
+        <Link href={`/diaries/${slug}`} className="btn mt-7 w-full">
           올린 일기 보기
         </Link>
-        {/* 새로 쓰기는 화면을 새로 열어 처음부터 시작한다. */}
-        <a href="/nuna" className="btn-line mt-3 w-full">
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- 새로 쓰기는 화면을 새로 열어 처음부터 시작한다. */}
+        <a href="/diaries/new" className="btn-line mt-3 w-full">
           하나 더 쓰기
         </a>
       </div>

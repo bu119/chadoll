@@ -7,7 +7,11 @@ import { MAX_MESSAGE, MAX_NICKNAME } from "@/lib/guestbook-options";
 const field = "w-full rounded-xl border border-shade bg-paper px-4";
 
 /** 닉네임과 한마디 칸. 새로 쓸 때와 고칠 때 같이 쓴다. */
-export function GuestFields({ value, onChange }: { value: GuestInput; onChange: (value: GuestInput) => void }) {
+export function GuestFields({ value, onChange, autoFocus = false }: {
+  value: GuestInput;
+  onChange: (value: GuestInput) => void;
+  autoFocus?: boolean;
+}) {
   const id = useId();
 
   return (
@@ -18,6 +22,7 @@ export function GuestFields({ value, onChange }: { value: GuestInput; onChange: 
       <input
         id={`${id}-nickname`}
         required
+        autoFocus={autoFocus}
         maxLength={MAX_NICKNAME}
         autoComplete="nickname"
         value={value.nickname}
