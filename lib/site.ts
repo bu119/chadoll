@@ -7,7 +7,7 @@ export const site = {
   /** 브랜드 서브타이틀. 표지에만 쓴다. */
   subtitle: "A Fluffy Little Gentleman.",
   /** 홈의 검색 결과·브라우저 탭·공유 미리보기 제목 */
-  title: "간식 사냥꾼 포메라니안, 차돌이 | CHADOLL",
+  title: "포메라니안 김차돌, 오늘도 간식 찾는 중 | CHADOLL",
   tagline: "세상에서 제일 귀여운 간식 사냥꾼",
   description:
     "세상에서 제일 귀여운 간식 사냥꾼, 갈색 포메라니안 차돌이의 사진과 이야기를 모아 둔 집이에요.",

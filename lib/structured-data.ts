@@ -8,7 +8,7 @@ export function getWebSiteData() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: site.name,
-    alternateName: [chadol.name],
+    alternateName: [chadol.name, chadol.fullName],
     url: getSiteUrl(),
     description: site.description,
     inLanguage: "ko-KR",
