@@ -60,7 +60,7 @@ lib/
   diary.ts            getDiaries(), getDiary(slug), getNeighborDiaries(slug), getDiaryOfPhoto(id)
   date.ts             나이 · 함께한 일수 · 찍은 달 이름
   metadata.ts today.ts
-public/images/        home/ og/
+public/images/        home/ og/ snow/
 ```
 
 ## 페이지별 규칙
@@ -167,8 +167,9 @@ public/images/        home/ og/
 - 그림자·블러·과한 아이콘은 쓰지 않는다. 그라데이션도 쓰지 않는다. 예외로 휴대폰 표지만 사진 위 글자가 읽히게 턱 아래를 `ink`로 어둡게 한다.
 - 움직임은 누르거나 올렸을 때의 짧은 반응만 둔다(버튼 눌림, 사진 2% 확대). 저절로 움직이는 것은 겨울 표지의 눈과 표지의 산책 그림뿐이고, 둘 다 한 번만 움직이고 멈춘다. 움직임 줄이기 설정이면 모두 끈다(`motion-safe:`).
 - 예외로 겨울(한국 날짜 12~2월, `lib/date.ts`의 `isWinterSeason`)에만 표지 사진에 눈이 한 번 내리고
-  귀 끝 두 곳과 정수리에 눈이 쌓인 채 남는다(`components/home/WinterSnow.tsx`). 쌓인 눈은 이어진 한 덩어리로,
-  털 속에 조금 묻히게 두고 테두리만 살짝 흐트러뜨린다. 움직임 줄이기 설정이면 내리는 눈은 보이지 않는다.
+  귀 끝 두 곳과 정수리에 눈이 쌓인 채 남는다(`components/home/WinterSnow.tsx`). 쌓인 눈은 털 위에 살포시 얹힌 모양으로,
+  밑자락은 뾰족하게 파고들지 않고 부드럽게 옅어진다. `node scripts/snow-on-fur.mjs`가 `public/images/snow/`에 만든다.
+  표지 사진을 바꾸면 스크립트의 자리를 맞춰 다시 만든다. 움직임 줄이기 설정이면 내리는 눈은 보이지 않는다.
 - 왼쪽 정렬을 기본으로 한다.
 - **모바일 우선**, 글자는 크고 읽기 쉽게 (어르신 방문자 고려). 본문 18px 이상, 누르는 곳은 48px 이상.
 - 푸터는 모든 페이지의 조용한 마무리다: CHADOLL, 메뉴, SNS, `© 연도 CHADOLL`과 사진 부탁 문구, "맨 위로".

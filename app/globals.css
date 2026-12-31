@@ -67,8 +67,8 @@
   --animate-snow-fall: snow-fall 5s linear both;
   /* 내리는 동안 좌우로 살랑인다. */
   --animate-snow-sway: snow-sway 2s ease-in-out 6 alternate both;
-  /* 머리 위 눈이 아래에서부터 소복이 쌓인다. */
-  --animate-snow-pile: snow-pile 2.2s cubic-bezier(0.33, 1, 0.68, 1) both;
+  /* 머리 위 눈이 옅게 비치기 시작해 위로 천천히 소복해진다. */
+  --animate-snow-pile: snow-pile 3.6s cubic-bezier(0.33, 0.7, 0.5, 1) both;
 
   @keyframes snow-fall {
     0% {
@@ -95,13 +95,15 @@
 
   @keyframes snow-pile {
     0% {
-      transform: scaleY(0);
+      transform: scaleY(0.35);
+      opacity: 0;
     }
-    70% {
-      transform: scaleY(1.04);
+    60% {
+      opacity: 1;
     }
     100% {
       transform: scaleY(1);
+      opacity: 1;
     }
   }
 }
