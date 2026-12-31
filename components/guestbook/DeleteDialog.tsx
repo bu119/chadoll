@@ -45,11 +45,10 @@ export function DeleteDialog({ entry, pending, notice, onDelete, onClose }: Dele
         <h3 id={`${id}-title`} className="text-[1.625rem] font-bold leading-tight tracking-[-0.02em]">
           이 글을 지울까요?
         </h3>
-        <blockquote className="mt-4 border-l-2 border-apricot pl-4">
-          <p className="line-clamp-3 [overflow-wrap:anywhere]">{entry.message}</p>
-          <p className="mt-0.5 text-base text-shade">{entry.nickname}</p>
-        </blockquote>
-        <p id={`${id}-text`} className="mt-4 text-shade">
+        <p className="mt-3 line-clamp-3 [overflow-wrap:anywhere]">
+          “{entry.message}” <span className="whitespace-nowrap text-shade">{entry.nickname}</span>
+        </p>
+        <p id={`${id}-text`} className="mt-2 text-shade">
           지우면 되돌릴 수 없어요.
         </p>
         {notice ? (

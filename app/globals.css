@@ -249,6 +249,17 @@ p {
 }
 
 /* 글자 링크의 밑줄 */
+/* 방명록 편지지의 줄. 줄 간격과 글자 줄 높이를 똑같이 맞춰, 글이 길어져 안에서 올려도 줄 위에 놓인다. */
+@utility letter-lines {
+  line-height: 2.5rem;
+  background-image: repeating-linear-gradient(
+    transparent 0 calc(2.5rem - 5px),
+    var(--color-apricot) calc(2.5rem - 5px) calc(2.5rem - 4px),
+    transparent calc(2.5rem - 4px) 2.5rem
+  );
+  background-attachment: local;
+}
+
 @utility underline-moss {
   @apply underline decoration-moss decoration-2 underline-offset-[7px];
 }

@@ -90,7 +90,7 @@ function Entry({ entry, rights }: { entry: GuestEntry; rights: Promise<GuestRigh
         <form onSubmit={save}>
           <h3 className="mb-4 text-[22px] font-semibold">글 수정</h3>
           <GuestFields value={draft} onChange={setDraft} autoFocus />
-          <div className="mt-4 grid grid-cols-2 gap-3">
+          <div className="mb-3 mt-6 grid grid-cols-2 gap-3">
             <button type="button" onClick={() => setMode("read")} disabled={pending} className="btn-line">
               취소
             </button>
@@ -137,9 +137,7 @@ export function GuestList({ entries, rights }: { entries: GuestEntry[]; rights: 
 
   return (
     <section>
-      <SectionHead title="다녀간 친구들" id={TITLE_ID}>
-        {entries.length > 0 ? <p className="text-shade">{entries.length}개의 한마디</p> : null}
-      </SectionHead>
+      <SectionHead title="다녀간 친구들" id={TITLE_ID} />
       {entries.length === 0 ? <p className="text-shade">아직 남긴 글이 없어요. 첫 번째로 인사해 주세요.</p> : null}
       <ul>
         {entries.slice(0, shown).map((entry) => (
