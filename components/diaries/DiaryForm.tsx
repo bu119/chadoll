@@ -158,7 +158,8 @@ export function DiaryForm({ draft }: { draft?: DiaryDraft }) {
       setSlug(result.slug);
       setStep("done");
     } catch (error) {
-      // 저장한 뒤 일기로 옮기는 신호는 Next 에 넘긴다.
+      // 저장한 뒤 일기로 옮기는 신호는 Next 에 넘긴다. 화면 상태가 남을 수 있어 "저장하는 중"을 먼저 푼다.
+      setBusy("");
       unstable_rethrow(error);
       setMessage(
         error instanceof Error && /[가-힣]/.test(error.message)

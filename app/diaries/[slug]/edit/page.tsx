@@ -26,7 +26,8 @@ async function Desk({ params }: Pick<EditPageProps, "params">) {
   return (
     <>
       <BackLink href={`/diaries/${slug}`}>일기로 돌아가기</BackLink>
-      <DiaryForm draft={draft} />
+      {/* Next 는 떠난 화면의 상태를 남겨 둔다. 저장한 뒤 다시 들어오면 저장된 글로 새로 시작한다. */}
+      <DiaryForm key={draft.updatedAt} draft={draft} />
     </>
   );
 }

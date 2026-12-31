@@ -34,9 +34,11 @@ export async function isAdmin(): Promise<boolean> {
   return rows.length > 0;
 }
 
+export class LoginError extends Error {}
+
 /** 저장·올리기를 하는 모든 Server Action 맨 앞에서 부른다. */
 export async function requireAdmin(): Promise<void> {
-  if (!(await isAdmin())) throw new Error("로그인이 필요해요.");
+  if (!(await isAdmin())) throw new LoginError("로그인이 필요해요.");
 }
 
 export async function logIn(input: string): Promise<"ok" | "wrong" | "wait"> {
