@@ -20,7 +20,7 @@ export default async function GuestbookPage() {
   return (
     <div className="wrap">
       <PageTitle title="차돌이에게 한마디">차돌이가 귀 기울여 듣고 있어요.</PageTitle>
-      <div className="grid gap-16 md:grid-cols-12 md:gap-x-6">
+      <div className="grid gap-12 md:grid-cols-12 md:gap-x-6">
         {/* 식탁에 앉은 차돌이 앞에 편지지를 놓은 모습. 편지지가 사진 아래쪽 식탁을 살짝 덮는다. */}
         <div className="md:col-span-5 lg:col-span-4">
           <Photo
@@ -30,7 +30,7 @@ export default async function GuestbookPage() {
             preload
             className="[&_img]:object-[50%_75%]"
           />
-          <div className="relative mx-3 -mt-7 rounded-[3px] border border-apricot bg-paper px-5 pb-5 pt-6 md:mx-4 md:px-6 md:pb-6">
+          <div className="relative mx-3 -mt-7 rounded-[3px] border border-apricot bg-paper p-5 md:mx-4 md:p-6">
             <GuestForm />
           </div>
         </div>
