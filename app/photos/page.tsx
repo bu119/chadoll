@@ -1,12 +1,12 @@
-import { MomentsView } from "@/components/moments/MomentsView";
+import { PhotosView } from "@/components/photos/PhotosView";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "차돌이의 순간들",
   description: "아기 때부터 산책, 바다, 카페까지. 포메라니안 차돌이의 일상을 사진으로 모았어요.",
-  path: "/moments",
+  path: "/photos",
 });
 
-export default function MomentsPage() {
-  return <MomentsView />;
+export default function PhotosPage() {
+  return <PhotosView />;
 }

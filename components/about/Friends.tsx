@@ -10,7 +10,7 @@ export async function Friends() {
   return (
     <section className="wrap mt-24 md:mt-44">
       <SectionHead title="차돌이의 친구들">
-        <MoreLink href="/moments/friends">{`친구들 사진 ${count}장 보기`}</MoreLink>
+        <MoreLink href="/photos/friends">{`친구들 사진 ${count}장 보기`}</MoreLink>
       </SectionHead>
       <ul className="grid gap-5 md:grid-cols-4 md:gap-6">
         {friends.map((friend) => (
