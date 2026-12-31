@@ -1,6 +1,6 @@
-import { DiaryLead } from "@/components/stories/DiaryLead";
-import { DiaryList } from "@/components/stories/DiaryList";
-import { DiaryRow } from "@/components/stories/DiaryRow";
+import { DiaryLead } from "@/components/diaries/DiaryLead";
+import { DiaryList } from "@/components/diaries/DiaryList";
+import { DiaryRow } from "@/components/diaries/DiaryRow";
 import { PageTitle } from "@/components/ui/PageTitle";
 import { getDiaries } from "@/lib/diary";
 import { pageMetadata } from "@/lib/metadata";
@@ -8,10 +8,10 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "차돌이의 일기장",
   description: "간식 사냥꾼 차돌이가 직접 쓰는 하루. 산책, 여행, 친구를 만난 날의 일기예요.",
-  path: "/stories",
+  path: "/diaries",
 });
 
-export default async function StoriesPage() {
+export default async function DiariesPage() {
   const items = (await getDiaries()).map((diary) => ({
     slug: diary.slug,
     year: diary.date.slice(0, 4),

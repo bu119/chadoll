@@ -14,7 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     entry("", [heroPhoto]),
     ...getNavItems().map((item) => entry(item.href)),
-    ...(await getDiaries()).map((diary) => entry(`/stories/${diary.slug}`, diary.photos)),
+    ...(await getDiaries()).map((diary) => entry(`/diaries/${diary.slug}`, diary.photos)),
     ...(await getSceneGroups()).map((group) => entry(`/moments/${group.id}`, group.photos)),
     entry("/moments/age"),
     // 나이별은 묶음마다 대표 주소 하나만 (3~5살 → /moments/age/3)

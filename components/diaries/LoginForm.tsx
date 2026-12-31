@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { loginAction, type LoginState } from "@/app/nuna/actions";
+import { loginAction, type LoginState } from "@/app/diaries/new/actions";
 
 export function LoginForm({ ready }: { ready: boolean }) {
   const [state, action, pending] = useActionState<LoginState, FormData>(loginAction, {});

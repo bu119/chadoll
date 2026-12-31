@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { DiaryForm } from "@/components/nuna/DiaryForm";
-import { LoginForm } from "@/components/nuna/LoginForm";
+import { DiaryForm } from "@/components/diaries/DiaryForm";
+import { LoginForm } from "@/components/diaries/LoginForm";
 import { isAdmin, isLoginReady } from "@/lib/auth";
 
 // 누나가 일기를 쓰는 곳. 메뉴와 검색에는 나오지 않는다.
