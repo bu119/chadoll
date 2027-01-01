@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
-import { setLikeAction } from "@/app/likes/actions";
 import type { LikeKind, Reactions } from "@/lib/likes-options";
 
 // 좋아요 수와 이 기기에서 누른 것을 브라우저에 한 번만 읽어 두고, 일기와 사진 크게 보기가 함께 쓴다.
@@ -73,6 +72,26 @@ function show(key: string, on: boolean) {
   });
 }
 
+const RETRY = "다시 눌러 주세요";
+
+/** 저장하지 못했으면 버튼에 보여 줄 말을 돌려준다. */
+async function save(kind: LikeKind, id: string, on: boolean): Promise<string | null> {
+  try {
+    const response = await fetch("/api/reactions", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ kind, id, on }),
+      // 누르자마자 다른 화면으로 가도 저장은 마친다.
+      keepalive: true,
+    });
+    if (response.ok) return null;
+    const { message }: { message?: string } = await response.json().catch(() => ({}));
+    return message ?? RETRY;
+  } catch {
+    return RETRY;
+  }
+}
+
 /** 저장하는 중인 좋아요 */
 const sending = new Map<string, Promise<string | null>>();
 
@@ -87,10 +106,10 @@ export function toggleLike(kind: LikeKind, id: string): Promise<string | null> {
     let saved = !state.liked.includes(key);
     while (state.liked.includes(key) !== saved) {
       const on = !saved;
-      const result = await setLikeAction(kind, id, on).catch(() => ({ ok: false as const, message: "다시 눌러 주세요" }));
-      if (!result.ok) {
+      const message = await save(kind, id, on);
+      if (message) {
         show(key, saved);
-        return result.message;
+        return message;
       }
       saved = on;
     }

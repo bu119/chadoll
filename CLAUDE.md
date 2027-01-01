@@ -33,7 +33,7 @@
 2. 가능한 페이지는 정적으로 생성한다.
 3. **데이터 접근은 `lib/`의 함수로만 한다.** 화면은 데이터가 마크다운인지 DB인지 몰라야 한다.
    나중에 DB로 바꿀 때 `lib/` 안의 구현만 교체한다.
-4. 데이터 저장·수정은 Server Actions로 한다 (별도 API 서버를 만들지 않는다).
+4. 데이터 저장·수정은 Server Actions로 한다 (별도 API 서버를 만들지 않는다). 예외는 좋아요(`/api/reactions`) 하나다.
 5. 작은 개인 사이트이므로 FSD 같은 복잡한 구조는 쓰지 않는다.
 
 ## 폴더 구조
@@ -43,7 +43,7 @@ app/
   layout.tsx          공통 메뉴 · 푸터 · 글꼴 · 기본 메타데이터
   page.tsx            홈: 표지, 요즘 차돌이, 해마다 이맘때, 사진첩 입구
   about/              소개: 프로필, 매력 다섯 가지, 솜뭉치에서 신사로, 친구들, 작별 인사
-  api/reactions/      좋아요 수와 이 기기가 남긴 것 읽기(저장은 Server Action)
+  api/reactions/      좋아요 저장, 좋아요 수와 이 기기가 남긴 것 읽기
   diaries/            일기: 목록, [slug] 한 편, new 보호자가 일기를 쓰는 곳(메뉴·검색에 없음)
   photos/             사진: 전체, [group] 주제별, age/ · age/[age] 나이별
   guestbook/          방명록: 글 남기기, 수정, 삭제
@@ -135,7 +135,7 @@ public/images/        home/ og/ snow/
 - 남기는 말(`DiaryComments`)은 일기에만 둔다. 제목은 "차돌이에게 남긴 말"이고, 쓰는 칸은 한 줄로 접어 두었다가 누르면 펼친다. 칸·글 모양, 글자 수, 수정·삭제, 인터넷 주소 막기는 방명록과 같은 것을 쓴다(`lib/guest.ts`, `components/guestbook/`).
 - 표는 `diary_likes` · `photo_likes` · `diary_comments`. 일기나 사진이 사라지면 함께 지워진다. 기기는 방명록과 같은 `guest` 쿠키의 해시로 안다.
 - 횟수는 `guestbook_attempts`에 `kind`로 나눠 센다. 10분에 한 곳에서 말 10번, 좋아요 100번까지다.
-- 일기와 사진첩은 미리 만들어 둔 화면 그대로 둔다. 좋아요 수와 이 기기에서 누른 것은 화면이 열린 뒤 `/api/reactions`에서 한 번 읽는다(`components/likes/reactions.ts`). 남긴 말은 화면에 담고 `comments-<slug>` 태그로 그 일기만 새로 만든다.
+- 일기와 사진첩은 미리 만들어 둔 화면 그대로 둔다. 좋아요 수와 이 기기에서 누른 것은 화면이 열린 뒤 `/api/reactions`에서 한 번 읽는다(`components/likes/reactions.ts`). 좋아요 저장도 이 주소로 한다. Server Action은 저장 뒤 화면을 맨 위로 올려서 보던 사진 자리를 잃기 때문이다. 남긴 말은 화면에 담고 `comments-<slug>` 태그로 그 일기만 새로 만든다.
 
 ### 차돌이의 친구들 (`/friends`)
 - 지금은 소개 안의 작은 코너다(`content/friends.ts`). 아래는 친구가 늘어 따로 페이지를 열 때의 규칙이다.

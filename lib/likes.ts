@@ -41,7 +41,7 @@ export async function getReactions(): Promise<Reactions> {
 /** 좋아요를 누르거나 취소한다. 한 기기에서 하나씩이라 여러 번 보내도 한 번만 센다. */
 export async function setLike(kind: LikeKind, id: string, on: boolean): Promise<void> {
   const sql = connect();
-  const target = String(id);
+  const target = id;
   const diary = kind === "diary";
 
   if (!on) {
