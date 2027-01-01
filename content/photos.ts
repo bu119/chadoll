@@ -107,6 +107,7 @@ export const photoScenes: PhotoScene[] = [
       { id: "gallery-44", alt: "숲속에서 정면을 보며 웃는 차돌이" },
       { id: "gallery-42", alt: "숲길에서 먼 곳을 바라보는 차돌이 옆얼굴" },
       { id: "gallery-43", alt: "숲속 평상 위에서 활짝 웃는 차돌이" },
+      { id: "gallery-195", alt: "곰돌이 귀가 달린 회색 털옷을 입고 잔디밭에 앉아 올려다보는 차돌이" },
       { id: "gallery-79", alt: "주황빛 단풍잎이 수북이 쌓인 곳에 들어간 차돌이" },
       { id: "gallery-14", alt: "초록 공원에서 분홍 하네스를 하고 뒤돌아보는 차돌이" },
       { id: "gallery-04", alt: "가로수길에서 혀를 내밀고 웃는 차돌이" },
