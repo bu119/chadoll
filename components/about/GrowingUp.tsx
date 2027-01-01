@@ -50,7 +50,7 @@ export function GrowingUp({ frames }: { frames: GrowthFrame[] }) {
   if (!frame) return null;
 
   return (
-    <div className="mt-6 grid md:mt-7 md:grid-cols-[5fr_6fr] md:gap-x-[72px]">
+    <div className="grid md:mt-10 md:grid-cols-2 md:gap-x-14">
       {/* 휴대폰은 해 · 나이 → 사진 → 손잡이 순서라 사진과 손잡이가 한 화면에 들어오고, 손잡이 아래에는 설명을 두지 않는다. 메모는 자리가 넉넉한 데스크톱에만 둔다. */}
       <div className="mb-3 md:col-start-2 md:row-start-1 md:mb-0 md:self-end">
         <div className="flex items-baseline gap-x-2.5 md:block">
@@ -59,7 +59,7 @@ export function GrowingUp({ frames }: { frames: GrowthFrame[] }) {
         </div>
         <p className="max-md:hidden">{frame.note}</p>
       </div>
-      <div className={`relative aspect-[3/4] md:col-start-1 md:row-span-2 md:row-start-1 ${photoShape}`}>
+      <div className={`relative aspect-[3/4] max-md:-mx-5 max-md:rounded-none md:col-start-1 md:row-span-2 md:row-start-1 ${photoShape}`}>
         {frames.map((item, i) => (
           <Image
             key={item.photo.id}
@@ -67,7 +67,7 @@ export function GrowingUp({ frames }: { frames: GrowthFrame[] }) {
             alt={i === index ? item.photo.alt : ""}
             aria-hidden={i === index ? undefined : true}
             fill
-            sizes="(min-width: 1376px) 555px, (min-width: 860px) 42vw, 100vw"
+            sizes="(min-width: 1376px) 620px, (min-width: 860px) 46vw, 100vw"
             className={`object-cover ${item.photo.focus === "top" ? "object-top" : ""} ${i === index ? "" : "opacity-0"}`}
           />
         ))}

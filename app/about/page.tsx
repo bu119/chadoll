@@ -37,7 +37,6 @@ export default async function AboutPage() {
       <Traits />
       <section id="timeline" className="wrap mt-24 scroll-mt-6 md:mt-44">
         <SectionHead title="솜뭉치에서 신사로" />
-        <p className="-mt-2 text-shade">아기 때부터 지금까지, 한 장씩 넘겨 보세요.</p>
         <GrowingUp frames={frames} />
       </section>
       <Friends />

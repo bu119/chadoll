@@ -10,8 +10,7 @@ export async function Profile() {
   const [year, month, day] = chadol.adoptedOn.split("-").map(Number);
   const adopted = { year, month, day };
   const rows = [
-    { label: "이름", value: chadol.fullName },
-    { label: "견종", value: chadol.breedName },
+    { label: "이름", value: `${chadol.fullName}, ${chadol.breedName}` },
     {
       label: "나이",
       value: (
@@ -21,7 +20,6 @@ export async function Profile() {
       ),
     },
     { label: "가족이 된 날", value: `${adopted.year}년 ${adopted.month}월 ${adopted.day}일` },
-    { label: "별명", value: chadol.nicknames.join(", ") },
     { label: "좋아하는 것", value: chadol.likes.join(", ") },
     { label: "싫어하는 것", value: `${chadol.dislikes.join(", ")}. ${chadol.dislikesNote}` },
   ];
