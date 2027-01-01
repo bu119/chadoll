@@ -10,7 +10,8 @@ export async function Profile() {
   const [year, month, day] = chadol.adoptedOn.split("-").map(Number);
   const adopted = { year, month, day };
   const rows = [
-    { label: "이름", value: `${chadol.fullName}, ${chadol.breedName}` },
+    { label: "이름", value: chadol.fullName },
+    { label: "견종", value: chadol.breedName },
     {
       label: "나이",
       value: (
