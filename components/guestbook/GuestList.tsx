@@ -1,17 +1,25 @@
 "use client";
 
 import { Suspense, use, useState, useTransition, type FormEvent } from "react";
-import { deleteGuestEntryAction, editGuestEntryAction, type GuestResult } from "@/app/guestbook/actions";
+import type { GuestResult } from "@/app/guestbook/actions";
 import { DeleteDialog } from "@/components/guestbook/DeleteDialog";
 import { GuestFields } from "@/components/guestbook/GuestFields";
-import { ToTop } from "@/components/ui/ToTop";
-import type { GuestEntry, GuestRights } from "@/lib/guestbook";
+import type { GuestEntry, GuestInput, GuestRights } from "@/lib/guest";
 
 /** 처음에, 그리고 "더 보기"를 누를 때마다 보여주는 글 수 */
 const STEP = 20;
 
 const textButton = "press min-h-12 px-3 text-base text-shade underline-offset-[6px] hover:text-ink hover:underline";
-const TITLE_ID = "guests";
+
+/** 글을 고치고 삭제하는 일. 방명록과 일기에서 같이 쓴다. */
+type ListActions = {
+  /** 서버에서 기다리지 않고 넘긴 값이거나, 브라우저에서 이미 읽은 값 */
+  rights: GuestRights | Promise<GuestRights>;
+  edit: (id: number, input: GuestInput) => Promise<GuestResult>;
+  remove: (id: number) => Promise<GuestResult>;
+  /** 글을 삭제한 뒤 초점을 옮길 목록 제목 */
+  titleId: string;
+};
 
 type Mode = "read" | "edit" | "delete";
 
@@ -21,12 +29,12 @@ const focusOnMount = (element: HTMLElement | null) => element?.focus();
 /** 글을 쓴 기기에는 수정·삭제, 보호자에게는 삭제만 보인다. */
 function Tools({ id, rights, edited, onSelect }: {
   id: number;
-  rights: Promise<GuestRights>;
+  rights: ListActions["rights"];
   /** 방금 수정 화면을 닫았는지. "수정" 버튼으로 초점을 돌려준다. */
   edited: boolean;
   onSelect: (mode: Mode) => void;
 }) {
-  const { admin, mine } = use(rights);
+  const { admin, mine } = "then" in rights ? use(rights) : rights;
   const own = mine.includes(id);
   if (!own && !admin) return null;
   return (
@@ -43,7 +51,7 @@ function Tools({ id, rights, edited, onSelect }: {
   );
 }
 
-function Entry({ entry, rights }: { entry: GuestEntry; rights: Promise<GuestRights> }) {
+function Entry({ entry, rights, edit, remove, titleId }: ListActions & { entry: GuestEntry }) {
   const [mode, setMode] = useState<Mode>("read");
   const [edited, setEdited] = useState(false);
   const [draft, setDraft] = useState({ nickname: "", message: "" });
@@ -68,16 +76,16 @@ function Entry({ entry, rights }: { entry: GuestEntry; rights: Promise<GuestRigh
 
   function save(event: FormEvent) {
     event.preventDefault();
-    run(() => editGuestEntryAction(entry.id, draft));
+    run(() => edit(entry.id, draft));
   }
 
-  function remove() {
+  function confirmDelete() {
     run(async () => {
-      const result = await deleteGuestEntryAction(entry.id);
+      const result = await remove(entry.id);
       if (result.ok) {
         // 글과 버튼이 함께 사라지므로 목록 제목으로 초점을 옮긴다. 확인 창이 열려 있으면 바깥으로 옮길 수 없어 먼저 닫는다.
         document.querySelector<HTMLDialogElement>("dialog[open]")?.close();
-        document.getElementById(TITLE_ID)?.focus({ preventScroll: true });
+        document.getElementById(titleId)?.focus({ preventScroll: true });
       }
       return result;
     });
@@ -88,7 +96,7 @@ function Entry({ entry, rights }: { entry: GuestEntry; rights: Promise<GuestRigh
       {mode === "edit" ? (
         <form onSubmit={save}>
           <h3 className="sr-only">글 수정</h3>
-          <GuestFields value={draft} onChange={setDraft} autoFocus />
+          <GuestFields value={draft} onChange={setDraft} autoFocus="message" />
           <div className="mt-6 grid grid-cols-2 gap-3">
             <button type="button" onClick={() => setMode("read")} disabled={pending} className="btn-line">
               취소
@@ -116,7 +124,7 @@ function Entry({ entry, rights }: { entry: GuestEntry; rights: Promise<GuestRigh
           entry={entry}
           pending={pending}
           notice={notice}
-          onDelete={remove}
+          onDelete={confirmDelete}
           onClose={() => setMode("read")}
         />
       ) : null}
@@ -129,19 +137,15 @@ function Entry({ entry, rights }: { entry: GuestEntry; rights: Promise<GuestRigh
   );
 }
 
-export function GuestList({ entries, rights }: { entries: GuestEntry[]; rights: Promise<GuestRights> }) {
+export function GuestList({ entries, emptyText, ...actions }: ListActions & { entries: GuestEntry[]; emptyText: string }) {
   const [shown, setShown] = useState(STEP);
 
   return (
-    <section>
-      {/* 버튼 아래 글이 이어지는 것만으로 알 수 있어 제목은 화면 읽기 프로그램에만 들려준다. */}
-      <h2 id={TITLE_ID} tabIndex={-1} className="sr-only">
-        다녀간 친구들
-      </h2>
-      {entries.length === 0 ? <p className="text-shade">아직 남긴 글이 없어요. 첫 번째로 인사해 주세요.</p> : null}
+    <>
+      {entries.length === 0 ? <p className="text-shade">{emptyText}</p> : null}
       <ul>
         {entries.slice(0, shown).map((entry) => (
-          <Entry key={entry.id} entry={entry} rights={rights} />
+          <Entry key={entry.id} entry={entry} {...actions} />
         ))}
       </ul>
       {entries.length > shown ? (
@@ -149,7 +153,6 @@ export function GuestList({ entries, rights }: { entries: GuestEntry[]; rights: 
           더 보기
         </button>
       ) : null}
-      <ToTop />
-    </section>
+    </>
   );
 }

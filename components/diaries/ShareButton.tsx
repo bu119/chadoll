@@ -30,7 +30,7 @@ export function ShareButton({ title }: { title: string }) {
   };
 
   return (
-    <button type="button" onClick={share} className="btn max-md:flex-1 max-md:px-2.5">
+    <button type="button" onClick={share} className="btn flex-1 px-2.5">
       <span aria-live="polite">{label}</span>
     </button>
   );

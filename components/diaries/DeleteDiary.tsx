@@ -77,7 +77,7 @@ export function DeleteDiary({ slug, title, date, cover, photoCount, canDeletePho
             <UnusedPhotosChoice label={`사진 ${photoCount}장은 어떻게 할까요?`} value={photos} onChange={setPhotos} />
           ) : null}
           <p id={`${id}-text`} className="mt-4 text-shade">
-            {canDeletePhotos ? "일기는 삭제하면 되돌릴 수 없어요." : "일기는 삭제하면 되돌릴 수 없어요. 사진은 사진첩에 남아요."}
+            {canDeletePhotos ? "일기와 좋아요, 남긴 말은 삭제하면 되돌릴 수 없어요." : "일기와 좋아요, 남긴 말은 삭제하면 되돌릴 수 없어요. 사진은 사진첩에 남아요."}
           </p>
           <p role="alert" className="mt-3 font-semibold empty:hidden">
             {message}

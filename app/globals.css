@@ -41,6 +41,15 @@
   /* 복주머니 하나가 머리 위로 내려와 폭 눌렸다가 자리를 잡는다. */
   --animate-pouch-land: pouch-land 1.5s 2.6s both;
 
+  /* 좋아요를 누르면 하트가 한 번 살짝 커졌다 돌아온다. */
+  --animate-heart: heart 320ms var(--ease-soft);
+
+  @keyframes heart {
+    40% {
+      transform: scale(1.22);
+    }
+  }
+
   @keyframes pouch-land {
     0% {
       transform: translateY(-140%);
