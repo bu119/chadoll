@@ -1,10 +1,12 @@
 import Image from "next/image";
 import { photoShape } from "@/components/ui/Photo";
-import type { Photo } from "@/lib/gallery";
+import { isWide, type Photo } from "@/lib/gallery";
 
-/** 일기 사진 묶음(세 장까지). 석 장이면 첫 사진을 크게, 두 장이면 나란히, 한 장이면 한 장만 둔다. */
+/** 일기 사진 묶음(세 장까지). 석 장이면 첫 사진을 크게, 두 장이면 나란히, 한 장이면 한 장만 둔다. 가로 사진이 있으면 자르지 않고 그 한 장만 크게 둔다. */
 export function DiaryPhotos({ photos, preload = false }: { photos: Photo[]; preload?: boolean }) {
-  const shown = photos.slice(0, 3);
+  const first = photos.slice(0, 3);
+  const wide = first.find(isWide);
+  const shown = wide ? [wide] : first;
   const grid = {
     1: "",
     2: "grid-cols-2",
@@ -17,8 +19,9 @@ export function DiaryPhotos({ photos, preload = false }: { photos: Photo[]; prel
         <span
           key={photo.id}
           className={`relative block ${photoShape} ${
-            shown.length === 3 ? (i === 0 ? "row-span-2" : "") : shown.length === 2 ? "aspect-[3/4]" : "aspect-[4/5]"
+            shown.length === 3 ? (i === 0 ? "row-span-2" : "") : shown.length === 2 ? "aspect-[3/4]" : wide ? "" : "aspect-[4/5]"
           }`}
+          style={wide ? { aspectRatio: wide.width / wide.height } : undefined}
         >
           <Image
             src={photo.src}

@@ -20,7 +20,8 @@ const ICON = { n: 1, left: 158, top: 112, size: 810 };
 
 // 가로 사진은 세로(3:4)로 자른다. position 으로 남길 쪽을 정한다.
 // turn: EXIF 방향 정보 없이 옆으로 누워 저장된 원본을 돌리는 각도(90·180·270). crop 은 돌린 뒤의 사진 기준이다.
-const fitted = async (n, { position = "centre", crop, ext, turn } = {}) => {
+// out: 가로 사진을 자르지 않고 둘 때의 크기. content/photos.ts 의 width·height 와 같아야 한다.
+const fitted = async (n, { position = "centre", crop, ext, turn, out = { width: WIDTH, height: HEIGHT } } = {}) => {
   let image = sharp(source(n, ext)).rotate(turn); // 각도가 없으면 EXIF 방향 보정
   if (crop) {
     const meta = await sharp(source(n, ext)).metadata();
@@ -36,7 +37,7 @@ const fitted = async (n, { position = "centre", crop, ext, turn } = {}) => {
       height: Math.round(height * (crop.height ?? crop.size)),
     });
   }
-  return image.resize(WIDTH, HEIGHT, { fit: "cover", position });
+  return image.resize(out.width, out.height, { fit: "cover", position });
 };
 
 async function resize(name, entry) {
