@@ -16,7 +16,7 @@ import { LikeButton } from "@/components/likes/LikeButton";
 import { usePinchZoom } from "@/components/photos/usePinchZoom";
 import { photoShape } from "@/components/ui/Photo";
 import { getAgeLabel, getMonthLabel } from "@/lib/date";
-import type { Photo } from "@/lib/gallery";
+import type { Photo, PhotoCrop } from "@/lib/gallery";
 
 /** 크게 보는 사진. set 은 넘겨 보는 묶음 이름(주제·나이·일기)이고, diary 는 그 사진이 나온 일기다. */
 export type ViewerPhoto = Photo & { set: string; diary?: { slug: string; title: string } };
@@ -318,12 +318,14 @@ type PhotoButtonProps = {
   sizes: string;
   /** 첫 화면에 보이는 사진만 true */
   preload?: boolean;
+  /** 칸 안에서 사진을 당겨 보여줄 때. 크게 열면 원래 사진이 보인다. */
+  crop?: PhotoCrop;
   /** 비율·자리 (aspect-*, col-span-* 등). 원본 비율 그대로 둘 때는 aspect-(--ratio) */
   className?: string;
 };
 
 /** 누르면 사진을 크게 보여주는 사진. PhotoViewer 안에서만 쓴다. */
-export function PhotoButton({ photo, sizes, preload = false, className = "" }: PhotoButtonProps) {
+export function PhotoButton({ photo, sizes, preload = false, crop, className = "" }: PhotoButtonProps) {
   const open = use(ViewerContext);
   return (
     <button
@@ -342,6 +344,7 @@ export function PhotoButton({ photo, sizes, preload = false, className = "" }: P
         loading={preload ? "eager" : undefined}
         fetchPriority={preload ? "high" : undefined}
         sizes={sizes}
+        style={crop ? { transform: `scale(${crop.scale})`, transformOrigin: `${crop.x * 100}% ${crop.y * 100}%` } : undefined}
         className={`${photo.focus === "top" ? "object-cover object-top" : "object-cover"} transition-transform duration-500 ease-soft motion-safe:group-hover:scale-[1.02]`}
       />
     </button>
