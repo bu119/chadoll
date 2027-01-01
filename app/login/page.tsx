@@ -15,7 +15,7 @@ async function Door() {
   if (!(await isAdmin())) return <LoginForm ready={isLoginReady()} />;
   return (
     <>
-      <h1 className="text-[2.375rem] font-bold leading-tight tracking-[-0.03em]">무엇을 할까요?</h1>
+      <h1 className="text-[2.375rem] font-bold leading-tight tracking-[-0.03em]">보호자 페이지</h1>
       <p className="mt-2.5 text-shade">로그인은 30일 동안 유지돼요.</p>
       <div className="mt-7 grid gap-3">
         <Link href="/diaries/new" className="btn">
