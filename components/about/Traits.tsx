@@ -13,7 +13,7 @@ const places = ["md:col-span-7", "md:col-span-4 md:col-start-9 md:self-end", "md
 export function Traits() {
   return (
     <section className="wrap mt-24 md:mt-44">
-      <SectionHead title="어디서든 매력쟁이" />
+      <SectionHead title="알수록 매력쟁이" />
       <ul className="grid grid-cols-2 gap-x-3 gap-y-8 md:mt-10 md:grid-cols-12 md:gap-x-6 md:gap-y-[72px]">
         {getTraits().map((trait, i) => (
           <li key={trait.id} id={`trait-${trait.id}`} className={`${places[i]} ${i === 0 ? "max-md:col-span-2" : ""}`}>
