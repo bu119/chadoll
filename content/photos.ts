@@ -190,6 +190,7 @@ export const photoScenes: PhotoScene[] = [
       { id: "gallery-188", alt: "초록 옷을 입고 카페 나무 의자 옆에서 웃는 차돌이" },
       { id: "gallery-184", alt: "카페 둥근 러그에 엎드려 보호자 손을 잡고 쉬는 차돌이" },
       { id: "gallery-183", alt: "크리스마스트리 앞 방석에 엎드려 옆을 바라보는 차돌이" },
+      { id: "gallery-193", alt: "카페 탁자 앞에 앉아 혀를 날름 내민 차돌이" },
     ],
   },
   {
@@ -273,6 +274,8 @@ export const photoScenes: PhotoScene[] = [
       { id: "gallery-186", alt: "공원 바위 위에 소담이와 나란히 선 차돌이" },
       { id: "gallery-185", alt: "카페 의자 위에서 하얀 친구 소진이와 함께 앉은 차돌이", focus: "top" },
       { id: "gallery-190", alt: "카페 탁자 너머로 호두와 나란히 얼굴을 내민 차돌이" },
+      { id: "gallery-191", alt: "카페 탁자 앞에서 체크무늬 옷을 입은 호두 옆에 앉아 활짝 웃는 차돌이" },
+      { id: "gallery-192", alt: "카페 탁자 밑으로 보이는 소담이, 호두와 엎드려 이쪽을 보는 차돌이" },
     ],
   },
 ];
