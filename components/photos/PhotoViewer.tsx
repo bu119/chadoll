@@ -236,9 +236,9 @@ export function PhotoViewer({ photos, children }: { photos: ViewerPhoto[]; child
                       leaving.current = true;
                       close();
                     }}
-                    className="press inline-flex h-[52px] items-center rounded-full border-[1.5px] border-apricot px-5 font-semibold hover:bg-shade"
+                    className={roundButton}
                   >
-                    수정
+                    <Icon d="M4.5 19.5l1-4.5L16 4.5l3.5 3.5L9 18.5zM13.5 7l3.5 3.5" />
                   </Link>
                 ) : null}
                 <button type="button" onClick={close} aria-label="닫기" className={roundButton}>

@@ -67,14 +67,23 @@ export function PhotoEditForm({ photo }: { photo: EditablePhoto }) {
       <p role="alert" className="mt-6 font-semibold empty:hidden">
         {message}
       </p>
-      <div className="mt-8 grid grid-cols-2 gap-3">
-        <button type="button" onClick={() => dialog.current?.showModal()} disabled={pending} className="btn-line px-4">
-          삭제
+      <button type="submit" disabled={pending} className="btn mt-8 w-full disabled:opacity-60">
+        {pending ? "저장하는 중" : "저장"}
+      </button>
+      {/* 잘못 누르지 않게 저장과 떨어뜨리고, 버튼이 아닌 글자로 조용히 둔다. */}
+      <p className="mt-5 text-center">
+        <button
+          type="button"
+          onClick={() => {
+            setMessage("");
+            dialog.current?.showModal();
+          }}
+          disabled={pending}
+          className="press min-h-12 px-4 text-shade underline decoration-apricot decoration-2 underline-offset-[7px] hover:text-ink"
+        >
+          이 사진 삭제
         </button>
-        <button type="submit" disabled={pending} className="btn px-4 disabled:opacity-60">
-          {pending ? "저장하는 중" : "저장"}
-        </button>
-      </div>
+      </p>
 
       <dialog
         ref={dialog}
@@ -89,7 +98,16 @@ export function PhotoEditForm({ photo }: { photo: EditablePhoto }) {
       >
         <div className="p-6 md:p-8">
           <h2 className="text-[1.625rem] font-bold leading-tight tracking-[-0.02em]">이 사진을 삭제할까요?</h2>
-          <p className="mt-3 text-shade">삭제하면 되돌릴 수 없어요.</p>
+          <div className="mt-4 grid grid-cols-[72px_1fr] items-center gap-4">
+            <span className="relative block aspect-[3/4]">
+              <Image src={photo.src} alt="" fill sizes="72px" className="rounded-[3px] object-cover" />
+            </span>
+            <p className="text-shade">
+              사진첩에서 사라져요.
+              <br />
+              되돌릴 수 없어요.
+            </p>
+          </div>
           <p role="alert" className="mt-3 font-semibold empty:hidden">
             {message}
           </p>
