@@ -5,6 +5,7 @@ import { unstable_rethrow } from "next/navigation";
 import { useRef, useState, useTransition, type FormEvent } from "react";
 import { deletePhotoAction, updatePhotoAction } from "@/app/photos/actions";
 import { Choice } from "@/components/ui/Choice";
+import { DateField } from "@/components/ui/DateField";
 import type { EditablePhoto } from "@/lib/photo-upload";
 import { uploadTopics } from "@/lib/upload-options";
 
@@ -17,20 +18,20 @@ export function PhotoEditForm({ photo }: { photo: EditablePhoto }) {
   const [pending, startTransition] = useTransition();
 
   /** 성공하면 Next 가 다른 화면으로 옮긴다. 돌아온 값이 있으면 실패다. */
-  const run = (action: () => Promise<{ message: string }>) =>
+  const run = (action: () => Promise<{ message: string }>, failed: string) =>
     startTransition(async () => {
       setMessage("");
       try {
         setMessage((await action()).message);
       } catch (error) {
         unstable_rethrow(error);
-        setMessage("저장하지 못했어요. 다시 눌러 주세요.");
+        setMessage(failed);
       }
     });
 
   const save = (event: FormEvent) => {
     event.preventDefault();
-    run(() => updatePhotoAction(photo.id, { topic, taken }));
+    run(() => updatePhotoAction(photo.id, { topic, taken }), "저장하지 못했어요. 다시 눌러 주세요.");
   };
 
   const close = () => {
@@ -39,27 +40,18 @@ export function PhotoEditForm({ photo }: { photo: EditablePhoto }) {
 
   return (
     <form onSubmit={save}>
-      <div className="flex items-center justify-between gap-4">
-        <h1 className="text-[2.375rem] font-bold leading-tight tracking-[-0.03em]">사진 수정</h1>
-        <button type="button" onClick={() => dialog.current?.showModal()} disabled={pending} className="btn-small">
-          삭제
-        </button>
+      <h1 className="text-[2.375rem] font-bold leading-tight tracking-[-0.03em]">사진 수정</h1>
+      <div className="mt-5 grid grid-cols-[7rem_1fr] items-center gap-4">
+        <div className="relative aspect-[3/4]">
+          <Image src={photo.src} alt="수정할 사진" fill sizes="112px" className="rounded-[3px] object-cover" />
+        </div>
+        <div>
+          <label htmlFor="taken" className="mb-2 block font-semibold">
+            찍은 날
+          </label>
+          <DateField id="taken" value={taken} onChange={setTaken} />
+        </div>
       </div>
-      <div className="relative mt-5 aspect-[3/4] w-1/2">
-        <Image src={photo.src} alt="수정할 사진" fill sizes="240px" className="rounded-[3px] object-cover" />
-      </div>
-
-      <label htmlFor="taken" className="mb-2 mt-7 block font-semibold">
-        찍은 날
-      </label>
-      <input
-        id="taken"
-        type="date"
-        required
-        value={taken}
-        onChange={(e) => setTaken(e.target.value)}
-        className="date-field min-h-14 w-full rounded-xl border border-shade bg-paper px-4"
-      />
 
       <fieldset className="mt-7">
         <legend className="mb-2 block font-semibold">사진첩 어디에 둘까요?</legend>
@@ -72,12 +64,17 @@ export function PhotoEditForm({ photo }: { photo: EditablePhoto }) {
         </div>
       </fieldset>
 
-      <p role="alert" className="mt-6 font-semibold">
+      <p role="alert" className="mt-6 font-semibold empty:hidden">
         {message}
       </p>
-      <button type="submit" disabled={pending} className="btn mt-3 w-full disabled:opacity-60">
-        저장
-      </button>
+      <div className="mt-8 grid grid-cols-2 gap-3">
+        <button type="button" onClick={() => dialog.current?.showModal()} disabled={pending} className="btn-line px-4">
+          삭제
+        </button>
+        <button type="submit" disabled={pending} className="btn px-4 disabled:opacity-60">
+          {pending ? "저장하는 중" : "저장"}
+        </button>
+      </div>
 
       <dialog
         ref={dialog}
@@ -102,11 +99,11 @@ export function PhotoEditForm({ photo }: { photo: EditablePhoto }) {
             </button>
             <button
               type="button"
-              onClick={() => run(() => deletePhotoAction(photo.id))}
+              onClick={() => run(() => deletePhotoAction(photo.id), "삭제하지 못했어요. 다시 눌러 주세요.")}
               disabled={pending}
               className="btn border-ink bg-ink px-4 hover:border-shade hover:bg-shade disabled:opacity-60"
             >
-              삭제
+              {pending ? "삭제하는 중" : "삭제"}
             </button>
           </div>
         </div>

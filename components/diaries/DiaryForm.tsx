@@ -8,6 +8,7 @@ import { publishDiaryAction, updateDiaryAction, uploadPhotoAction } from "@/app/
 import { readTakenDate, shrink } from "@/components/diaries/prepare";
 import { UnusedPhotosChoice } from "@/components/diaries/UnusedPhotosChoice";
 import { Choice } from "@/components/ui/Choice";
+import { DateField } from "@/components/ui/DateField";
 import { diaryCategories } from "@/content/diary";
 import type { DiaryDraft } from "@/lib/upload";
 import { MAX_PHOTOS, uploadTopics, type UnusedPhotos } from "@/lib/upload-options";
@@ -263,7 +264,7 @@ export function DiaryForm({ draft }: { draft?: DiaryDraft }) {
           <label htmlFor="taken" className={label}>
             찍은 날
           </label>
-          <input id="taken" type="date" required value={taken} onChange={(e) => setTaken(e.target.value)} className={`${field} date-field`} />
+          <DateField id="taken" value={taken} onChange={setTaken} />
         </>
       )}
 

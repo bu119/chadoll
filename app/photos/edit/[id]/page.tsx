@@ -25,7 +25,7 @@ async function Desk({ params }: Pick<EditPageProps, "params">) {
   if (!photo) notFound();
   return (
     <>
-      <BackLink href="/photos">사진으로 돌아가기</BackLink>
+      <BackLink href={`/photos/${photo.topic}?photo=${id}`}>사진으로 돌아가기</BackLink>
       <PhotoEditForm key={`${photo.topic}-${photo.taken}`} photo={photo} />
     </>
   );

@@ -7,12 +7,11 @@ import { uploadPhotoAction } from "@/app/diaries/actions";
 import { addPhotosAction } from "@/app/photos/actions";
 import { readTakenDate, shrink } from "@/components/diaries/prepare";
 import { Choice } from "@/components/ui/Choice";
+import { DateField } from "@/components/ui/DateField";
 import { MAX_PHOTOS, uploadTopics } from "@/lib/upload-options";
 
 /** 고른 사진. 한 번 올라가면 uploadedId 가 생겨 다시 눌러도 또 올리지 않는다. */
 type Picked = { key: string; url: string; blob: Blob; takenDate: string | null; uploadedId?: string };
-
-const field = "date-field min-h-14 w-full rounded-xl border border-shade bg-paper px-4";
 
 /** 일기 없이 사진만 사진첩에 올린다. */
 export function PhotoForm() {
@@ -129,7 +128,7 @@ export function PhotoForm() {
             찍은 날
           </label>
           {undated < photos.length ? <p className="mb-3 text-shade">날짜가 없는 사진 {undated}장에 넣어요.</p> : null}
-          <input id="taken" type="date" required value={taken} onChange={(e) => setTaken(e.target.value)} className={field} />
+          <DateField id="taken" value={taken} onChange={setTaken} />
         </>
       ) : null}
 

@@ -201,8 +201,8 @@ export function PhotoViewer({ photos, children }: { photos: ViewerPhoto[]; child
   const prev = at(-1);
   const next = at(1);
   /** 일기로 이어지는 사진이 하나라도 있는지. 없으면(일기 한 편 등) 좋아요를 가운데에 둔다. */
+  const hasDiary = photos.some((item) => item.diary);
   const marked = useIsAdminMarked();
-  const hasRight = photos.some((item) => item.diary || (marked && item.editable));
 
   return (
     <ViewerContext value={open}>
@@ -224,9 +224,27 @@ export function PhotoViewer({ photos, children }: { photos: ViewerPhoto[]; child
                   {place + 1} / {peers.length}
                 </span>
               </p>
-              <button type="button" onClick={close} aria-label="닫기" className={roundButton}>
-                <Icon d="M6 6l12 12M18 6L6 18" />
-              </button>
+              <div className="flex shrink-0 gap-2">
+                {/* 보호자가 사진만 올린 것에만 보인다. 좋아요와 떨어뜨려 위쪽에 둔다. */}
+                {marked && current.editable ? (
+                  <Link
+                    href={`/photos/edit/${current.id}`}
+                    prefetch={false}
+                    aria-label="사진 수정"
+                    onClick={(event) => {
+                      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+                      leaving.current = true;
+                      close();
+                    }}
+                    className="press inline-flex h-[52px] items-center rounded-full border-[1.5px] border-apricot px-5 font-semibold hover:bg-shade"
+                  >
+                    수정
+                  </Link>
+                ) : null}
+                <button type="button" onClick={close} aria-label="닫기" className={roundButton}>
+                  <Icon d="M6 6l12 12M18 6L6 18" />
+                </button>
+              </div>
             </div>
 
             {/* touch-none: 브라우저 화면 확대 대신 사진만 확대·이동한다. */}
@@ -275,7 +293,7 @@ export function PhotoViewer({ photos, children }: { photos: ViewerPhoto[]; child
 
             {/* 좋아요는 늘 같은 자리에 둔다. 일기가 없는 사진에서도 움직이지 않는다. 데스크톱은 위 버튼 줄과 폭을 맞춘다. */}
             <div
-              className={`mx-auto flex h-[68px] w-full items-center px-4 pb-2 md:h-[76px] md:w-[456px] md:px-0 md:pb-4 ${hasRight ? "justify-between" : "justify-center"}`}
+              className={`mx-auto flex h-[68px] w-full items-center px-4 pb-2 md:h-[76px] md:w-[456px] md:px-0 md:pb-4 ${hasDiary ? "justify-between" : "justify-center"}`}
             >
               <LikeButton kind="photo" id={current.id} tone="dark" />
               {current.diary ? (
@@ -289,19 +307,6 @@ export function PhotoViewer({ photos, children }: { photos: ViewerPhoto[]; child
                   className="inline-flex min-h-12 items-center underline decoration-apricot decoration-2 underline-offset-[7px]"
                 >
                   이날의 일기 보기
-                </Link>
-              ) : marked && current.editable ? (
-                <Link
-                  href={`/photos/edit/${current.id}`}
-                  prefetch={false}
-                  onClick={(event) => {
-                    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
-                    leaving.current = true;
-                    close();
-                  }}
-                  className="inline-flex min-h-12 items-center underline decoration-apricot decoration-2 underline-offset-[7px]"
-                >
-                  사진 수정
                 </Link>
               ) : null}
             </div>
