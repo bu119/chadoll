@@ -26,9 +26,9 @@ export const addedDiarySlugs = ["under-the-table"];
 export const diaryEntries: DiaryEntry[] = [
   {
     slug: "under-the-table",
-    title: "탁자 밑은 다 보인다",
+    title: "모험인 줄 알았는데",
     category: "일상",
-    body: ["소담이, 호두랑 새로운 카페에 갔다. 셋이 나란히 앉아 얌전히 기다렸다. 그런데 누나가 탁자 밑까지 들여다보며 사진을 찍는다. 간식은 탁자 위에 놓는 건데."],
+    body: ["호두, 소담이랑 새로운 카페에 갔다. 모험을 떠나는 줄 알았는데 카페로 쏙 들어가다니, 기분이 별로다. 누나는 호두랑 소담이는 의젓한데 너는 왜 이렇게 분답냐고 한다. 간식이나 많이 주든가. 그래도 호두 누나랑 소담이 누나를 봐서 기분이 좋다."],
     photos: ["gallery-192", "gallery-193", "gallery-191"],
   },
   {
