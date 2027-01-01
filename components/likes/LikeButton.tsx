@@ -5,8 +5,8 @@ import { likeKey, toggleLike, useReactions } from "@/components/likes/reactions"
 import type { LikeKind } from "@/lib/likes-options";
 
 const tones = {
-  /** 일기 끝: 한 줄을 다 쓰는 테두리 버튼. 누르면 honey 바탕에 moss 하트 */
-  light: { button: "btn-line w-full aria-pressed:bg-honey", heart: "text-ink group-aria-pressed:text-moss", count: "" },
+  /** 일기 끝: 한 줄을 다 쓰는 테두리 버튼. 눌러도 바탕은 그대로 두고 하트만 moss 로 채운다 */
+  light: { button: "btn-line w-full", heart: "text-ink group-aria-pressed:text-moss", count: "" },
   /** 사진 크게 보기(ink 바탕): 사진보다 튀지 않게 테두리 없이 둔다. */
   dark: {
     button: "press -ml-2 inline-flex min-h-12 items-center gap-2.5 rounded-full px-2 focus-visible:outline-apricot",
