@@ -225,6 +225,7 @@ export const photoScenes: PhotoScene[] = [
       { id: "gallery-161", alt: "하얀 털옷을 입고 잔디밭에 앉아 하늘을 올려다보는 차돌이" },
       { id: "gallery-162", alt: "노을빛을 받으며 하얀 털옷을 입고 옆을 바라보는 차돌이 얼굴", focus: "top" },
       { id: "gallery-165", alt: "체크무늬 손수건에 빨간 리본을 매고 잔디밭에서 활짝 웃는 차돌이", focus: "top" },
+      { id: "gallery-195", alt: "곰돌이 귀가 달린 회색 털옷을 입고 잔디밭에 앉아 올려다보는 차돌이" },
       { id: "gallery-70", alt: "단풍잎 장식 사이에서 고개를 갸웃하며 웃는 차돌이" },
       { id: "gallery-37", alt: "크리스마스트리 앞 하얀 러그에 앉은 차돌이" },
       { id: "gallery-95", alt: "크리스마스트리 앞 하얀 털 러그에 엎드려 활짝 웃는 차돌이" },
@@ -235,7 +236,6 @@ export const photoScenes: PhotoScene[] = [
       { id: "gallery-105", alt: "분홍 꽃벽 앞에서 노란 하네스를 하고 정면을 보는 차돌이" },
       { id: "gallery-33", alt: "초록 리본을 달고 초록 옷을 입은 채 웃는 차돌이" },
       { id: "gallery-32", alt: "초록 리본을 양쪽에 달고 웃는 차돌이 옆얼굴" },
-      { id: "gallery-195", alt: "곰돌이 귀가 달린 회색 털옷을 입고 잔디밭에 앉아 올려다보는 차돌이" },
     ],
   },
   {
