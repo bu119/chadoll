@@ -250,7 +250,8 @@ export const PHOTOS = {
   "gallery-189": 229, // 더 가까이
   // 2026-12-28 새로운 카페에서 호두·소담이와
   "gallery-190": 230, // 친구들: 소개의 호두 사진
-  "gallery-191": { n: 232, crop: { left: 0, top: 0.13, width: 1, height: 0.7 }, out: { width: 1200, height: 630 } }, // 친구들: 셋이 나란히 앉은 가로 사진. 양옆을 자르지 않는다
+  "gallery-191": { n: 232, crop: { left: 0, top: 0.05, width: 1, height: 0.8889 }, out: { width: 1800, height: 1200 } }, // 친구들: 셋이 나란히 앉은 가로 사진. 양옆을 자르지 않는다
   "gallery-192": 231, // 친구들: 탁자 밑으로 보이는 셋
-  "gallery-193": { n: 233, crop: { left: 0.56, top: 0.1, width: 0.3825, height: 0.68 } }, // 카페: 가로 원본에서 혀를 날름하는 차돌이만
+  "gallery-193": { n: 233, crop: { left: 0, top: 0.03, width: 1, height: 0.8889 }, out: { width: 1800, height: 1200 } }, // 친구들: 셋이 나란히, 혀를 날름하는 차돌이
+  "gallery-194": 234, // 친구들: 호두 옆에서 딴 데를 보는 차돌이
 };
