@@ -14,7 +14,7 @@ export async function RecentGuests() {
           한마디 남기기
         </Link>
       </div>
-      <div className="max-md:mt-6 md:col-span-7">
+      <div className="max-md:mt-1 md:col-span-7">
         {entries.length > 0 ? (
           <ul className="divide-y divide-apricot border-y border-apricot">
             {entries.map(({ id, nickname, message }) => (

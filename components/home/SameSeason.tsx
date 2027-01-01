@@ -17,8 +17,8 @@ export async function SameSeason() {
 
   return (
     <section className="mt-24 md:mt-44">
-      {/* 더 보기 링크가 있는 다른 구역과 제목 아래 간격을 맞춘다. */}
-      <div className="wrap pb-6 md:pb-5">
+      {/* 오른쪽에 더 보기 링크가 없어 같은 간격도 넓어 보인다. 눈에 비슷하게 보이도록 다른 구역보다 조금 좁게 둔다. */}
+      <div className="wrap pb-1">
         <SectionHead title={TITLE} />
       </div>
       <PhotoViewer photos={photos.map((photo) => ({ ...photo, set: TITLE, diary: diaries.get(photo.id) }))}>
