@@ -1,17 +1,20 @@
 "use client";
 
 import { useId } from "react";
-import type { GuestInput } from "@/lib/guestbook";
+import type { GuestInput } from "@/lib/guest";
 import { MAX_MESSAGE, MAX_NICKNAME } from "@/lib/guestbook-options";
 
 /** 일기 쓰기·로그인의 칸과 같은 모양 */
 const field = "min-h-14 w-full min-w-0 rounded-xl border border-shade bg-paper px-4 placeholder:text-shade";
 
 /** 다른 게시판처럼 닉네임을 먼저, 한마디를 그 아래에 적는다. 글자 수는 거의 다 찼을 때만 보여준다. 새로 쓸 때와 고칠 때 같이 쓴다. */
-export function GuestFields({ value, onChange, autoFocus = false }: {
+export function GuestFields({ value, onChange, placeholder, autoFocus }: {
   value: GuestInput;
   onChange: (value: GuestInput) => void;
-  autoFocus?: boolean;
+  /** 한마디 칸의 보기 글 */
+  placeholder?: string;
+  /** 열자마자 바로 쓸 칸 */
+  autoFocus?: "nickname" | "message";
 }) {
   const id = useId();
 
@@ -24,6 +27,7 @@ export function GuestFields({ value, onChange, autoFocus = false }: {
         id={`${id}-nickname`}
         required
         maxLength={MAX_NICKNAME}
+        autoFocus={autoFocus === "nickname"}
         autoComplete="nickname"
         value={value.nickname}
         onChange={(event) => onChange({ ...value, nickname: event.target.value })}
@@ -42,10 +46,10 @@ export function GuestFields({ value, onChange, autoFocus = false }: {
       <textarea
         id={`${id}-message`}
         required
-        autoFocus={autoFocus}
+        autoFocus={autoFocus === "message"}
         maxLength={MAX_MESSAGE}
         rows={3}
-        placeholder="차돌아, 오늘 산책은 어땠어?"
+        placeholder={placeholder}
         value={value.message}
         onChange={(event) => onChange({ ...value, message: event.target.value })}
         className={`${field} mt-2 block resize-none py-3`}

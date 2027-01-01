@@ -74,8 +74,35 @@ if (!url) {
         created_at timestamptz not null default now(),
         updated_at timestamptz not null default now()
       )`,
-    // 도배를 막으려고 하루 동안만 두는 기록. 글과 이어지지 않는다.
+    // 일기에 남긴 말과 좋아요. 일기나 사진이 사라지면 함께 지워진다.
+    sql`
+      create table if not exists diary_comments (
+        id bigint generated always as identity primary key,
+        diary_slug text not null references diaries (slug) on update cascade on delete cascade,
+        nickname text not null check (char_length(nickname) between 1 and 12),
+        message text not null check (char_length(message) between 1 and 200),
+        owner_hash text not null,
+        created_at timestamptz not null default now(),
+        updated_at timestamptz not null default now()
+      )`,
+    sql`create index if not exists diary_comments_diary_slug_idx on diary_comments (diary_slug)`,
+    sql`
+      create table if not exists diary_likes (
+        diary_slug text not null references diaries (slug) on update cascade on delete cascade,
+        owner_hash text not null,
+        created_at timestamptz not null default now(),
+        primary key (diary_slug, owner_hash)
+      )`,
+    sql`
+      create table if not exists photo_likes (
+        photo_id text not null references photos (id) on update cascade on delete cascade,
+        owner_hash text not null,
+        created_at timestamptz not null default now(),
+        primary key (photo_id, owner_hash)
+      )`,
+    // 도배를 막으려고 하루 동안만 두는 기록. 글과 이어지지 않는다. kind 는 guestbook · comment · like 로, 따로 센다.
     sql`create table if not exists guestbook_attempts (ip_hash text not null, at timestamptz not null default now())`,
+    sql`alter table guestbook_attempts add column if not exists kind text not null default 'guestbook'`,
     sql`delete from guestbook_attempts where at < now() - interval '1 day'`,
     sql`
       insert into photos (id, src, alt, width, height, focus, taken, scene)

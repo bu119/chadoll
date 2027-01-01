@@ -12,6 +12,7 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
+import { LikeButton } from "@/components/likes/LikeButton";
 import { usePinchZoom } from "@/components/photos/usePinchZoom";
 import { photoShape } from "@/components/ui/Photo";
 import { getAgeLabel, getMonthLabel } from "@/lib/date";
@@ -198,7 +199,7 @@ export function PhotoViewer({ photos, children }: { photos: ViewerPhoto[]; child
 
   const prev = at(-1);
   const next = at(1);
-  /** 일기로 이어지는 사진이 하나라도 있는지. 없으면(일기 한 편 등) 링크 자리를 두지 않는다. */
+  /** 일기로 이어지는 사진이 하나라도 있는지. 없으면(일기 한 편 등) 좋아요를 가운데에 둔다. */
   const hasDiary = photos.some((item) => item.diary);
 
   return (
@@ -270,8 +271,11 @@ export function PhotoViewer({ photos, children }: { photos: ViewerPhoto[]; child
               </button>
             </div>
 
-            {/* 일기가 없는 사진에서도 자리를 비워 두어서, 넘길 때 사진과 버튼이 움직이지 않는다. */}
-            <div className={`flex justify-center pb-4 md:pb-6 ${hasDiary ? "h-16 md:h-[72px]" : ""}`}>
+            {/* 좋아요는 늘 같은 자리에 둔다. 일기가 없는 사진에서도 움직이지 않는다. 데스크톱은 위 버튼 줄과 폭을 맞춘다. */}
+            <div
+              className={`mx-auto flex h-[68px] w-full items-center px-4 pb-2 md:h-[76px] md:w-[456px] md:px-0 md:pb-4 ${hasDiary ? "justify-between" : "justify-center"}`}
+            >
+              <LikeButton kind="photo" id={current.id} tone="dark" />
               {current.diary ? (
                 <Link
                   href={`/diaries/${current.diary.slug}`}

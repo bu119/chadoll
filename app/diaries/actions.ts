@@ -21,6 +21,9 @@ const fail = (error: unknown, message: string, loginMessage = LOGIN_ENDED) => {
 function refresh() {
   updateTag("diaries");
   updateTag("photos");
+  // 일기나 사진이 사라지면 좋아요와 남긴 말도 함께 사라진다.
+  updateTag("likes");
+  updateTag("comments");
   revalidatePath("/", "layout");
 }
 

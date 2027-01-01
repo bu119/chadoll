@@ -5,9 +5,12 @@ import { notFound } from "next/navigation";
 import { PhotoButton, PhotoViewer } from "@/components/photos/PhotoViewer";
 import { AdminButtons } from "@/components/diaries/AdminButtons";
 import { BackToList } from "@/components/diaries/BackToList";
+import { DiaryComments } from "@/components/diaries/DiaryComments";
 import { ShareButton } from "@/components/diaries/ShareButton";
+import { LikeButton } from "@/components/likes/LikeButton";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { photoShape } from "@/components/ui/Photo";
+import { getComments } from "@/lib/comments";
 import { getAgeLabel, getMonthLabel } from "@/lib/date";
 import { getDiaries, getDiary, getNeighborDiaries, type Diary } from "@/lib/diary";
 import { getDiaryShareImage, getThumb, isFilePhoto, isWide } from "@/lib/gallery";
@@ -19,7 +22,9 @@ import { getDiaryData } from "@/lib/structured-data";
 export const instant = false;
 
 export async function generateStaticParams() {
-  return (await getDiaries()).map((diary) => ({ slug: diary.slug }));
+  // Next 는 첫 주소를 본보기로 삼아 그때 읽은 글을 배포에 함께 담아 둔다. 그래서 말이 새로 달린 뒤 첫 방문에 옛 모습이 한 번 나올 수 있다.
+  // 사람들이 가장 많이 보는 새 일기가 본보기가 되지 않게, 가장 오래된 일기를 앞에 둔다.
+  return (await getDiaries()).toReversed().map((diary) => ({ slug: diary.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/diaries/[slug]">): Promise<Metadata> {
@@ -64,6 +69,7 @@ export default async function DiaryPage({ params }: PageProps<"/diaries/[slug]">
   const [cover, ...others] = diary.photos;
   const tall = others.filter((photo) => !isWide(photo));
   const { older, newer } = await getNeighborDiaries(slug);
+  const comments = await getComments(slug);
   const instagram = getInstagramFor(diary.category);
 
   return (
@@ -97,14 +103,18 @@ export default async function DiaryPage({ params }: PageProps<"/diaries/[slug]">
             ))}
           </div>
           <div className="max-md:order-5">
-            <div className="flex flex-wrap gap-2.5 md:mt-7">
+            <div className="flex flex-wrap gap-2.5 md:mt-7 md:max-w-[23rem]">
+              {/* 다 읽고 나서 가장 먼저 누르게 맨 위 한 줄을 다 쓴다. */}
+              <div className="w-full">
+                <LikeButton kind="diary" id={slug} tone="light" />
+              </div>
               <ShareButton title={diary.title} />
               {instagram ? (
                 <a
                   href={instagram.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-line max-md:flex-1 max-md:px-2.5"
+                  className="btn-line flex-1 px-2.5"
                 >
                   {instagram.label} 보기<span className="sr-only"> (새 탭에서 열림)</span>
                 </a>
@@ -138,7 +148,9 @@ export default async function DiaryPage({ params }: PageProps<"/diaries/[slug]">
         </div>
       </article>
 
-      <nav aria-label="다른 일기" className="wrap mt-20 grid md:mt-32 md:grid-cols-2 md:gap-6">
+      <DiaryComments slug={slug} comments={comments} />
+
+      <nav aria-label="다른 일기" className="wrap mt-20 grid md:mt-28 md:grid-cols-2 md:gap-6">
         {older ? <NeighborLink diary={older} label="이전 일기" /> : null}
         {newer ? <NeighborLink diary={newer} label="다음 일기" /> : null}
       </nav>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef } from "react";
-import type { GuestEntry } from "@/lib/guestbook";
+import type { GuestEntry } from "@/lib/guest";
 
 type DeleteDialogProps = {
   entry: GuestEntry;

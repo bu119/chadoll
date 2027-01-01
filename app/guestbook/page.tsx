@@ -1,7 +1,9 @@
+import { addGuestEntryAction, deleteGuestEntryAction, editGuestEntryAction } from "@/app/guestbook/actions";
 import { GuestForm } from "@/components/guestbook/GuestForm";
 import { GuestList } from "@/components/guestbook/GuestList";
 import { PageTitle } from "@/components/ui/PageTitle";
 import { Photo } from "@/components/ui/Photo";
+import { ToTop } from "@/components/ui/ToTop";
 import { getPhoto } from "@/lib/gallery";
 import { getGuestEntries, getGuestRights } from "@/lib/guestbook";
 import { pageMetadata } from "@/lib/metadata";
@@ -33,10 +35,23 @@ export default async function GuestbookPage() {
         />
       </div>
       <div className="md:col-span-6 md:col-start-7 lg:col-span-7 lg:col-start-6">
-        <GuestForm />
-        <div className="mt-12">
-          <GuestList entries={entries} rights={rights} />
-        </div>
+        {/* 글 쓰는 칸은 늘 펼쳐 두어, 들어오자마자 바로 쓸 수 있게 한다. */}
+        <GuestForm add={addGuestEntryAction} placeholder="차돌아, 오늘 산책은 어땠어?" />
+        <section className="mt-12">
+          {/* 버튼 아래 글이 이어지는 것만으로 알 수 있어 제목은 화면 읽기 프로그램에만 들려준다. */}
+          <h2 id="guests" tabIndex={-1} className="sr-only">
+            다녀간 친구들
+          </h2>
+          <GuestList
+            entries={entries}
+            rights={rights}
+            edit={editGuestEntryAction}
+            remove={deleteGuestEntryAction}
+            titleId="guests"
+            emptyText="아직 남긴 글이 없어요. 첫 번째로 인사해 주세요."
+          />
+          <ToTop />
+        </section>
       </div>
     </div>
   );
