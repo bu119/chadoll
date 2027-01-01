@@ -242,7 +242,7 @@ p {
   @apply press inline-flex min-h-14 items-center justify-center gap-2.5 whitespace-nowrap rounded-full border-[1.5px] border-moss px-7 font-semibold text-ink hover:bg-honey;
 }
 
-/* 글 옆에 조용히 두는 작은 버튼(일기의 수정·삭제). 보이는 높이는 36px, 누르는 자리는 위아래로 넓혀 48px 이다. */
+/* 글 옆에 조용히 두는 작은 버튼(일기의 수정, 방명록의 수정·삭제). 보이는 높이는 36px, 누르는 자리는 위아래로 넓혀 48px 이다. */
 @utility btn-small {
   @apply press relative inline-flex h-9 items-center justify-center whitespace-nowrap rounded-full border border-moss px-3.5 text-base font-semibold before:absolute before:-inset-x-1 before:-inset-y-1.5 hover:bg-honey;
 }

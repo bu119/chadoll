@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { DeleteDiary } from "@/components/diaries/DeleteDiary";
 import { DiaryForm } from "@/components/diaries/DiaryForm";
 import { LoginForm } from "@/components/login/LoginForm";
 import { BackLink } from "@/components/ui/BackLink";
 import { isAdmin, isLoginReady } from "@/lib/auth";
+import { getMonthLabel } from "@/lib/date";
 import { getDiaryDraft } from "@/lib/upload";
 
 // 보호자가 일기를 고치는 곳. 로그인하면 일기 한 편 위의 "수정" 버튼으로 들어온다. 검색에는 나오지 않는다.
@@ -28,6 +30,14 @@ async function Desk({ params }: Pick<EditPageProps, "params">) {
       <BackLink href={`/diaries/${slug}`}>일기로 돌아가기</BackLink>
       {/* Next 는 떠난 화면의 상태를 남겨 둔다. 저장한 뒤 다시 들어오면 저장된 글로 새로 시작한다. */}
       <DiaryForm key={draft.updatedAt} draft={draft} />
+      <DeleteDiary
+        slug={slug}
+        title={draft.title}
+        date={draft.taken ? getMonthLabel(draft.taken.slice(0, 7)) : ""}
+        cover={draft.photos[0].src}
+        photoCount={draft.photos.length}
+        canDeletePhotos={!draft.textOnly}
+      />
     </>
   );
 }
