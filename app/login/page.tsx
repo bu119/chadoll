@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { logoutAction } from "@/app/login/actions";
+import { Inbox } from "@/components/login/Inbox";
 import { LoginForm } from "@/components/login/LoginForm";
 import { isAdmin, isLoginReady } from "@/lib/auth";
+import { getInbox } from "@/lib/inbox";
 
 // 보호자가 로그인하고 로그아웃하는 곳. 메뉴와 검색에는 나오지 않는다.
 export const metadata: Metadata = {
@@ -25,7 +27,8 @@ async function Door() {
           방명록 보기
         </Link>
       </div>
-      <form action={logoutAction} className="mt-5">
+      <Inbox entries={await getInbox()} />
+      <form action={logoutAction} className="mt-7">
         <button type="submit" className="inline-flex min-h-12 items-center font-semibold underline-moss">
           로그아웃
         </button>
