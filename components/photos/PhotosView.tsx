@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AddPhotosLink } from "@/components/photos/AddPhotosLink";
+import { AdminLink } from "@/components/login/AdminLink";
 import { AgeCards } from "@/components/photos/AgeCards";
 import { PhotoGrid } from "@/components/photos/PhotoGrid";
 import { PhotoViewer, type ViewerPhoto } from "@/components/photos/PhotoViewer";
@@ -108,7 +108,7 @@ export async function PhotosView(props: PhotosViewProps) {
         <PageTitle title="차돌이의 순간들">사진 {count}장을 모았어요. 누르면 크게 보여요.</PageTitle>
         <div className="flex items-center justify-between gap-3">
           <ViewSwitch byAge={byAge} />
-          <AddPhotosLink />
+          <AdminLink href="/photos/new">사진 올리기</AdminLink>
         </div>
       </div>
 

@@ -126,7 +126,7 @@ public/images/        home/ og/ snow/
 - 일기는 Neon(Postgres)의 `diaries` 표에 둔다. `npm run build` 앞에 `scripts/setup-db.mjs`가 표를 만들고, 일기 표가 비어 있을 때만 `content/diary.ts`를 옮긴다. 그 뒤로는 저장소의 글이 기준이다. 사진 정보는 `photos` 표에 두고, 처음 사진(`content/photos.ts`)과 그 사진의 일기 안 순서(`content/diary.ts`의 `photos`, 첫 사진이 대표 사진)는 배포할 때마다 파일에 맞춘다. 분류는 표에서도 네 가지만 받는다. 표의 모양을 바꾸면 이미 있는 표에도 맞게 이 스크립트에 적는다. 파일로 더하는 일기는 `content/diary.ts`에 적고 `addedDiarySlugs`에도 넣으면 배포할 때 저장소에 한 번만 들어간다(넣은 기록은 `added_diaries` 표). `DATABASE_URL`이 없으면 파일을 그대로 읽는다.
 - 저장소는 Vercel에 연결한 `chadoll-db`(워싱턴 iad1, 무료)다. 미리보기 배포는 실제 저장소의 복사본(Neon branch)을 쓰고, 운영만 실제 저장소를 쓴다. `DATABASE_URL`은 Vercel이 넣어 주며 저장소(git)에 적지 않는다.
 - 일기는 `"diaries"` 태그로 캐시한다. 저장·수정·삭제한 뒤에는 이 태그를 새로 고친다.
-- 새 일기는 `/diaries/new`에서 올린다. 고치는 화면은 `/diaries/[slug]/edit`에 둔다. 날짜는 첫 사진을 찍은 달이다. 올린 사진은 Vercel Blob에 두고, 공유 사진은 올릴 때 저절로 만든다.
+- 새 일기는 `/diaries/new`에서 올린다. 로그인한 보호자에게는 목록의 "가장 최근 일기" 옆에도 "일기 쓰기"가 보인다(`AdminLink`, 사진첩의 "사진 올리기"와 같은 버튼). 고치는 화면은 `/diaries/[slug]/edit`에 둔다. 날짜는 첫 사진을 찍은 달이다. 올린 사진은 Vercel Blob에 두고, 공유 사진은 올릴 때 저절로 만든다.
 - 로그인한 보호자에게만 일기 한 편 오른쪽 위에 "수정", "삭제" 버튼이 보인다. 삭제는 한 번 더 묻는 창(`DeleteDiary`)을 거친다.
   - 일기에서 빠지는 사진은 "사진 보관"(사진첩에 둔다, 먼저 골라져 있다)과 "사진 삭제" 중에 고른다.
   - 처음부터 있던 일기는 사진과 날짜가 파일 기준이라 제목·글·분류만 고치고, 삭제해도 사진은 사진첩에 남는다.
