@@ -32,14 +32,9 @@ async function Door() {
         </form>
       </div>
       <p className="mt-2.5 text-shade">오늘은 차돌이의 어떤 하루를 남길까요?</p>
-      <div className="mt-7 grid gap-3">
-        <Link href="/diaries/new" className="btn">
-          일기 쓰기
-        </Link>
-        <Link href="/guestbook" className="btn-line">
-          방명록 보기
-        </Link>
-      </div>
+      <Link href="/diaries/new" className="btn mt-7 w-full">
+        일기 쓰기
+      </Link>
       <Inbox entries={entries} />
     </>
   );
