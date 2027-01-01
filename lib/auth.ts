@@ -3,7 +3,7 @@ import { cookies, headers } from "next/headers";
 import { getDb } from "@/lib/db";
 import { ADMIN_MARK } from "@/lib/upload-options";
 
-// 누나만 쓰는 로그인. 비밀번호는 Vercel 환경 변수 ADMIN_PASSWORD 에 두고, 로그인한 기기는 sessions 표에 남긴다.
+// 보호자 로그인. 비밀번호는 Vercel 환경 변수 ADMIN_PASSWORD 에 두고, 로그인한 기기는 sessions 표에 남긴다.
 
 const COOKIE = "nuna-key";
 const DAYS = 30;
@@ -81,4 +81,20 @@ export async function logIn(input: string): Promise<"ok" | "wrong" | "wait"> {
   store.set(COOKIE, token, { ...options, httpOnly: true });
   store.set(ADMIN_MARK, "1", options);
   return "ok";
+}
+
+/** 이 기기에서만 로그아웃한다. 저장소에서 지우지 못해도 기기의 열쇠는 없앤다. */
+export async function logOut(): Promise<void> {
+  const store = await cookies();
+  const token = store.get(COOKIE)?.value;
+  store.delete(COOKIE);
+  store.delete(ADMIN_MARK);
+  const sql = getDb();
+  const password = getPassword();
+  if (!token || !sql || !password) return;
+  try {
+    await sql`delete from sessions where token_hash = ${hash(token + password)}`;
+  } catch (error) {
+    console.error(error);
+  }
 }

@@ -1,0 +1,47 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Suspense } from "react";
+import { logoutAction } from "@/app/login/actions";
+import { LoginForm } from "@/components/login/LoginForm";
+import { isAdmin, isLoginReady } from "@/lib/auth";
+
+// 보호자가 로그인하고 로그아웃하는 곳. 메뉴와 검색에는 나오지 않는다.
+export const metadata: Metadata = {
+  title: "보호자 로그인",
+  robots: { index: false, follow: false },
+};
+
+async function Door() {
+  if (!(await isAdmin())) return <LoginForm ready={isLoginReady()} />;
+  return (
+    <>
+      <h1 className="text-[2.375rem] font-bold leading-tight tracking-[-0.03em]">로그인했어요</h1>
+      <p className="mt-2.5 text-shade">이 기기에서는 일기를 쓰고 고치고, 방명록 글을 삭제할 수 있어요.</p>
+      <div className="mt-7 grid gap-3">
+        <Link href="/diaries/new" className="btn">
+          일기 쓰기
+        </Link>
+        <Link href="/guestbook" className="btn-line">
+          방명록 보기
+        </Link>
+      </div>
+      <form action={logoutAction} className="mt-5">
+        <button type="submit" className="inline-flex min-h-12 items-center font-semibold underline-moss">
+          로그아웃
+        </button>
+      </form>
+    </>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <div className="wrap">
+      <div className="mx-auto max-w-[30rem] pt-9 md:pt-14">
+        <Suspense fallback={<p className="text-shade">잠깐만요.</p>}>
+          <Door />
+        </Suspense>
+      </div>
+    </div>
+  );
+}
