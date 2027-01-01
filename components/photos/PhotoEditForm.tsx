@@ -4,13 +4,14 @@ import Image from "next/image";
 import { unstable_rethrow } from "next/navigation";
 import { useRef, useState, useTransition, type FormEvent } from "react";
 import { deletePhotoAction, updatePhotoAction } from "@/app/photos/actions";
+import { CancelEdit } from "@/components/ui/CancelEdit";
 import { Choice } from "@/components/ui/Choice";
 import { DateField } from "@/components/ui/DateField";
 import type { EditablePhoto } from "@/lib/photo-upload";
 import { uploadTopics } from "@/lib/upload-options";
 
 /** 올린 사진의 주제와 찍은 날을 고치거나 삭제한다. */
-export function PhotoEditForm({ photo }: { photo: EditablePhoto }) {
+export function PhotoEditForm({ photo, backTo }: { photo: EditablePhoto; backTo: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [topic, setTopic] = useState(photo.topic);
   const [taken, setTaken] = useState(photo.taken);
@@ -32,6 +33,12 @@ export function PhotoEditForm({ photo }: { photo: EditablePhoto }) {
   const save = (event: FormEvent) => {
     event.preventDefault();
     run(() => updatePhotoAction(photo.id, { topic, taken }), "저장하지 못했어요. 다시 눌러 주세요.");
+  };
+
+  const reset = () => {
+    setTopic(photo.topic);
+    setTaken(photo.taken);
+    setMessage("");
   };
 
   const close = () => {
@@ -64,9 +71,17 @@ export function PhotoEditForm({ photo }: { photo: EditablePhoto }) {
       <p role="alert" className="mt-6 font-semibold empty:hidden">
         {message}
       </p>
-      <button type="submit" disabled={pending} className="btn mt-8 w-full disabled:opacity-60">
-        {pending ? "저장하는 중" : "저장"}
-      </button>
+      <div className="mt-8 grid grid-cols-2 gap-3">
+        <CancelEdit
+          backTo={backTo}
+          changed={topic !== photo.topic || taken !== photo.taken}
+          disabled={pending}
+          onReset={reset}
+        />
+        <button type="submit" disabled={pending} className="btn px-4 disabled:opacity-60">
+          {pending ? "저장하는 중" : "저장"}
+        </button>
+      </div>
       {/* 잘못 누르지 않게 저장과 떨어뜨리고, 버튼이 아닌 글자로 조용히 둔다. */}
       <p className="mt-5 text-center">
         <button

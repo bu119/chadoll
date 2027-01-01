@@ -4,7 +4,6 @@ import { Suspense } from "react";
 import { DeleteDiary } from "@/components/diaries/DeleteDiary";
 import { DiaryForm } from "@/components/diaries/DiaryForm";
 import { LoginForm } from "@/components/login/LoginForm";
-import { BackLink } from "@/components/ui/BackLink";
 import { isAdmin, isLoginReady } from "@/lib/auth";
 import { getMonthLabel } from "@/lib/date";
 import { getDiaryDraft } from "@/lib/upload";
@@ -27,7 +26,6 @@ async function Desk({ params }: Pick<EditPageProps, "params">) {
   if (!draft) notFound();
   return (
     <>
-      <BackLink href={`/diaries/${slug}`}>일기로 돌아가기</BackLink>
       {/* Next 는 떠난 화면의 상태를 남겨 둔다. 저장한 뒤 다시 들어오면 저장된 글로 새로 시작한다. */}
       <DiaryForm key={draft.updatedAt} draft={draft} />
       <DeleteDiary
@@ -45,7 +43,7 @@ async function Desk({ params }: Pick<EditPageProps, "params">) {
 export default function EditDiaryPage({ params }: EditPageProps) {
   return (
     <div className="wrap">
-      <div className="mx-auto max-w-[30rem] pt-2 md:pt-6">
+      <div className="mx-auto max-w-[30rem] pt-9 md:pt-14">
         <Suspense fallback={<p className="text-shade">잠깐만요.</p>}>
           <Desk params={params} />
         </Suspense>

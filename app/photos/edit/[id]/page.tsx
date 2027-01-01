@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { LoginForm } from "@/components/login/LoginForm";
 import { PhotoEditForm } from "@/components/photos/PhotoEditForm";
-import { BackLink } from "@/components/ui/BackLink";
 import { isAdmin, isLoginReady } from "@/lib/auth";
 import { getEditablePhoto } from "@/lib/photo-upload";
 
@@ -24,17 +23,18 @@ async function Desk({ params }: Pick<EditPageProps, "params">) {
   const photo = await getEditablePhoto(id);
   if (!photo) notFound();
   return (
-    <>
-      <BackLink href={`/photos/${photo.topic}?photo=${id}`}>사진으로 돌아가기</BackLink>
-      <PhotoEditForm key={`${photo.topic}-${photo.taken}`} photo={photo} />
-    </>
+    <PhotoEditForm
+      key={`${photo.topic}-${photo.taken}`}
+      photo={photo}
+      backTo={`/photos/${photo.topic}?photo=${id}`}
+    />
   );
 }
 
 export default function EditPhotoPage({ params }: EditPageProps) {
   return (
     <div className="wrap">
-      <div className="mx-auto max-w-[30rem] pt-2 md:pt-6">
+      <div className="mx-auto max-w-[30rem] pt-9 md:pt-14">
         <Suspense fallback={<p className="text-shade">잠깐만요.</p>}>
           <Desk params={params} />
         </Suspense>
