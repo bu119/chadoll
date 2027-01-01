@@ -3,5 +3,5 @@ export const friends: { name: string; birthYear: number; text: string[]; photo: 
   { name: "소진이", birthYear: 2023, text: ["차돌이보다 몸집이", "훨씬 큰 말괄량이", "여동생이에요."], photo: "gallery-185" },
   { name: "소담이", birthYear: 2022, text: ["차돌이 오빠를 무척", "좋아하는 애교쟁이예요.", "오빠 곁을 지키는", "든든한", "경호원이기도 해요."], photo: "gallery-186" },
   { name: "토리", birthYear: 2021, text: ["차돌이 형아가 나타나면", "전력 질주로 달려오는,", "인사성 밝은", "동생이에요."], photo: "gallery-34" },
-  { name: "호두", birthYear: 2017, text: ["차돌이 형아가 있는 곳엔", "간식이 있다는 걸 아는", "똑똑한 동생이에요.", "간식은 꼭 같이 먹어요."], photo: "gallery-190" },
+  { name: "호두", birthYear: 2017, text: ["혼자일 땐 멀리 떠나는 모험왕,", "형아랑 갈 땐 뒤를 지켜 주는", "착한 의리남이에요."], photo: "gallery-190" },
 ];
