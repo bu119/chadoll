@@ -28,11 +28,12 @@ export async function SameSeason() {
               key={photo.id}
               className="w-[44%] shrink-0 snap-start md:w-[24%] min-[75rem]:w-0 min-[75rem]:flex-1"
             >
-              <p className="mb-2.5 flex flex-col">
-                <span className="font-serif text-2xl leading-tight lining-nums md:text-[28px]">{photo.taken.slice(0, 4)}</span>
-                <span className="text-[18px] text-shade">{getAgeLabel(photo.taken)}</span>
-              </p>
               <PhotoButton photo={photo} crop={photo.crop} sizes="(min-width: 1200px) 260px, (min-width: 860px) 36vw, 66vw" className="aspect-[3/4]" />
+              {/* 좁은 칸에서도 한 줄에 들어오게 아기 때는 "생후"를 뺀다. */}
+              <p className="mt-2 flex items-baseline gap-x-1.5 whitespace-nowrap">
+                <span className="font-serif text-[22px] leading-tight lining-nums">{photo.taken.slice(0, 4)}</span>
+                <span className="text-[18px] text-shade">{getAgeLabel(photo.taken).replace("생후 ", "")}</span>
+              </p>
             </li>
           ))}
         </ol>
