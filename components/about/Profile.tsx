@@ -1,4 +1,5 @@
 import { AgeText } from "@/components/home/AgeText";
+import { Phrases } from "@/components/ui/Phrases";
 import { Photo } from "@/components/ui/Photo";
 import { profilePhoto } from "@/lib/gallery";
 import { chadol } from "@/lib/site";
@@ -21,8 +22,8 @@ export async function Profile() {
       ),
     },
     { label: "가족이 된 날", value: `${adopted.year}년 ${adopted.month}월 ${adopted.day}일` },
-    { label: "좋아하는 것", value: chadol.likes.join(", ") },
-    { label: "싫어하는 것", value: `${chadol.dislikes.join(", ")}. ${chadol.dislikesNote}` },
+    { label: "좋아하는 것", value: <Phrases phrases={chadol.likes.map((like, i) => (i < chadol.likes.length - 1 ? `${like},` : like))} /> },
+    { label: "싫어하는 것", value: <Phrases phrases={chadol.dislikes} /> },
   ];
 
   return (
@@ -37,7 +38,7 @@ export async function Profile() {
       <div className="md:self-end">
         <h1 className="text-[clamp(2.375rem,4.6vw,4rem)] font-bold leading-tight tracking-[-0.03em]">차돌이는요</h1>
         <p className="mt-3.5 max-w-[21em] text-[21px] md:text-2xl md:leading-relaxed">
-          {chadol.personality} {chadol.temper}
+          <Phrases phrases={[chadol.personality, chadol.temper]} />
         </p>
       </div>
       <dl className="grid grid-cols-[auto_1fr] content-start gap-x-6 gap-y-3 max-md:order-3 md:gap-x-10 md:gap-y-3.5">

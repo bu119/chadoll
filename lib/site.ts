@@ -36,13 +36,12 @@ export const chadol = {
   /** 우리 집에 온 날 (YYYY-MM-DD) */
   adoptedOn: "2014-07-24",
   /** 소개 첫 문장. 홈 표지의 "동네에서는 신사로 통해요"와 겹치지 않게 쓴다. */
-  personality: "온순하고 산책을 잘하는, 의젓한 강아지예요.",
+  personality: "온순하고 의젓한 강아지예요.",
   /** 성격 밑에 붙는 한 줄 */
-  temper: "조용히, 천천히 다가오는 친구를 좋아해요.",
+  temper: "조용히 천천히 다가오는 친구를 좋아해요.",
   likes: ["간식", "산책", "새로운 곳 탐험", "카페에서 쉬기"],
-  dislikes: ["우당탕탕 뛰면서 까부는 강아지"],
-  /** 싫어하는 것 옆에 작게 붙는 말. 강아지 대신 견주에게 따지는 신사다. */
-  dislikesNote: "그럴 땐 견주에게 한마디 해요.",
+  /** 줄이 넘어가도 되는 자리에서 나눠 적는다. 강아지 대신 견주에게 따지는 신사다. */
+  dislikes: ["우당탕탕 뛰면서", "까부는 강아지.", "그럴 땐 견주에게", "한마디 해요."],
 } as const;
 
 export type TraitId = "snack" | "adventure" | "cafe" | "cat" | "smart";
@@ -50,7 +49,7 @@ export type TraitId = "snack" | "adventure" | "cafe" | "cat" | "smart";
 export type Trait = {
   id: TraitId;
   title: string;
-  /** /about 에 쓰는 이야기. 좁은 휴대폰에서 말이 어색하게 끊기지 않게, 줄이 넘어가도 되는 자리에서 나눠 적는다. */
+  /** /about 에 쓰는 이야기. 말이 어색하게 끊기지 않게, 줄이 넘어가도 되는 자리에서 나눠 적는다. */
   text: string[];
 };
 
@@ -76,7 +75,7 @@ export function getTraits(): Trait[] {
     {
       id: "cat",
       title: "고양이 같은 도도함",
-      text: ["낯선 사람은", "본체만체해도,", "간식 앞에서는", "스르르 녹아요."],
+      text: ["낯선 사람을", "본체만체하다가도,", "간식 앞에서는", "스르르 녹아요."],
     },
     {
       id: "smart",
