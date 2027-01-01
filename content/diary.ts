@@ -16,8 +16,21 @@ export type DiaryEntry = {
   photos: string[];
 };
 
+/**
+ * 저장소를 쓰기 시작한 뒤에 파일로 더한 일기. 배포할 때 저장소에 한 번만 넣고, 그 뒤로는 저장소의 글이 기준이다.
+ * 여기에 적은 일기는 아래 diaryEntries 와 content/og-images.json 에도 있어야 한다.
+ */
+export const addedDiarySlugs = ["under-the-table"];
+
 /** 새 일기를 맨 위에 넣는다. */
 export const diaryEntries: DiaryEntry[] = [
+  {
+    slug: "under-the-table",
+    title: "모험인 줄 알았는데",
+    category: "일상",
+    body: ["호두, 소담이랑 새 카페에 갔다. 모험을 떠나는 줄 알았는데 카페로 쏙 들어가다니, 별로다. 귀가 일자인 걸 보니 소담이도 기분이 나쁜가 보다. 누나는 호두랑 소담이는 의젓한데 너는 왜 이렇게 분답냐고 한다. 간식이나 많이 주든가. 그래도 호두 누나, 소담이 누나를 봐서 좋다."],
+    photos: ["gallery-191", "gallery-193", "gallery-194", "gallery-192"],
+  },
   {
     slug: "tree-cushion",
     title: "여기 내 자린데",

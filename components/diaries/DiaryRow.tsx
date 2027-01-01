@@ -3,11 +3,12 @@ import Link from "next/link";
 import { photoShape } from "@/components/ui/Photo";
 import { getMonthLabel, getTakenDate } from "@/lib/date";
 import type { Diary } from "@/lib/diary";
+import { getThumb } from "@/lib/gallery";
 
 /** 목록의 일기 한 줄. 글이 먼저 읽히게 사진은 작게 두고, 사진 윗선은 제목 글자 윗선에 맞춘다. 목록에서는 해가 위 제목에 있어 달만 적는다.
  * home 은 홈 "요즘 차돌이"의 옆자리에 맞춘 작은 모습이고, 위에 해 제목이 없어 해까지 적는다. */
 export function DiaryRow({ diary, home = false }: { diary: Diary; home?: boolean }) {
-  const [cover] = diary.photos;
+  const cover = getThumb(diary.photos);
   return (
     <Link
       href={`/diaries/${diary.slug}`}

@@ -52,16 +52,20 @@ export type GalleryScene = {
 /** 전체 보기에서 주제를 놓는 방식 (components/photos/TopicPreview.tsx) */
 export type GroupLayout = "lead-left" | "lead-right" | "row";
 
-const size = { width: 1200, height: 1600 };
 
 /** 파일 이름은 scripts/resize-photos.mjs 의 표와 같아야 한다. */
-function photo(file: string, alt: string, { focus }: { focus?: Photo["focus"] } = {}): Photo {
+function photo(
+  file: string,
+  alt: string,
+  { focus, width = 1200, height = 1600 }: Partial<Pick<Photo, "focus" | "width" | "height">> = {},
+): Photo {
   const taken = takenDates[file];
   return {
     id: file,
     src: `/images/home/${file}.jpg`,
     alt,
-    ...size,
+    width,
+    height,
     ...(taken ? { taken } : {}),
     ...(focus ? { focus } : {}),
   };
@@ -69,6 +73,12 @@ function photo(file: string, alt: string, { focus }: { focus?: Photo["focus"] } 
 
 /** 홈페이지에 처음부터 있던 사진. 파일(content/photos.ts)이 기준이라 화면에서 바꾸거나 지우지 않는다. */
 export const isFilePhoto = ({ src }: { src: string }) => src.startsWith("/images/");
+
+/** 가로 사진인지. 여럿이 나란히 나온 사진이 많아, 세로 칸에 맞춰 자르지 않고 넓게 보여준다. */
+export const isWide = ({ width, height }: Pick<Photo, "width" | "height">) => width > height;
+
+/** 목록의 작은 정사각형 칸에 넣을 사진. 가로 사진은 양옆이 잘리므로 세로 사진을 먼저 고른다. */
+export const getThumb = (photos: Photo[]): Photo => photos.find((item) => !isWide(item)) ?? photos[0];
 
 /** 표지 사진 */
 export const heroPhoto: Photo = photo("main", "복슬복슬한 털을 뽐내며 정면을 보고 활짝 웃는 차돌이");
@@ -98,7 +108,7 @@ export const farewellPhoto: Photo = {
 const fileScenes: GalleryScene[] = photoScenes.map((scene) => ({
   id: scene.id as SceneId,
   title: scene.title,
-  photos: scene.photos.map(({ id, alt, focus }) => photo(id, alt, { focus })),
+  photos: scene.photos.map(({ id, alt, ...options }) => photo(id, alt, options)),
 }));
 
 /** 장면마다 사진을 담아 돌려준다. 저장소를 연결했으면 올린 사진까지 함께 나온다. "photos" 태그로 새로 읽는다. */

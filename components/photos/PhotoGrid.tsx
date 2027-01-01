@@ -1,7 +1,7 @@
 import { PhotoButton } from "@/components/photos/PhotoViewer";
 import { Count } from "@/components/photos/TopicPreview";
 import { SectionHead } from "@/components/ui/SectionHead";
-import type { Photo } from "@/lib/gallery";
+import { isWide, type Photo } from "@/lib/gallery";
 
 type PhotoGridProps = {
   title: string;
@@ -29,14 +29,19 @@ export function PhotoGrid({ title, sections }: PhotoGridProps) {
                 {section.title} <Count n={section.photos.length} />
               </h3>
             ) : null}
-            <div className="grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-3.5">
+            {/* 가로 사진은 두 칸을 쓴다. 휴대폰은 한 줄 전체라 원본 비율 그대로, 데스크톱은 옆 사진과 높이를 맞춘다. */}
+            <div className="grid grid-flow-dense grid-cols-2 gap-2 md:grid-cols-4 md:gap-3.5">
               {section.photos.map((photo, i) => (
                 <PhotoButton
                   key={photo.id}
                   photo={photo}
                   preload={s === 0 && i < 2}
-                  sizes="(min-width: 1376px) 318px, (min-width: 860px) 25vw, 50vw"
-                  className="aspect-[3/4]"
+                  sizes={
+                    isWide(photo)
+                      ? "(min-width: 1376px) 650px, (min-width: 860px) 50vw, 100vw"
+                      : "(min-width: 1376px) 318px, (min-width: 860px) 25vw, 50vw"
+                  }
+                  className={isWide(photo) ? "col-span-2 aspect-(--ratio) md:aspect-[1.54]" : "aspect-[3/4]"}
                 />
               ))}
             </div>

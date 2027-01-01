@@ -1,10 +1,11 @@
 // 저장소(Neon)에 표를 만들고 홈페이지에 처음부터 있던 사진과 일기를 옮긴다. npm run build 앞에 저절로 실행된다.
 // 일기는 비어 있을 때만 옮긴다. 그 뒤로는 저장소의 글이 기준이라, 휴대폰에서 쓴 글을 파일이 덮지 않는다.
+// 나중에 파일로 더한 일기(addedDiarySlugs)는 한 번만 넣는다. 고치거나 지운 뒤에 배포해도 되돌아오지 않는다.
 // 처음 사진(content/photos.ts)의 설명·장면·찍은 달은 파일이 기준이라 배포할 때마다 맞춘다.
 // 저장소를 연결하지 않았으면(DATABASE_URL 없음) 건너뛴다.
 import { readFile } from "node:fs/promises";
 import { neon } from "@neondatabase/serverless";
-import { diaryEntries } from "../content/diary.ts";
+import { addedDiarySlugs, diaryEntries } from "../content/diary.ts";
 import { photoScenes } from "../content/photos.ts";
 
 const url = process.env.DATABASE_URL_UNPOOLED ?? process.env.DATABASE_URL;
@@ -21,6 +22,7 @@ if (!url) {
   );
   // 파일은 새 일기가 맨 위라서, 거꾸로 넣어 새 일기의 position 이 가장 크게 한다.
   const diaries = JSON.stringify(diaryEntries.toReversed());
+  const added = JSON.stringify(diaryEntries.filter(({ slug }) => addedDiarySlugs.includes(slug)).toReversed());
 
   const results = await sql.transaction([
     // 배포 두 개가 한꺼번에 실행해도 한 번만 옮기도록 차례를 세운다.
@@ -104,11 +106,12 @@ if (!url) {
     sql`delete from guestbook_attempts where at < now() - interval '1 day'`,
     sql`
       insert into photos (id, src, alt, width, height, focus, taken, scene)
-      select p->>'id', '/images/home/' || (p->>'id') || '.jpg', p->>'alt', 1200, 1600, p->>'focus', p->>'taken', p->>'scene'
+      select p->>'id', '/images/home/' || (p->>'id') || '.jpg', p->>'alt',
+        coalesce((p->>'width')::int, 1200), coalesce((p->>'height')::int, 1600), p->>'focus', p->>'taken', p->>'scene'
       from jsonb_array_elements(${photos}::jsonb) with ordinality as list(p, n)
       order by n
       on conflict (id) do update
-        set alt = excluded.alt, focus = excluded.focus, taken = excluded.taken, scene = excluded.scene`,
+        set alt = excluded.alt, width = excluded.width, height = excluded.height, focus = excluded.focus, taken = excluded.taken, scene = excluded.scene`,
     sql`
       insert into diaries (slug, title, category, body, photos)
       select
@@ -118,6 +121,24 @@ if (!url) {
       from jsonb_array_elements(${diaries}::jsonb) with ordinality as list(entry, n)
       where not exists (select 1 from diaries)
       order by n`,
+    // 파일로 더한 일기. 넣은 적이 있는 일기는 added_diaries 에 남아 다시 넣지 않는다.
+    sql`create table if not exists added_diaries (slug text primary key, at timestamptz not null default now())`,
+    sql`
+      with fresh as (
+        insert into added_diaries (slug)
+        select entry->>'slug' from jsonb_array_elements(${added}::jsonb) as list(entry)
+        on conflict do nothing
+        returning slug
+      )
+      insert into diaries (slug, title, category, body, photos)
+      select
+        entry->>'slug', entry->>'title', entry->>'category',
+        array(select value from jsonb_array_elements_text(entry->'body') with ordinality order by ordinality),
+        array(select value from jsonb_array_elements_text(entry->'photos') with ordinality order by ordinality)
+      from jsonb_array_elements(${added}::jsonb) with ordinality as list(entry, n)
+      where entry->>'slug' in (select slug from fresh)
+      order by n
+      on conflict (slug) do nothing`,
     // 일기에 적힌 사진 이름을 photos 표의 연결로 옮긴다. 이미 연결된 일기는 건드리지 않는다.
     sql`
       update photos p set diary_slug = d.slug, diary_order = x.n
