@@ -15,8 +15,9 @@ const TITLE_ID = "inbox";
 /** 일기와 방명록은 번호를 따로 매겨서 어디에 남긴 글인지 함께 적는다. */
 const keyOf = (entry: InboxEntry) => `${entry.diary ? "diary" : "guestbook"}-${entry.id}`;
 
-/** 방문자가 새로 남긴 말. 그 일기나 방명록으로 바로 가거나 그 자리에서 삭제한다. */
-export function Inbox({ entries }: { entries: InboxEntry[] }) {
+/** 방문자가 새로 남긴 말. 읽지 못했으면 entries 가 null 이다. 그 일기나 방명록으로 바로 가거나 그 자리에서 삭제한다. */
+export function Inbox({ entries: loaded }: { entries: InboxEntry[] | null }) {
+  const entries = loaded ?? [];
   const [shown, setShown] = useState(STEP);
   const [asking, setAsking] = useState<InboxEntry | null>(null);
   const [notice, setNotice] = useState("");
@@ -41,7 +42,7 @@ export function Inbox({ entries }: { entries: InboxEntry[] }) {
   return (
     <section aria-labelledby={TITLE_ID} className="mt-12">
       <SectionHead id={TITLE_ID} title="새로 남긴 말" />
-      {entries.length === 0 ? <p className="text-shade">아직 남긴 말이 없어요.</p> : null}
+      {entries.length === 0 ? <p className="text-shade">{loaded ? "아직 남긴 말이 없어요." : "지금은 불러오지 못했어요. 화면을 새로 고쳐 주세요."}</p> : null}
       <ul>
         {entries.slice(0, shown).map((entry) => (
           <li key={keyOf(entry)} className="border-t border-apricot pb-3 pt-6">

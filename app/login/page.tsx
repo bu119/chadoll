@@ -15,6 +15,11 @@ export const metadata: Metadata = {
 
 async function Door() {
   if (!(await isAdmin())) return <LoginForm ready={isLoginReady()} />;
+  // 목록을 읽지 못해도 일기 쓰기와 로그아웃은 할 수 있게 한다.
+  const entries = await getInbox().catch((error: unknown) => {
+    console.error(error);
+    return null;
+  });
   return (
     <>
       <h1 className="text-[2.375rem] font-bold leading-tight tracking-[-0.03em]">보호자 페이지</h1>
@@ -27,7 +32,7 @@ async function Door() {
           방명록 보기
         </Link>
       </div>
-      <Inbox entries={await getInbox()} />
+      <Inbox entries={entries} />
       <form action={logoutAction} className="mt-7">
         <button type="submit" className="inline-flex min-h-12 items-center font-semibold underline-moss">
           로그아웃
