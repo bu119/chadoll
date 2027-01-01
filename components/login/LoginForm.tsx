@@ -1,11 +1,12 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { loginAction, type LoginState } from "@/app/login/actions";
 
 /** returnTo 를 주면 로그인한 뒤 그 화면으로 돌아간다. */
 export function LoginForm({ ready, returnTo }: { ready: boolean; returnTo?: string }) {
   const [state, action, pending] = useActionState<LoginState, FormData>(loginAction, {});
+  const [shown, setShown] = useState(false);
 
   return (
     <form action={action}>
@@ -15,14 +16,27 @@ export function LoginForm({ ready, returnTo }: { ready: boolean; returnTo?: stri
       <label htmlFor="password" className="mb-2 mt-7 block font-semibold">
         비밀번호
       </label>
-      <input
-        id="password"
-        name="password"
-        type="password"
-        autoComplete="current-password"
-        required
-        className="min-h-14 w-full rounded-xl border border-shade bg-paper px-4"
-      />
+      <div className="relative">
+        <input
+          id="password"
+          name="password"
+          type={shown ? "text" : "password"}
+          autoComplete="current-password"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
+          required
+          className="min-h-14 w-full rounded-xl border border-shade bg-paper pl-4 pr-20"
+        />
+        <button
+          type="button"
+          onClick={() => setShown(!shown)}
+          aria-label={shown ? "비밀번호 숨기기" : "비밀번호 보기"}
+          className="absolute inset-y-0 right-0 min-w-12 px-4 text-base font-semibold text-shade hover:text-ink"
+        >
+          {shown ? "숨기기" : "보기"}
+        </button>
+      </div>
       <p role="alert" className="mt-3 font-semibold">
         {state.message}
       </p>
