@@ -41,17 +41,14 @@ export function PhotoEditForm({ photo }: { photo: EditablePhoto }) {
   return (
     <form onSubmit={save}>
       <h1 className="text-[2.375rem] font-bold leading-tight tracking-[-0.03em]">사진 수정</h1>
-      <div className="mt-5 grid grid-cols-[7rem_1fr] items-center gap-4">
-        <div className="relative aspect-[3/4]">
-          <Image src={photo.src} alt="수정할 사진" fill sizes="112px" className="rounded-[3px] object-cover" />
-        </div>
-        <div>
-          <label htmlFor="taken" className="mb-2 block font-semibold">
-            찍은 날
-          </label>
-          <DateField id="taken" value={taken} onChange={setTaken} />
-        </div>
+      <div className="relative mt-5 aspect-[3/4] w-32">
+        <Image src={photo.src} alt="수정할 사진" fill sizes="128px" className="rounded-[3px] object-cover" />
       </div>
+
+      <label htmlFor="taken" className="mb-2 mt-6 block font-semibold">
+        찍은 날
+      </label>
+      <DateField id="taken" value={taken} onChange={setTaken} />
 
       <fieldset className="mt-7">
         <legend className="mb-2 block font-semibold">사진첩 어디에 둘까요?</legend>
