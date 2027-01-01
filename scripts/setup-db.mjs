@@ -145,6 +145,12 @@ if (!url) {
       from diaries d, unnest(d.photos) with ordinality as x(id, n)
       where p.id = x.id and p.diary_slug is null
         and not exists (select 1 from photos q where q.diary_slug = d.slug)`,
+    // 처음 사진은 파일이 기준이라 일기 안의 순서도 파일에 맞춘다. 첫 사진이 대표 사진이다.
+    sql`
+      update photos p set diary_order = x.n
+      from jsonb_array_elements(${diaries}::jsonb) as list(entry),
+        jsonb_array_elements_text(entry->'photos') with ordinality as x(id, n)
+      where p.id = x.id and p.diary_slug = entry->>'slug' and p.diary_order is distinct from x.n`,
     sql`
       select
         (select count(*) from diaries)::int as diaries,
