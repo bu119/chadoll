@@ -28,7 +28,7 @@ export async function getComments(slug: string): Promise<GuestEntry[]> {
   });
 }
 
-export async function addComment(slug: string, input: GuestInput): Promise<void> {
+export async function addComment(slug: string, input: GuestInput): Promise<string> {
   const sql = connect();
   const { nickname, message } = clean(input);
   const ip = await getIpHash();
@@ -51,33 +51,36 @@ export async function addComment(slug: string, input: GuestInput): Promise<void>
       insert into diary_comments (diary_slug, nickname, message, owner_hash)
       select diaries.slug, ${nickname}, ${message}, ${owner} from diaries, allowed where diaries.slug = ${String(slug)}
       returning id`,
-    sql`select 1 from diaries where slug = ${String(slug)}`,
+    sql`select slug from diaries where slug = ${String(slug)}`,
   ]);
   if (results[3].length === 0) throw new GuestError("삭제된 일기라 남길 수 없어요.");
   if (results[2].length === 0) throw new GuestError("글이 많이 올라왔어요. 10분 뒤에 다시 남겨 주세요.");
   remember();
+  return results[3][0].slug;
 }
 
-/** 글을 쓴 기기에서만 고칠 수 있다. 보호자도 남의 글을 고치지는 않는다. */
-export async function editComment(id: number, input: GuestInput): Promise<void> {
+/** 고친 글이 있는 일기의 주소를 돌려준다. 글을 쓴 기기에서만 고칠 수 있다. 보호자도 남의 글을 고치지는 않는다. */
+export async function editComment(id: number, input: GuestInput): Promise<string> {
   const sql = connect();
   const { nickname, message } = clean(input);
   const owner = await getOwnerHash();
   const rows = Number.isSafeInteger(id) && owner
     ? await sql`
         update diary_comments set nickname = ${nickname}, message = ${message}, updated_at = now()
-        where id = ${id} and owner_hash = ${owner} returning id`
+        where id = ${id} and owner_hash = ${owner} returning diary_slug`
     : [];
   if (rows.length === 0) throw new GuestError("글을 쓴 기기에서만 고칠 수 있어요.");
+  return rows[0].diary_slug;
 }
 
-/** 글을 쓴 기기와 보호자만 삭제할 수 있다. */
-export async function deleteComment(id: number): Promise<void> {
+/** 삭제한 글이 있던 일기의 주소를 돌려준다. 글을 쓴 기기와 보호자만 삭제할 수 있다. */
+export async function deleteComment(id: number): Promise<string> {
   const sql = connect();
   const owner = await getOwnerHash();
   const admin = await isAdmin();
   const rows = Number.isSafeInteger(id) && (owner || admin)
-    ? await sql`delete from diary_comments where id = ${id} and (${admin}::boolean or owner_hash = ${owner}) returning id`
+    ? await sql`delete from diary_comments where id = ${id} and (${admin}::boolean or owner_hash = ${owner}) returning diary_slug`
     : [];
   if (rows.length === 0) throw new GuestError("글을 쓴 기기에서만 삭제할 수 있어요.");
+  return rows[0].diary_slug;
 }

@@ -21,12 +21,12 @@ export async function PUT(request: Request) {
     return new Response(null, { status: 400 });
   }
   try {
-    await setLike(kind, id, on);
+    // 바뀐 때만 좋아요 수를 새로 읽는다.
+    if (await setLike(kind, id, on)) revalidateTag("likes", { expire: 0 });
   } catch (error) {
     if (error instanceof GuestError) return Response.json({ message: error.message }, { status: 429 });
     console.error(error);
     return Response.json({ message: "다시 눌러 주세요" }, { status: 500 });
   }
-  revalidateTag("likes", { expire: 0 });
   return new Response(null, { status: 204 });
 }

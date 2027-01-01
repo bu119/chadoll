@@ -50,8 +50,8 @@ export function DiaryComments({ slug, comments }: { slug: string; comments: Gues
           <GuestList
             entries={comments}
             rights={{ admin, mine }}
-            edit={(id, input) => editCommentAction(slug, id, input)}
-            remove={(id) => deleteCommentAction(slug, id)}
+            edit={editCommentAction}
+            remove={deleteCommentAction}
             titleId={TITLE_ID}
             emptyText="아직 남긴 말이 없어요. 첫 번째로 남겨 주세요."
           />

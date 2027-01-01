@@ -38,18 +38,19 @@ export async function getReactions(): Promise<Reactions> {
   return { counts, liked: liked.map((row) => row.key), comments: comments.map((row) => Number(row.id)) };
 }
 
-/** 좋아요를 누르거나 취소한다. 한 기기에서 하나씩이라 여러 번 보내도 한 번만 센다. */
-export async function setLike(kind: LikeKind, id: string, on: boolean): Promise<void> {
+/** 좋아요를 누르거나 취소한다. 한 기기에서 하나씩이라 여러 번 보내도 한 번만 센다. 바뀐 것이 있을 때만 true. */
+export async function setLike(kind: LikeKind, id: string, on: boolean): Promise<boolean> {
   const sql = connect();
   const target = id;
   const diary = kind === "diary";
 
   if (!on) {
     const owner = await getOwnerHash();
-    if (!owner) return;
-    if (diary) await sql`delete from diary_likes where diary_slug = ${target} and owner_hash = ${owner}`;
-    else await sql`delete from photo_likes where photo_id = ${target} and owner_hash = ${owner}`;
-    return;
+    if (!owner) return false;
+    const removed = diary
+      ? await sql`delete from diary_likes where diary_slug = ${target} and owner_hash = ${owner} returning 1`
+      : await sql`delete from photo_likes where photo_id = ${target} and owner_hash = ${owner} returning 1`;
+    return removed.length > 0;
   }
 
   const ip = await getIpHash();
@@ -71,16 +72,21 @@ export async function setLike(kind: LikeKind, id: string, on: boolean): Promise<
           with allowed as (${allowed})
           insert into diary_likes (diary_slug, owner_hash)
           select slug, ${owner} from diaries, allowed where slug = ${target}
-          on conflict do nothing`
+          on conflict do nothing returning 1`
       : sql`
           with allowed as (${allowed})
           insert into photo_likes (photo_id, owner_hash)
           select id, ${owner} from photos, allowed where id = ${target} and scene is not null
-          on conflict do nothing`,
+          on conflict do nothing returning 1`,
     diary
       ? sql`select 1 from diary_likes where diary_slug = ${target} and owner_hash = ${owner}`
       : sql`select 1 from photo_likes where photo_id = ${target} and owner_hash = ${owner}`,
+    diary
+      ? sql`select 1 from diaries where slug = ${target}`
+      : sql`select 1 from photos where id = ${target} and scene is not null`,
   ]);
+  if (results[4].length === 0) throw new GuestError(diary ? "삭제된 일기예요" : "삭제된 사진이에요");
   if (results[3].length === 0) throw new GuestError("잠시 뒤에 눌러 주세요");
   remember();
+  return results[2].length > 0;
 }
