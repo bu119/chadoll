@@ -200,8 +200,6 @@ export function PhotoViewer({ photos, children }: { photos: ViewerPhoto[]; child
 
   const prev = at(-1);
   const next = at(1);
-  /** 일기로 이어지는 사진이 하나라도 있는지. 없으면(일기 한 편 등) 좋아요를 가운데에 둔다. */
-  const hasDiary = photos.some((item) => item.diary);
   const marked = useIsAdminMarked();
 
   return (
@@ -274,27 +272,8 @@ export function PhotoViewer({ photos, children }: { photos: ViewerPhoto[]; child
               </div>
             </div>
 
-            <div className="flex items-center justify-between gap-3 px-4 md:justify-center md:gap-8">
-              <button type="button" onClick={() => move(-1)} aria-label="이전 사진" className={roundButton}>
-                <Icon d="M15 5l-7 7 7 7" />
-              </button>
-              <div className="min-w-0 text-center leading-snug md:w-72">
-                {current.taken ? (
-                  <p aria-live="polite">
-                    <span className="block font-semibold">{getMonthLabel(current.taken)}</span>
-                    <span className="text-apricot">{getAgeLabel(current.taken)}</span>
-                  </p>
-                ) : null}
-              </div>
-              <button type="button" onClick={() => move(1)} aria-label="다음 사진" className={roundButton}>
-                <Icon d="M9 5l7 7-7 7" />
-              </button>
-            </div>
-
-            {/* 좋아요는 늘 같은 자리에 둔다. 일기가 없는 사진에서도 움직이지 않는다. 데스크톱은 위 버튼 줄과 폭을 맞춘다. */}
-            <div
-              className={`mx-auto flex h-[68px] w-full items-center px-4 pb-2 md:h-[76px] md:w-[456px] md:px-0 md:pb-4 ${hasDiary ? "justify-between" : "justify-center"}`}
-            >
+            {/* 좋아요는 사진에 대한 반응이라 사진 바로 아래에 두고, 넘기는 버튼과 떨어뜨린다. 일기가 없는 사진에서도 움직이지 않는다. */}
+            <div className="mx-auto mb-2 flex min-h-12 w-full items-center justify-between px-4 md:w-[456px] md:px-0">
               <LikeButton kind="photo" id={current.id} tone="dark" />
               {current.diary ? (
                 <Link
@@ -309,6 +288,23 @@ export function PhotoViewer({ photos, children }: { photos: ViewerPhoto[]; child
                   이날의 일기 보기
                 </Link>
               ) : null}
+            </div>
+
+            <div className="flex items-center justify-between gap-3 px-4 pb-4 md:justify-center md:gap-8 md:pb-5">
+              <button type="button" onClick={() => move(-1)} aria-label="이전 사진" className={roundButton}>
+                <Icon d="M15 5l-7 7 7 7" />
+              </button>
+              <div className="min-w-0 text-center leading-snug md:w-72">
+                {current.taken ? (
+                  <p aria-live="polite">
+                    <span className="block font-semibold">{getMonthLabel(current.taken)}</span>
+                    <span className="text-apricot">{getAgeLabel(current.taken)}</span>
+                  </p>
+                ) : null}
+              </div>
+              <button type="button" onClick={() => move(1)} aria-label="다음 사진" className={roundButton}>
+                <Icon d="M9 5l7 7-7 7" />
+              </button>
             </div>
 
             {/* 앞뒤 사진을 미리 받아 두면 넘길 때 바로 보인다. */}
