@@ -5,6 +5,7 @@ import { LoginForm } from "@/components/login/LoginForm";
 import { PhotoEditForm } from "@/components/photos/PhotoEditForm";
 import { isAdmin, isLoginReady } from "@/lib/auth";
 import { getEditablePhoto } from "@/lib/photo-upload";
+import { photoHref } from "@/lib/upload-options";
 
 // 보호자가 올린 사진을 고치는 곳. 사진 크게 보기의 "사진 수정"으로 들어온다. 검색에는 나오지 않는다.
 export const metadata: Metadata = {
@@ -26,7 +27,7 @@ async function Desk({ params }: Pick<EditPageProps, "params">) {
     <PhotoEditForm
       key={`${photo.topic}-${photo.taken}`}
       photo={photo}
-      backTo={`/photos/${photo.topic}?photo=${id}`}
+      backTo={photoHref(photo.topic, id)}
     />
   );
 }

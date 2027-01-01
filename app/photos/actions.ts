@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { LoginError, requireAdmin } from "@/lib/auth";
 import { addPhotos, deletePhoto, updatePhoto, type NewPhoto, type PhotoPlace } from "@/lib/photo-upload";
 import { UploadError } from "@/lib/upload";
+import { photoHref } from "@/lib/upload-options";
 
 type Failure = { ok: false; message: string };
 
@@ -44,7 +45,7 @@ export async function updatePhotoAction(id: string, place: PhotoPlace): Promise<
   } catch (error) {
     return fail(error, "저장하지 못했어요. 다시 눌러 주세요.");
   }
-  redirect(`/photos/${place.topic}?photo=${id}`);
+  redirect(photoHref(place.topic, id));
 }
 
 /** 삭제하면 사진첩으로 옮긴다. 돌아오는 값이 있으면 실패다. */

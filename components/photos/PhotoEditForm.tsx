@@ -8,7 +8,7 @@ import { CancelEdit } from "@/components/ui/CancelEdit";
 import { Choice } from "@/components/ui/Choice";
 import { DateField } from "@/components/ui/DateField";
 import type { EditablePhoto } from "@/lib/photo-upload";
-import { uploadTopics } from "@/lib/upload-options";
+import { topicProblem, uploadTopics } from "@/lib/upload-options";
 
 /** 올린 사진의 주제와 찍은 날을 고치거나 삭제한다. */
 export function PhotoEditForm({ photo, backTo }: { photo: EditablePhoto; backTo: string }) {
@@ -32,6 +32,9 @@ export function PhotoEditForm({ photo, backTo }: { photo: EditablePhoto; backTo:
 
   const save = (event: FormEvent) => {
     event.preventDefault();
+    const problem = topicProblem(topic, [taken]);
+    setMessage(problem);
+    if (problem) return;
     run(() => updatePhotoAction(photo.id, { topic, taken }), "저장하지 못했어요. 다시 눌러 주세요.");
   };
 

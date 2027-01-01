@@ -8,7 +8,7 @@ import { addPhotosAction } from "@/app/photos/actions";
 import { readTakenDate, shrink } from "@/components/diaries/prepare";
 import { Choice } from "@/components/ui/Choice";
 import { DateField } from "@/components/ui/DateField";
-import { MAX_PHOTOS, uploadTopics } from "@/lib/upload-options";
+import { MAX_PHOTOS, photoHref, topicProblem, uploadTopics } from "@/lib/upload-options";
 
 /** 고른 사진. 한 번 올라가면 uploadedId 가 생겨 다시 눌러도 또 올리지 않는다. */
 type Picked = { key: string; url: string; blob: Blob; takenDate: string | null; uploadedId?: string };
@@ -58,7 +58,7 @@ export function PhotoForm() {
 
   async function submit(event: FormEvent) {
     event.preventDefault();
-    const missing = photos.length === 0 ? "사진을 골라 주세요." : !topic ? "사진첩 주제를 골라 주세요." : "";
+    const missing = photos.length === 0 ? "사진을 골라 주세요." : !topic ? "사진첩 주제를 골라 주세요." : topicProblem(topic, photos.map((photo) => photo.takenDate ?? taken));
     setMessage(missing);
     if (missing) return;
     try {
@@ -92,7 +92,7 @@ export function PhotoForm() {
         {heading("등록했어요")}
         <p className="mt-2.5 text-shade">사진 {photos.length}장을 사진첩에 넣었어요.</p>
         {/* 날짜 순서대로 끼어 들어가 찾기 어려우므로, 방금 올린 첫 사진을 바로 연다. */}
-        <Link href={`/photos/${topic}?photo=${photos[0].uploadedId}`} className="btn mt-7 w-full">
+        <Link href={photoHref(topic, photos[0].uploadedId ?? "")} className="btn mt-7 w-full">
           사진 보기
         </Link>
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- 더 올리기는 화면을 새로 열어 처음부터 시작한다. */}

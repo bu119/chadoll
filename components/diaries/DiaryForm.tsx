@@ -12,7 +12,7 @@ import { Choice } from "@/components/ui/Choice";
 import { DateField } from "@/components/ui/DateField";
 import { diaryCategories } from "@/content/diary";
 import type { DiaryDraft } from "@/lib/upload";
-import { MAX_PHOTOS, uploadTopics, type UnusedPhotos } from "@/lib/upload-options";
+import { MAX_PHOTOS, topicProblem, uploadTopics, type UnusedPhotos } from "@/lib/upload-options";
 
 /** 고른 사진. 이미 올라가 있으면 uploadedId 가, 아직이면 blob 이 있다. */
 type Picked = { key: string; url: string; blob?: Blob; takenDate: string | null; uploadedId?: string };
@@ -128,7 +128,7 @@ export function DiaryForm({ draft }: { draft?: DiaryDraft }) {
 
   function submit(event: FormEvent) {
     event.preventDefault();
-    const missing = photos.length === 0 ? "사진을 골라 주세요." : !category ? "분류를 골라 주세요." : !topic ? "사진첩 주제를 골라 주세요." : "";
+    const missing = photos.length === 0 ? "사진을 골라 주세요." : !category ? "분류를 골라 주세요." : !topic ? "사진첩 주제를 골라 주세요." : textOnly ? "" : topicProblem(topic, [taken]);
     setMessage(missing);
     if (missing) return;
     if (draft) void send();
