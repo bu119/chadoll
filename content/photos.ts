@@ -235,6 +235,7 @@ export const photoScenes: PhotoScene[] = [
       { id: "gallery-105", alt: "분홍 꽃벽 앞에서 노란 하네스를 하고 정면을 보는 차돌이" },
       { id: "gallery-33", alt: "초록 리본을 달고 초록 옷을 입은 채 웃는 차돌이" },
       { id: "gallery-32", alt: "초록 리본을 양쪽에 달고 웃는 차돌이 옆얼굴" },
+      { id: "gallery-195", alt: "곰돌이 귀가 달린 회색 털옷을 입고 잔디밭에 앉아 올려다보는 차돌이" },
     ],
   },
   {

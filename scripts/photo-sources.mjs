@@ -254,4 +254,5 @@ export const PHOTOS = {
   "gallery-192": 231, // 친구들: 탁자 밑으로 보이는 셋
   "gallery-193": { n: 233, crop: { left: 0, top: 0.05, width: 0.94, height: 0.8139 }, out: { width: 1800, height: 1169 } }, // 친구들: 셋이 나란히, 혀를 날름하는 차돌이
   "gallery-194": { n: 234, crop: { left: 0.03, top: 0.1, size: 0.85 } }, // 친구들: 호두 옆에서 딴 데를 보는 차돌이
+  "gallery-195": { n: 235, crop: { left: 0.09, top: 0.1, size: 0.88 } }, // 멋 낸 날: 곰돌이 귀 털옷. 위쪽 초록 그물만 빼고 귀와 발은 넉넉히
 };
