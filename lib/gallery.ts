@@ -368,12 +368,12 @@ const ageCoverFiles: { file: string; note?: string }[] = [
   { file: "gallery-81", note: "크림빛으로 물든 얼굴" }, // 2014-12 생후 8개월
   { file: "gallery-123", note: "얼룩말 담요 앞에서" }, // 2015-02 생후 10개월
   { file: "gallery-135", note: "처음 맞는 봄 산책" }, // 2015-03 생후 11개월
-  { file: "gallery-125", note: "벚꽃잎 길 첫 봄나들이" }, // 2015-04 1살 (첫 돌 무렵)
+  { file: "gallery-125", note: "벚꽃잎 깔린 길에서" }, // 2015-04 1살 (첫 돌 무렵)
   { file: "gallery-94", note: "공원 산책" }, // 2016-08 2살
   { file: "gallery-144", note: "나비넥타이 신사" }, // 2017-06 3살
   { file: "gallery-180", note: "체크 리본 하고 무릎 위에서" }, // 2018-06 4살
   { file: "gallery-158", note: "민트 스카프 가을 산책" }, // 2019-11 5살
-  { file: "gallery-151", note: "무릎 위에서 쉬는 겨울 산책" }, // 2021-02 6살
+  { file: "gallery-151", note: "산책하다 무릎 위에서 쉬는 중" }, // 2021-02 6살
   { file: "gallery-44", note: "숲길 산책" }, // 2021-11 7살
   { file: "gallery-120", note: "활짝 웃는 얼굴" }, // 2023-02 8살
   { file: "gallery-95", note: "크리스마스트리 앞에서" }, // 2023-11 9살

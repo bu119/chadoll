@@ -37,7 +37,6 @@ export default async function AboutPage() {
       <Traits />
       <section id="timeline" className="wrap mt-24 scroll-mt-6 md:mt-44">
         <SectionHead title="솜뭉치에서 신사로" />
-        <p className="-mt-2 text-shade">아기 때부터 지금까지, 한 장씩 넘겨 보세요.</p>
         <GrowingUp frames={frames} />
       </section>
       <Friends />
@@ -51,7 +50,7 @@ export default async function AboutPage() {
           </h2>
           <div className="mt-6 flex flex-wrap gap-2.5 md:mt-8">
             <Link href="/diaries" className="btn max-md:flex-1 max-md:px-2.5">
-              일기 읽기
+              일기 보기
             </Link>
             <Link href="/photos" className="btn-line max-md:flex-1 max-md:px-2.5">
               사진 보기
