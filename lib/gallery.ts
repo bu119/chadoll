@@ -1,5 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
 import ogImages from "@/content/og-images.json";
+import { faces } from "@/content/faces";
 import photoDates from "@/content/photo-dates.json";
 import { photoScenes } from "@/content/photos";
 import { getTakenDate, koreanAge } from "@/lib/date";
@@ -305,31 +306,46 @@ export function getPhoto(file: string): Photo {
   return found;
 }
 
+/** 사진을 칸에 맞춰 당겨 보여주는 정도와 그 기준점. 기준점은 사진 크기에 대한 비율이다. */
+export type PhotoCrop = { scale: number; x: number; y: number };
+
+/** 이맘때 사진에서 얼굴이 칸 폭에 차지하는 비율과 얼굴 가운데의 높이. 화질이 흐려지지 않게 당기는 정도에는 끝을 둔다. */
+const FACE_WIDTH = 0.66;
+const FACE_TOP = 0.45;
+const MAX_CROP_SCALE = 2.2;
+
+/** 얼굴이 정한 크기로, 칸 가운데에 오게 당긴다. 사진 밖이 보이지 않게 끝에서 멈춘다. */
+function getFaceCrop([x, y, width]: [number, number, number]): PhotoCrop | undefined {
+  const scale = Math.min(FACE_WIDTH / width, MAX_CROP_SCALE);
+  if (scale <= 1) return undefined;
+  const view = 1 / scale;
+  const origin = (start: number) => Math.min(Math.max(start, 0), 1 - view) / (1 - view);
+  return { scale, x: origin(x - view / 2), y: origin(y - view * FACE_TOP) };
+}
+
+export type MonthPhoto = Photo & { taken: string; crop?: PhotoCrop };
+
 /**
- * 홈 "해마다 이맘때 차돌이"에서 달마다 먼저 고를 사진. 작게 놓이는 사진이라 얼굴이 잘 보이는 것을 고른다.
- * 적지 않은 해는 그달 첫 사진, 그달 사진이 없으면 앞뒤 달 첫 사진을 쓴다.
+ * 이맘때(그달과 앞뒤 달) 사진을 한 해에 한 장씩, 오래된 순. 그달에 가까운 사진을 먼저 고른다.
+ * 처음부터 있던 사진은 얼굴 자리를 적어 둔 것(content/faces.ts)만 쓴다. 화면에서 올린 사진은 그런 사진이 없는 해에만 그대로 쓴다.
  */
-const monthPicks: Record<number, string[]> = {
-  1: ["gallery-81", "gallery-131", "gallery-80", "gallery-39", "gallery-120", "gallery-69", "gallery-58", "gallery-188"],
-  12: ["gallery-81", "gallery-90", "gallery-60", "gallery-58", "gallery-181"],
-};
-
-export type MonthPhoto = Photo & { taken: string };
-
-/** 이맘때(그달과 앞뒤 달) 사진을 한 해에 한 장씩, 오래된 순. 가로 사진은 세로 칸에서 잘리므로 뺀다. */
 export async function getPhotosAroundMonth(month: number): Promise<MonthPhoto[]> {
   /** 그달과 몇 달 떨어졌는지. 12월과 1월은 한 달 차이다. */
   const distance = (taken: string) => {
     const gap = Math.abs(Number(taken.slice(5, 7)) - month);
     return Math.min(gap, 12 - gap);
   };
-  const picks = monthPicks[month] ?? [];
+  const order = Object.keys(faces);
+  const rank = ({ id }: Photo) => (id in faces ? order.indexOf(id) : order.length);
   const photos = (await getScenes())
     .flatMap((scene) => scene.photos)
-    .flatMap<MonthPhoto>((item) => (item.taken && !isWide(item) && distance(item.taken) <= 1 ? [{ ...item, taken: item.taken }] : []))
-    .sort((a, b) => Number(picks.includes(b.id)) - Number(picks.includes(a.id)) || distance(a.taken) - distance(b.taken));
+    .filter((item) => item.id in faces || (!isFilePhoto(item) && !isWide(item)))
+    .flatMap<MonthPhoto>((item) => (item.taken && distance(item.taken) <= 1 ? [{ ...item, taken: item.taken }] : []))
+    .sort((a, b) => Number(b.id in faces) - Number(a.id in faces) || distance(a.taken) - distance(b.taken) || rank(a) - rank(b));
   const years = [...new Set(photos.map((item) => item.taken.slice(0, 4)))].sort();
-  return years.flatMap((year) => photos.find((item) => item.taken.startsWith(year)) ?? []);
+  return years
+    .flatMap((year) => photos.find((item) => item.taken.startsWith(year)) ?? [])
+    .map((item) => (item.id in faces ? { ...item, crop: getFaceCrop(faces[item.id]) } : item));
 }
 
 /** 장면들을 순서대로 한 줄로 편다. */
