@@ -15,6 +15,7 @@ import {
   getNextGroup,
   getPhotoCount,
   getSceneGroups,
+  isFilePhoto,
   type AgeGroup,
   type Photo,
   type SceneGroup,
@@ -77,7 +78,10 @@ function ViewSwitch({ byAge }: { byAge: boolean }) {
 export async function PhotosView(props: PhotosViewProps) {
   const diaries = await getDiariesByPhoto();
   const toViewer = (set: string, photos: Photo[]): ViewerPhoto[] =>
-    photos.map((photo) => ({ ...photo, set, diary: diaries.get(photo.id) }));
+    photos.map((photo) => {
+      const diary = diaries.get(photo.id);
+      return { ...photo, set, diary, editable: !diary && !isFilePhoto(photo) };
+    });
 
   const byAge = Boolean(props.byAge);
   const group = props.byAge ? undefined : props.group;
