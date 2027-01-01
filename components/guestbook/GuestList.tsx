@@ -18,7 +18,7 @@ type Mode = "read" | "edit" | "delete";
 /** 나타날 때 초점을 옮긴다. 누른 버튼이 사라져도 화면 읽기 프로그램이 이어서 읽게 한다. */
 const focusOnMount = (element: HTMLElement | null) => element?.focus();
 
-/** 글을 쓴 기기에는 수정·삭제, 누나에게는 삭제만 보인다. */
+/** 글을 쓴 기기에는 수정·삭제, 보호자에게는 삭제만 보인다. */
 function Tools({ id, rights, edited, onSelect }: {
   id: number;
   rights: Promise<GuestRights>;

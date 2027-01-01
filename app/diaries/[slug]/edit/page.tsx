@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { DiaryForm } from "@/components/diaries/DiaryForm";
-import { LoginForm } from "@/components/diaries/LoginForm";
+import { LoginForm } from "@/components/login/LoginForm";
 import { BackLink } from "@/components/ui/BackLink";
 import { isAdmin, isLoginReady } from "@/lib/auth";
 import { getDiaryDraft } from "@/lib/upload";
 
-// 누나가 일기를 고치는 곳. 로그인하면 일기 한 편 위의 "수정" 버튼으로 들어온다. 검색에는 나오지 않는다.
+// 보호자가 일기를 고치는 곳. 로그인하면 일기 한 편 위의 "수정" 버튼으로 들어온다. 검색에는 나오지 않는다.
 export const metadata: Metadata = {
   title: "차돌이의 일기 수정",
   robots: { index: false, follow: false },
@@ -20,7 +20,7 @@ type EditPageProps = PageProps<"/diaries/[slug]/edit">;
 
 async function Desk({ params }: Pick<EditPageProps, "params">) {
   const { slug } = await params;
-  if (!(await isAdmin())) return <LoginForm ready={isLoginReady()} slug={slug} />;
+  if (!(await isAdmin())) return <LoginForm ready={isLoginReady()} returnTo={`/diaries/${slug}/edit`} />;
   const draft = await getDiaryDraft(slug);
   if (!draft) notFound();
   return (

@@ -131,7 +131,7 @@ export async function addGuestEntry(input: GuestInput): Promise<void> {
   });
 }
 
-/** 글을 쓴 기기에서만 고칠 수 있다. 누나도 남의 글을 고치지는 않는다. */
+/** 글을 쓴 기기에서만 고칠 수 있다. 보호자도 남의 글을 고치지는 않는다. */
 export async function editGuestEntry(id: number, input: GuestInput): Promise<void> {
   const sql = connect();
   const { nickname, message } = clean(input);
@@ -144,7 +144,7 @@ export async function editGuestEntry(id: number, input: GuestInput): Promise<voi
   if (rows.length === 0) throw new GuestbookError("글을 쓴 기기에서만 고칠 수 있어요.");
 }
 
-/** 글을 쓴 기기와 누나만 삭제할 수 있다. */
+/** 글을 쓴 기기와 보호자만 삭제할 수 있다. */
 export async function deleteGuestEntry(id: number): Promise<void> {
   const sql = connect();
   const owner = await getOwnerHash();

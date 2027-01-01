@@ -43,14 +43,15 @@ app/
   layout.tsx          공통 메뉴 · 푸터 · 글꼴 · 기본 메타데이터
   page.tsx            홈: 표지, 요즘 차돌이, 해마다 이맘때, 사진첩 입구
   about/              소개: 프로필, 매력 다섯 가지, 솜뭉치에서 신사로, 친구들, 작별 인사
-  diaries/            일기: 목록, [slug] 한 편, new 누나가 일기를 쓰는 곳(메뉴·검색에 없음)
+  diaries/            일기: 목록, [slug] 한 편, new 보호자가 일기를 쓰는 곳(메뉴·검색에 없음)
   photos/             사진: 전체, [group] 주제별, age/ · age/[age] 나이별
   guestbook/          방명록: 글 남기기, 수정, 삭제
+  login/              보호자 로그인 · 로그아웃(메뉴·검색에 없음)
   sitemap.ts robots.ts
 components/
   ui/                 공통 조각 (Photo, PageTitle, SectionHead, MoreLink, Chip, ChipRow, LeashLine ...)
   layout/             Header, NavLinks, Footer, SocialLinks
-  home/ about/ photos/ diaries/ guestbook/   페이지 전용 컴포넌트
+  home/ about/ photos/ diaries/ guestbook/ login/   페이지 전용 컴포넌트
 content/
   diary.ts            일기 분류, 저장소에 처음 옮길 일기 글
   photos.ts           처음부터 있던 사진의 설명과 장면
@@ -62,7 +63,7 @@ lib/
   diary.ts            getDiaries(), getDiary(slug), getNeighborDiaries(slug), getDiariesByPhoto()
   db.ts               저장소(Neon) 연결
   photo-store.ts      저장소의 사진 읽기
-  auth.ts upload.ts upload-options.ts   누나 로그인, 사진·일기 저장
+  auth.ts upload.ts upload-options.ts   보호자 로그인, 사진·일기 저장
   guestbook.ts guestbook-options.ts   방명록 읽기·쓰기, 글자 수
   date.ts             나이 · 함께한 일수 · 찍은 달 이름
   metadata.ts today.ts
@@ -145,11 +146,16 @@ public/images/        home/ og/ snow/
 ### 방명록 (`/guestbook`)
 - 제목은 "차돌이에게 한마디". 일기와 같은 DB의 `guestbook` 표를 쓴다. 닉네임(12자)과 한마디(200자)만 적고, 남기면 바로 보인다.
 - 비밀번호 없이, 글을 쓴 기기에서만 수정·삭제가 보인다. 처음 쓸 때 만든 무작위 값을 쿠키(`guest`, 400일)에 두고 표에는 그 해시(`owner_hash`)만 둔다. 권한은 화면이 아니라 저장할 때 매번 확인한다.
-- 누나로 로그인한 기기는 모든 글을 삭제할 수 있지만, 남의 글을 고치지는 않는다.
+- 보호자로 로그인한 기기는 모든 글을 삭제할 수 있지만, 남의 글을 고치지는 않는다.
 - 깔끔하게 둔다: 활짝 웃는 차돌이 사진, 늘 펼쳐 둔 글 쓰는 칸, 그 아래 친구들의 글. 쓰는 칸은 일기 쓰기·로그인과 같은 둥근 테두리 칸이고, 다른 게시판처럼 닉네임 → 한마디 → "남기기" 순서다. 휴대폰은 제목(한 줄) → 사진(1:1) → 쓰는 칸 → 글 순서로 쌓고, 데스크톱은 쓰는 칸과 글을 사진 옆에 둔다. 글자 수는 거의 다 찼을 때만 보여준다. 글 목록은 이름 → 글 → 날짜·시간("2027.01.01 02:46") 순서다. 글만 `ink` 20px로 또렷하게, 이름(굵게)과 날짜는 `shade` 16px로 차분하게 둔다. 수정·삭제는 날짜 줄 오른쪽에 둔다. 글 사이에 `apricot` 가는 선만 둔다. 글 수와 목록 제목은 보이지 않는다.
 - 삭제는 화면을 어둡게 한 확인 창(`DeleteDialog`)에서 삭제할 글을 보여주며 한 번 더 묻는다. 휴대폰은 아래쪽, 데스크톱은 가운데에 띄우고, 삭제 버튼만 `ink`로 채운다.
 - 스팸 방지: 같은 곳에서 10분에 3번(모두 합쳐 30번)까지, 인터넷 주소가 든 글은 받지 않는다. 접속 주소는 해시로 바꿔 `guestbook_attempts`에 글과 따로 두고, 하루가 지난 것은 다음 글이 올라오거나 배포할 때 지운다.
 - 글은 `"guestbook"` 태그로 캐시하고 쓰기·수정·삭제 뒤에 새로 고친다.
+
+### 보호자 로그인 (`/login`)
+- 이름은 "보호자 로그인". 일기와 방명록을 함께 돌보는 로그인이다. 메뉴와 검색에는 넣지 않는다.
+- 로그인하면 일기 쓰기, 방명록 보기, 로그아웃이 보인다. 로그아웃은 그 기기만 풀고, 비밀번호를 바꾸면 모든 기기가 풀린다.
+- 로그인하지 않고 일기 쓰기·수정 주소로 들어오면 그 자리에서 같은 칸(`LoginForm`)을 보여주고, 로그인한 뒤 그 화면으로 이어진다.
 
 ### SNS 연결
 - 링크는 `lib/site.ts`에서 관리한다. 비어 있으면 화면에 표시하지 않는다.

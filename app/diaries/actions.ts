@@ -2,20 +2,9 @@
 
 import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
-import { logIn, LoginError, requireAdmin } from "@/lib/auth";
+import { LoginError, requireAdmin } from "@/lib/auth";
 import { createDiary, deleteDiary, savePhoto, updateDiary, UploadError, type NewDiary } from "@/lib/upload";
 import type { UnusedPhotos } from "@/lib/upload-options";
-
-export type LoginState = { message?: string };
-
-export async function loginAction(_state: LoginState, form: FormData): Promise<LoginState> {
-  const result = await logIn(String(form.get("password") ?? ""));
-  if (result === "wait") return { message: "여러 번 틀렸어요. 15분 뒤에 다시 해 주세요." };
-  if (result === "wrong") return { message: "비밀번호가 달라요." };
-  // 수정 화면에서 로그인했으면 그 일기로 돌아간다.
-  const slug = String(form.get("slug") ?? "");
-  redirect(/^[a-z0-9-]+$/.test(slug) ? `/diaries/${slug}/edit` : "/diaries/new");
-}
 
 type Result<T> = ({ ok: true } & T) | { ok: false; message: string };
 
