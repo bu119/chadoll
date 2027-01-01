@@ -306,26 +306,30 @@ export function getPhoto(file: string): Photo {
 }
 
 /**
- * 홈 "해마다 N월의 차돌이"에서 먼저 고를 사진. 한 해에 한 장씩이고, 고르지 않은 해는 그달 첫 사진을 쓴다.
- * 찍은 달은 사진에서 읽으므로 파일 이름만 적는다.
+ * 홈 "해마다 이맘때 차돌이"에서 달마다 먼저 고를 사진. 작게 놓이는 사진이라 얼굴이 잘 보이는 것을 고른다.
+ * 적지 않은 해는 그달 첫 사진, 그달 사진이 없으면 앞뒤 달 첫 사진을 쓴다.
  */
-const monthPicks = new Set(["gallery-81", "gallery-90", "gallery-60", "gallery-58", "gallery-181"]);
-
-/** 홈에 나란히 놓는 이맘때 사진 수 */
-const MONTH_PHOTOS = 5;
+const monthPicks: Record<number, string[]> = {
+  1: ["gallery-81", "gallery-131", "gallery-80", "gallery-39", "gallery-120", "gallery-69", "gallery-58", "gallery-188"],
+  12: ["gallery-81", "gallery-90", "gallery-60", "gallery-58", "gallery-181"],
+};
 
 export type MonthPhoto = Photo & { taken: string };
 
-/** 지난 해들의 같은 달 사진, 오래된 순. 가까운 해부터 한 장씩 고르고, 해가 모자라는 달은 같은 해 사진으로 채운다. */
-export async function getPhotosOfMonth(month: number): Promise<MonthPhoto[]> {
+/** 이맘때(그달과 앞뒤 달) 사진을 한 해에 한 장씩, 오래된 순. 가로 사진은 세로 칸에서 잘리므로 뺀다. */
+export async function getPhotosAroundMonth(month: number): Promise<MonthPhoto[]> {
+  /** 그달과 몇 달 떨어졌는지. 12월과 1월은 한 달 차이다. */
+  const distance = (taken: string) => {
+    const gap = Math.abs(Number(taken.slice(5, 7)) - month);
+    return Math.min(gap, 12 - gap);
+  };
+  const picks = monthPicks[month] ?? [];
   const photos = (await getScenes())
     .flatMap((scene) => scene.photos)
-    .flatMap<MonthPhoto>((item) => (item.taken && Number(item.taken.slice(5, 7)) === month ? [{ ...item, taken: item.taken }] : []))
-    .sort((a, b) => Number(monthPicks.has(b.id)) - Number(monthPicks.has(a.id)));
-  const years = [...new Set(photos.map((item) => item.taken.slice(0, 4)))].sort().reverse();
-  const first = years.flatMap((year) => photos.find((item) => item.taken.startsWith(year)) ?? []);
-  const rest = photos.filter((item) => !first.includes(item));
-  return [...first, ...rest].slice(0, MONTH_PHOTOS).sort((a, b) => a.taken.localeCompare(b.taken));
+    .flatMap<MonthPhoto>((item) => (item.taken && !isWide(item) && distance(item.taken) <= 1 ? [{ ...item, taken: item.taken }] : []))
+    .sort((a, b) => Number(picks.includes(b.id)) - Number(picks.includes(a.id)) || distance(a.taken) - distance(b.taken));
+  const years = [...new Set(photos.map((item) => item.taken.slice(0, 4)))].sort();
+  return years.flatMap((year) => photos.find((item) => item.taken.startsWith(year)) ?? []);
 }
 
 /** 장면들을 순서대로 한 줄로 편다. */
