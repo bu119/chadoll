@@ -16,8 +16,21 @@ export type DiaryEntry = {
   photos: string[];
 };
 
+/**
+ * 저장소를 쓰기 시작한 뒤에 파일로 더한 일기. 배포할 때 저장소에 한 번만 넣고, 그 뒤로는 저장소의 글이 기준이다.
+ * 여기에 적은 일기는 아래 diaryEntries 와 content/og-images.json 에도 있어야 한다.
+ */
+export const addedDiarySlugs = ["under-the-table"];
+
 /** 새 일기를 맨 위에 넣는다. */
 export const diaryEntries: DiaryEntry[] = [
+  {
+    slug: "under-the-table",
+    title: "탁자 밑은 다 보인다",
+    category: "일상",
+    body: ["소담이, 호두랑 새로운 카페에 갔다. 셋이 나란히 앉아 얌전히 기다렸다. 그런데 누나가 탁자 밑까지 들여다보며 사진을 찍는다. 간식은 탁자 위에 놓는 건데."],
+    photos: ["gallery-192", "gallery-193", "gallery-191"],
+  },
   {
     slug: "tree-cushion",
     title: "여기 내 자린데",
