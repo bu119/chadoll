@@ -10,12 +10,11 @@ export async function RecentGuests() {
     <section className="wrap mt-24 md:mt-44 md:grid md:grid-cols-12 md:gap-x-6">
       <div className="md:col-span-5">
         <SectionHead title="차돌이에게 한마디" />
-        <p className="-mt-3 text-shade">차돌이가 귀 기울여 듣고 있어요.</p>
-        <Link href="/guestbook" className="btn mt-7 hidden md:inline-flex">
+        <Link href="/guestbook" className="btn mt-2 hidden md:inline-flex">
           한마디 남기기
         </Link>
       </div>
-      <div className="mt-6 md:col-span-7 md:mt-0">
+      <div className="max-md:mt-6 md:col-span-7">
         {entries.length > 0 ? (
           <ul className="divide-y divide-apricot border-y border-apricot">
             {entries.map(({ id, nickname, message }) => (
