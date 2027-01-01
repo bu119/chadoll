@@ -8,6 +8,7 @@ import {
   useEffect,
   useRef,
   useState,
+  type CSSProperties,
   type KeyboardEvent,
   type ReactNode,
 } from "react";
@@ -313,7 +314,7 @@ type PhotoButtonProps = {
   sizes: string;
   /** 첫 화면에 보이는 사진만 true */
   preload?: boolean;
-  /** 비율·자리 (aspect-*, col-span-* 등) */
+  /** 비율·자리 (aspect-*, col-span-* 등). 원본 비율 그대로 둘 때는 aspect-(--ratio) */
   className?: string;
 };
 
@@ -326,6 +327,7 @@ export function PhotoButton({ photo, sizes, preload = false, className = "" }: P
       data-photo-id={photo.id}
       onClick={(event) => open?.(photo.id, event.currentTarget)}
       aria-label={`${photo.alt} 사진 크게 보기`}
+      style={{ "--ratio": photo.width / photo.height } as CSSProperties}
       className={`group relative w-full cursor-zoom-in ${photoShape} ${className}`}
     >
       {/* 마우스를 올리면 틀 안에서 아주 살짝 다가온다. 크게 볼 수 있다는 신호. */}

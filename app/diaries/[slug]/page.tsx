@@ -10,7 +10,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { photoShape } from "@/components/ui/Photo";
 import { getAgeLabel, getMonthLabel } from "@/lib/date";
 import { getDiaries, getDiary, getNeighborDiaries, type Diary } from "@/lib/diary";
-import { getDiaryShareImage, isFilePhoto } from "@/lib/gallery";
+import { getDiaryShareImage, getThumb, isFilePhoto, isWide } from "@/lib/gallery";
 import { pageMetadata } from "@/lib/metadata";
 import { getInstagramFor } from "@/lib/site";
 import { getDiaryData } from "@/lib/structured-data";
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: PageProps<"/diaries/[slug]">)
 }
 
 function NeighborLink({ diary, label }: { diary: Diary; label: string }) {
-  const [cover] = diary.photos;
+  const cover = getThumb(diary.photos);
   return (
     <Link
       href={`/diaries/${diary.slug}`}
@@ -62,6 +62,7 @@ export default async function DiaryPage({ params }: PageProps<"/diaries/[slug]">
   if (!diary) notFound();
 
   const [cover, ...others] = diary.photos;
+  const tall = others.filter((photo) => !isWide(photo));
   const { older, newer } = await getNeighborDiaries(slug);
   const instagram = getInstagramFor(diary.category);
 
@@ -74,7 +75,7 @@ export default async function DiaryPage({ params }: PageProps<"/diaries/[slug]">
           slug={slug}
           title={diary.title}
           date={getMonthLabel(diary.date)}
-          cover={cover.src}
+          cover={getThumb(diary.photos).src}
           photoCount={diary.photos.length}
           canDeletePhotos={!isFilePhoto(cover)}
         />
@@ -116,19 +117,19 @@ export default async function DiaryPage({ params }: PageProps<"/diaries/[slug]">
             photo={cover}
             preload
             sizes="(min-width: 860px) 54vw, 100vw"
-            className="aspect-[3/4] max-md:order-2"
+            className={`${isWide(cover) ? "aspect-(--ratio)" : "aspect-[3/4]"} max-md:order-2`}
           />
           {others.length > 0 ? (
-            <div className="grid grid-cols-2 gap-2 max-md:order-4 md:gap-3.5">
-              {others.map((photo, i) => {
-                // 홀수로 남는 마지막 사진은 한 줄을 다 쓴다.
-                const wide = others.length % 2 === 1 && i === others.length - 1;
+            <div className="grid grid-flow-dense grid-cols-2 gap-2 max-md:order-4 md:gap-3.5">
+              {others.map((photo) => {
+                // 가로 사진과, 홀수로 남는 마지막 세로 사진은 한 줄을 다 쓴다.
+                const wide = isWide(photo) || (tall.length % 2 === 1 && photo === tall.at(-1));
                 return (
                   <PhotoButton
                     key={photo.id}
                     photo={photo}
                     sizes={wide ? "(min-width: 860px) 54vw, 100vw" : "(min-width: 860px) 27vw, 50vw"}
-                    className={`aspect-[3/4] ${wide ? "col-span-2" : ""}`}
+                    className={`${isWide(photo) ? "aspect-(--ratio)" : "aspect-[3/4]"} ${wide ? "col-span-2" : ""}`}
                   />
                 );
               })}

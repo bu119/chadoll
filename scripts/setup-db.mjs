@@ -79,11 +79,12 @@ if (!url) {
     sql`delete from guestbook_attempts where at < now() - interval '1 day'`,
     sql`
       insert into photos (id, src, alt, width, height, focus, taken, scene)
-      select p->>'id', '/images/home/' || (p->>'id') || '.jpg', p->>'alt', 1200, 1600, p->>'focus', p->>'taken', p->>'scene'
+      select p->>'id', '/images/home/' || (p->>'id') || '.jpg', p->>'alt',
+        coalesce((p->>'width')::int, 1200), coalesce((p->>'height')::int, 1600), p->>'focus', p->>'taken', p->>'scene'
       from jsonb_array_elements(${photos}::jsonb) with ordinality as list(p, n)
       order by n
       on conflict (id) do update
-        set alt = excluded.alt, focus = excluded.focus, taken = excluded.taken, scene = excluded.scene`,
+        set alt = excluded.alt, width = excluded.width, height = excluded.height, focus = excluded.focus, taken = excluded.taken, scene = excluded.scene`,
     sql`
       insert into diaries (slug, title, category, body, photos)
       select

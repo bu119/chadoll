@@ -4,7 +4,8 @@
 export type PhotoScene = {
   id: string;
   title: string;
-  photos: { id: string; alt: string; focus?: "top" }[];
+  /** width·height 는 가로 사진에만 적는다. 없으면 세로(1200×1600)다. */
+  photos: { id: string; alt: string; focus?: "top"; width?: number; height?: number }[];
 };
 
 export const photoScenes: PhotoScene[] = [
@@ -274,7 +275,7 @@ export const photoScenes: PhotoScene[] = [
       { id: "gallery-186", alt: "공원 바위 위에 소담이와 나란히 선 차돌이" },
       { id: "gallery-185", alt: "카페 의자 위에서 하얀 친구 소진이와 함께 앉은 차돌이", focus: "top" },
       { id: "gallery-190", alt: "카페 탁자 너머로 호두와 나란히 얼굴을 내민 차돌이" },
-      { id: "gallery-191", alt: "카페 탁자 앞에서 체크무늬 옷을 입은 호두 옆에 앉아 활짝 웃는 차돌이" },
+      { id: "gallery-191", alt: "카페 탁자 앞에 소담이, 호두와 나란히 앉아 활짝 웃는 차돌이", width: 1200, height: 630 },
       { id: "gallery-192", alt: "카페 탁자 밑으로 보이는 소담이, 호두와 엎드려 이쪽을 보는 차돌이" },
     ],
   },
