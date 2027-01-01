@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { Photo } from "@/components/ui/Photo";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { traitPhotos } from "@/lib/gallery";
@@ -28,7 +29,15 @@ export function Traits() {
             >
               {trait.title}
             </h3>
-            <p className="mt-1">{trait.text}</p>
+            {/* 휴대폰은 나눠 적은 말 묶음 사이에서만 줄이 넘어간다. 데스크톱은 한 문장으로 이어진다. */}
+            <p className="mt-1">
+              {trait.text.map((phrase, n) => (
+                <Fragment key={phrase}>
+                  {n > 0 ? " " : null}
+                  <span className="max-md:inline-block">{phrase}</span>
+                </Fragment>
+              ))}
+            </p>
           </li>
         ))}
       </ul>
