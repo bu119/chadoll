@@ -65,7 +65,7 @@ export function getTraits(): Trait[] {
     {
       id: "eyes",
       title: "아련한 눈빛 공격",
-      text: ["할 말이 있으면", "빤히 보다가,", "안 통하면", "슬픈 눈빛을 보내요."],
+      text: ["할 말이 있으면", "빤히 보다가,", "안 통하면", "슬픈 눈빛을 발사해요."],
     },
     {
       id: "adventure",
