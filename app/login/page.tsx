@@ -35,6 +35,9 @@ async function Door() {
       <Link href="/diaries/new" className="btn mt-7 w-full">
         일기 쓰기
       </Link>
+      <Link href="/photos/new" className="btn-line mt-3 w-full">
+        사진 올리기
+      </Link>
       <Inbox entries={entries} />
     </>
   );

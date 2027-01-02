@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState, type MouseEvent, type ReactNode } from "r
 import { chipClass } from "@/components/ui/Chip";
 import { rememberListPosition, takeListPosition } from "@/components/diaries/listPosition";
 import { YearNav, yearId } from "@/components/diaries/YearNav";
+import { AdminLink } from "@/components/login/AdminLink";
 import { ToTop } from "@/components/ui/ToTop";
 import { diaryCategories, type DiaryCategory } from "@/content/diary";
 
@@ -64,9 +65,12 @@ export function DiaryList({ items }: { items: DiaryListItem[] }) {
 
       {lead ? (
         <div key={lead.slug} className="mt-7 md:mt-10">
-          <p className="mb-3 text-[22px] font-semibold leading-snug tracking-[-0.02em] md:mb-5 md:text-[28px]">
-            {filter === "전체" ? "가장 최근 일기" : `가장 최근 ${filter} 일기`}
-          </p>
+          <div className="mb-3 flex items-center justify-between gap-3 md:mb-5">
+            <p className="text-[22px] font-semibold leading-snug tracking-[-0.02em] md:text-[28px]">
+              {filter === "전체" ? "가장 최근 일기" : `가장 최근 ${filter} 일기`}
+            </p>
+            <AdminLink href="/diaries/new">일기 쓰기</AdminLink>
+          </div>
           {lead.lead}
         </div>
       ) : null}

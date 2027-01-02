@@ -17,7 +17,7 @@ export type DeleteDiaryProps = {
   canDeletePhotos: boolean;
 };
 
-/** "삭제" 버튼과, 누르면 한 번 더 묻는 창. 어떤 일기인지 함께 보여준다. */
+/** 수정 화면 맨 아래의 "이 일기 삭제"와, 누르면 한 번 더 묻는 창. 어떤 일기인지 함께 보여준다. */
 export function DeleteDiary({ slug, title, date, cover, photoCount, canDeletePhotos }: DeleteDiaryProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const id = useId();
@@ -43,9 +43,16 @@ export function DeleteDiary({ slug, title, date, cover, photoCount, canDeletePho
 
   return (
     <>
-      <button type="button" onClick={() => dialog.current?.showModal()} className="btn-small">
-        삭제
-      </button>
+      {/* 잘못 누르지 않게 저장과 떨어뜨리고, 버튼이 아닌 글자로 조용히 둔다. */}
+      <p className="mt-5 text-center">
+        <button
+          type="button"
+          onClick={() => dialog.current?.showModal()}
+          className="press min-h-12 px-4 text-shade underline decoration-apricot decoration-2 underline-offset-[7px] hover:text-ink"
+        >
+          이 일기 삭제
+        </button>
+      </p>
       <dialog
         ref={dialog}
         aria-labelledby={`${id}-title`}

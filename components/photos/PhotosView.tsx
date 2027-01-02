@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AdminLink } from "@/components/login/AdminLink";
 import { AgeCards } from "@/components/photos/AgeCards";
 import { PhotoGrid } from "@/components/photos/PhotoGrid";
 import { PhotoViewer, type ViewerPhoto } from "@/components/photos/PhotoViewer";
@@ -15,6 +16,7 @@ import {
   getNextGroup,
   getPhotoCount,
   getSceneGroups,
+  isFilePhoto,
   type AgeGroup,
   type Photo,
   type SceneGroup,
@@ -77,7 +79,10 @@ function ViewSwitch({ byAge }: { byAge: boolean }) {
 export async function PhotosView(props: PhotosViewProps) {
   const diaries = await getDiariesByPhoto();
   const toViewer = (set: string, photos: Photo[]): ViewerPhoto[] =>
-    photos.map((photo) => ({ ...photo, set, diary: diaries.get(photo.id) }));
+    photos.map((photo) => {
+      const diary = diaries.get(photo.id);
+      return { ...photo, set, diary, editable: !diary && !isFilePhoto(photo) };
+    });
 
   const byAge = Boolean(props.byAge);
   const group = props.byAge ? undefined : props.group;
@@ -101,7 +106,10 @@ export async function PhotosView(props: PhotosViewProps) {
     <div className="wrap">
       <div>
         <PageTitle title="차돌이의 순간들">사진 {count}장을 모았어요. 누르면 크게 보여요.</PageTitle>
-        <ViewSwitch byAge={byAge} />
+        <div className="flex items-center justify-between gap-3">
+          <ViewSwitch byAge={byAge} />
+          <AdminLink href="/photos/new">사진 올리기</AdminLink>
+        </div>
       </div>
 
       <nav

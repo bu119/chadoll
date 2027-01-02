@@ -10,8 +10,8 @@ type Result<T> = ({ ok: true } & T) | { ok: false; message: string };
 
 const LOGIN_ENDED = "로그인이 끝났어요. 쓴 글을 복사해 두고, 화면을 새로 고쳐 다시 로그인해 주세요.";
 
-const fail = (error: unknown, message: string, loginMessage = LOGIN_ENDED) => {
-  if (error instanceof LoginError) return { ok: false as const, message: loginMessage };
+const fail = (error: unknown, message: string) => {
+  if (error instanceof LoginError) return { ok: false as const, message: LOGIN_ENDED };
   if (error instanceof UploadError) return { ok: false as const, message: error.message };
   console.error(error);
   return { ok: false as const, message };
@@ -68,8 +68,7 @@ export async function deleteDiaryAction(slug: string, photos: UnusedPhotos): Pro
     await deleteDiary(slug, photos);
     refresh();
   } catch (error) {
-    // 버튼은 로그인이 끝난 뒤에도 남아 있을 수 있다.
-    return fail(error, "삭제하지 못했어요. 다시 눌러 주세요.", "로그인이 끝났어요. 수정을 눌러 다시 로그인해 주세요.");
+    return fail(error, "삭제하지 못했어요. 다시 눌러 주세요.");
   }
   redirect("/diaries");
 }

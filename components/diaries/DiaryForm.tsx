@@ -7,10 +7,12 @@ import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "r
 import { publishDiaryAction, updateDiaryAction, uploadPhotoAction } from "@/app/diaries/actions";
 import { readTakenDate, shrink } from "@/components/diaries/prepare";
 import { UnusedPhotosChoice } from "@/components/diaries/UnusedPhotosChoice";
+import { CancelEdit } from "@/components/ui/CancelEdit";
 import { Choice } from "@/components/ui/Choice";
+import { DateField } from "@/components/ui/DateField";
 import { diaryCategories } from "@/content/diary";
 import type { DiaryDraft } from "@/lib/upload";
-import { MAX_PHOTOS, uploadTopics, type UnusedPhotos } from "@/lib/upload-options";
+import { MAX_PHOTOS, topicProblem, uploadTopics, type UnusedPhotos } from "@/lib/upload-options";
 
 /** 고른 사진. 이미 올라가 있으면 uploadedId 가, 아직이면 blob 이 있다. */
 type Picked = { key: string; url: string; blob?: Blob; takenDate: string | null; uploadedId?: string };
@@ -65,11 +67,12 @@ function PhotoTile({ url, index, count, onMove, onRemove }: {
   );
 }
 
+const savedPhotos = (draft?: DiaryDraft): Picked[] =>
+  draft?.photos.map(({ id, src }) => ({ key: id, url: src, takenDate: null, uploadedId: id })) ?? [];
+
 /** 일기 쓰기. draft 를 주면 그 일기를 고치는 화면이 되고, 미리보기 없이 바로 저장한다. */
 export function DiaryForm({ draft }: { draft?: DiaryDraft }) {
-  const [photos, setPhotos] = useState<Picked[]>(
-    () => draft?.photos.map(({ id, src }) => ({ key: id, url: src, takenDate: null, uploadedId: id })) ?? [],
-  );
+  const [photos, setPhotos] = useState<Picked[]>(() => savedPhotos(draft));
   const [unused, setUnused] = useState<UnusedPhotos>("keep");
   const [taken, setTaken] = useState(draft?.taken ?? "");
   const [title, setTitle] = useState(draft?.title ?? "");
@@ -93,7 +96,7 @@ export function DiaryForm({ draft }: { draft?: DiaryDraft }) {
     const files = Array.from(event.target.files ?? []).slice(0, MAX_PHOTOS - photos.length);
     event.target.value = "";
     setMessage("");
-    setBusy("사진을 준비하는 중");
+    setBusy("사진 준비 중");
     try {
       const added: Picked[] = [];
       for (const file of files) {
@@ -125,7 +128,7 @@ export function DiaryForm({ draft }: { draft?: DiaryDraft }) {
 
   function submit(event: FormEvent) {
     event.preventDefault();
-    const missing = photos.length === 0 ? "사진을 골라 주세요." : !category ? "분류를 골라 주세요." : !topic ? "사진첩 주제를 골라 주세요." : "";
+    const missing = photos.length === 0 ? "사진을 골라 주세요." : !category ? "분류를 골라 주세요." : !topic ? "사진첩 주제를 골라 주세요." : textOnly ? "" : topicProblem(topic, [taken]);
     setMessage(missing);
     if (missing) return;
     if (draft) void send();
@@ -140,7 +143,7 @@ export function DiaryForm({ draft }: { draft?: DiaryDraft }) {
       for (const [i, photo] of photos.entries()) {
         let id = photo.uploadedId;
         if (!id && photo.blob) {
-          setBusy(`사진 올리는 중 ${i + 1}/${photos.length}`);
+          setBusy(`올리는 중 ${i + 1}/${photos.length}`);
           const form = new FormData();
           form.set("photo", photo.blob, "photo.jpg");
           const result = await uploadPhotoAction(form);
@@ -168,6 +171,26 @@ export function DiaryForm({ draft }: { draft?: DiaryDraft }) {
       );
     }
     setBusy("");
+  }
+
+  const photoOrder = (list: Picked[]) => list.map((photo) => photo.key).join();
+  const isChanged = (saved: DiaryDraft) =>
+    title !== saved.title ||
+    body !== saved.body ||
+    category !== saved.category ||
+    topic !== saved.topic ||
+    taken !== saved.taken ||
+    photoOrder(photos) !== photoOrder(savedPhotos(saved));
+
+  function reset(saved: DiaryDraft) {
+    setPhotos(savedPhotos(saved));
+    setUnused("keep");
+    setTaken(saved.taken);
+    setTitle(saved.title);
+    setBody(saved.body);
+    setCategory(saved.category);
+    setTopic(saved.topic);
+    setMessage("");
   }
 
   const heading = (text: string) => (
@@ -263,7 +286,7 @@ export function DiaryForm({ draft }: { draft?: DiaryDraft }) {
           <label htmlFor="taken" className={label}>
             찍은 날
           </label>
-          <input id="taken" type="date" required value={taken} onChange={(e) => setTaken(e.target.value)} className={`${field} date-field`} />
+          <DateField id="taken" value={taken} onChange={setTaken} />
         </>
       )}
 
@@ -304,9 +327,23 @@ export function DiaryForm({ draft }: { draft?: DiaryDraft }) {
       <p role="alert" className="mt-6 font-semibold">
         {message}
       </p>
-      <button type="submit" disabled={Boolean(busy)} className="btn mt-3 w-full disabled:opacity-60">
-        {draft ? busy || "저장" : "미리보기"}
-      </button>
+      {draft ? (
+        <div className="mt-3 grid grid-cols-2 gap-3">
+          <CancelEdit
+            backTo={`/diaries/${draft.slug}`}
+            changed={isChanged(draft)}
+            disabled={Boolean(busy)}
+            onReset={() => reset(draft)}
+          />
+          <button type="submit" disabled={Boolean(busy)} className="btn px-4 disabled:opacity-60">
+            {busy || "저장"}
+          </button>
+        </div>
+      ) : (
+        <button type="submit" disabled={Boolean(busy)} className="btn mt-3 w-full disabled:opacity-60">
+          미리보기
+        </button>
+      )}
     </form>
   );
 }

@@ -6,7 +6,7 @@ import { getSeoulDate } from "@/lib/date";
 import { getDb } from "@/lib/db";
 import { isFilePhoto } from "@/lib/gallery";
 import { chadol } from "@/lib/site";
-import { MAX_PHOTOS, uploadTopics, type UnusedPhotos } from "@/lib/upload-options";
+import { MAX_PHOTOS, sceneOf, topicOfScene, topicProblem, uploadTopics, type UnusedPhotos } from "@/lib/upload-options";
 
 // 휴대폰에서 올린 사진과 일기를 저장한다. 부르는 쪽(app/diaries/actions.ts)이 로그인을 확인한다.
 
@@ -59,14 +59,6 @@ export type NewDiary = DiaryText & {
   photoIds: string[];
 };
 
-function sceneOf(topic: string, month: number): string {
-  if (topic !== "walks") return topic;
-  if (month >= 3 && month <= 5) return "spring";
-  if (month >= 6 && month <= 8) return "summer";
-  if (month >= 9 && month <= 11) return "autumn";
-  return "winter";
-}
-
 /** 공유 미리보기 사진(1200×630). 만들지 못하면 사이트 기본 사진을 쓰면 되므로 null. */
 async function makeShareImage(src: string, slug: string): Promise<string | null> {
   try {
@@ -92,17 +84,24 @@ function checkText({ title: rawTitle, category, body: rawBody }: DiaryText) {
   return { title, category, body };
 }
 
-function checkPhotos({ topic, taken, photoIds }: NewDiary) {
+/** 태어난 달부터 오늘까지의 "YYYY-MM-DD" 만 받는다. */
+export function checkTaken(taken: string): void {
   const { year, month, day } = getSeoulDate(new Date());
   const today = `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
   const birth = `${chadol.birth.year}-${String(chadol.birth.month).padStart(2, "0")}-01`;
-  const ids = [...new Set(photoIds)];
-  if (!uploadTopics.some((item) => item.id === topic)) throw new UploadError("사진첩 주제를 골라 주세요.");
   if (!/^\d{4}-\d{2}-\d{2}$/.test(taken) || Number.isNaN(Date.parse(taken)) || taken < birth || taken > today) {
     throw new UploadError("찍은 날을 다시 확인해 주세요.");
   }
+}
+
+function checkPhotos({ topic, taken, photoIds }: NewDiary) {
+  const ids = [...new Set(photoIds)];
+  if (!uploadTopics.some((item) => item.id === topic)) throw new UploadError("사진첩 주제를 골라 주세요.");
+  checkTaken(taken);
+  const problem = topicProblem(topic, [taken]);
+  if (problem) throw new UploadError(problem);
   if (ids.length === 0 || ids.length > MAX_PHOTOS) throw new UploadError(`사진은 1~${MAX_PHOTOS}장이에요.`);
-  return { ids, taken, scene: sceneOf(topic, Number(taken.slice(5, 7))) };
+  return { ids, taken, scene: sceneOf(topic, taken) };
 }
 
 /** 올려 둔 사진으로 일기 한 편을 만든다. 새 일기의 주소 이름을 돌려준다. */
@@ -165,8 +164,7 @@ export async function getDiaryDraft(slug: string): Promise<DiaryDraft | null> {
     title: diary.title,
     category: diary.category,
     body: diary.body.join("\n\n"),
-    // 산책은 계절 장면(봄·여름 …)으로 나뉘어 있어 주제 이름으로 되돌린다.
-    topic: uploadTopics.some((item) => item.id === cover.scene) ? cover.scene : "walks",
+    topic: topicOfScene(cover.scene),
     taken: cover.taken ?? "",
     photos: photos.map(({ id, src }) => ({ id, src })),
     textOnly: photos.some(({ src }) => isFilePhoto({ src })),
@@ -174,7 +172,7 @@ export async function getDiaryDraft(slug: string): Promise<DiaryDraft | null> {
 }
 
 /** 저장소에서 뺀 사진 파일을 지운다. 화면에는 이미 나오지 않으므로 실패해도 넘어간다. */
-async function removeFiles(urls: (string | null | undefined)[]): Promise<void> {
+export async function removeFiles(urls: (string | null | undefined)[]): Promise<void> {
   // 사진 파일은 미리보기와 개발에서도 운영과 같은 것을 쓴다. 거기서 지우면 실제 사진이 사라지므로 운영에서만 지운다.
   if (process.env.VERCEL_ENV !== "production") return;
   const files = urls.filter((url) => typeof url === "string");
