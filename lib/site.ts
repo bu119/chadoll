@@ -65,7 +65,7 @@ export function getTraits(): Trait[] {
     {
       id: "eyes",
       title: "아련한 눈빛 공격",
-      text: ["아련하게 바라보며", "간식을 얻어내고,", "누나들에게는", "안아 달라고", "눈빛을 발사해요."],
+      text: ["아련하게 바라보면", "간식도 누나 품도", "차돌이 차지예요."],
     },
     {
       id: "adventure",
