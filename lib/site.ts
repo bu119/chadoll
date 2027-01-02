@@ -44,7 +44,7 @@ export const chadol = {
   dislikes: ["우당탕탕 뛰면서", "까부는 강아지.", "그럴 땐 견주에게", "한마디 해요."],
 } as const;
 
-export type TraitId = "snack" | "adventure" | "cafe" | "cat" | "smart";
+export type TraitId = "snack" | "eyes" | "adventure" | "cafe" | "cat" | "smart";
 
 export type Trait = {
   id: TraitId;
@@ -53,7 +53,7 @@ export type Trait = {
   text: string[];
 };
 
-/** "차돌이는요"에서 사진과 짝지어 보여주는 소개 다섯 가지. 대표 별명인 간식 사냥꾼을 맨 앞에 둔다.
+/** "차돌이는요"에서 사진과 짝지어 보여주는 소개 여섯 가지. 대표 별명인 간식 사냥꾼을 맨 앞에 둔다.
  * 제목은 짧은 별명처럼 쓴다(본문이 "~에요" 말투라 제목과 겹치지 않게). */
 export function getTraits(): Trait[] {
   return [
@@ -61,6 +61,11 @@ export function getTraits(): Trait[] {
       id: "snack",
       title: "간식 사냥꾼",
       text: ["큰 간식은 그 자리에서 먹지 않고,", "집까지 물고 가서 안전하게 먹어요."],
+    },
+    {
+      id: "eyes",
+      title: "아련한 눈빛 공격",
+      text: ["아련하게 바라보며", "간식을 얻어내고,", "누나들에게는", "안아 달라고", "눈빛을 발사해요."],
     },
     {
       id: "adventure",

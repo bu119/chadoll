@@ -90,6 +90,7 @@ export const profilePhoto: Photo = photo("gallery-50", "단풍 든 공원 잔디
 /** "차돌이는요" 소개 다섯 칸의 사진 */
 export const traitPhotos: Record<TraitId, Photo> = {
   snack: photo("gallery-104", "'차돌' 이름표 하네스를 하고 뼈 간식을 꼭 문 차돌이"),
+  eyes: photo("gallery-148", "솔잎 깔린 흙길에 엎드려 고개를 갸웃하며 올려다보는 차돌이"),
   adventure: photo("gallery-51", "낙엽 진 보도를 걷다가 뒤돌아보는 차돌이"),
   cafe: photo("gallery-147", "카페 의자 등받이에 턱을 괴고 꾸벅꾸벅 조는 차돌이"),
   cat: photo("gallery-56", "카페 의자 방석에 고양이처럼 엎드린 차돌이"),
